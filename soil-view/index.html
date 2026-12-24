@@ -809,6 +809,8 @@ function terrainPanel() {
 }
 
 // ---------- layers ----------
+// Dec 24 2026 audit: numbers whose source text has not yet been reopened and compared.
+const RECHECK = { slope: 'the 3% limit for nearly level', aspect: 'the four numbers in the direct sun equation', shape: 'the 600 m radius', down: 'the 600 m radius', across: 'the 600 m radius', pos: 'the 1.4° and 2.9° slope breaks', creep: 'the ±0.002 m² a year', ero: 'the 0.5 m and 15 m limits for cut ground, the 25% and 75% erosion classes, and the pasture, pine and tilled crop rates' };
 const cite = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, TERRAIN = 'Terrain: public elevation data on a 5 m grid. Shelby County comes from 2012 USGS lidar.';
 const SSM = cite('USDA Soil Survey Manual, 2017', 'https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch2.pdf');
 const SOURCES = {        // [how to read it, where each number comes from]
@@ -834,7 +836,7 @@ function colorsPanel() {
   else { const T = opt.by === 'pm' ? PMS : DRS, k = opt.by === 'pm' ? 'pmc' : 'dr'; items = T.filter(t => ms.some(m => m[k] === t[0])).map(t => ({ m: ms.find(m => m[k] === t[0]), t: t[0], s: ms.filter(m => m[k] === t[0]).map(m => m.sym).join(', ') })); }
   el.innerHTML = X + `<h2>Layers</h2>${[['Soil survey', [['comp', 'Dominant component'], ['pm', 'Parent material'], ['dr', 'Drainage class'], ['wind', 'Tree throw hazard']]], ['Land surface', ['slope', 'aspect', 'shape', 'pos'].map(k => [k, LAND[k][0]])], ['Soil movement', ['ero', 'creep'].map(k => [k, LAND[k][0]])]].map(([t, q]) => `<h3>${t}</h3><div class="seg">${q.map(b => `<button data-b="${b[0]}" aria-pressed="${b[0] === opt.by}">${b[1]}</button>`).join('')}</div>`).join('')}
 ${opt.by === 'comp' ? '<p>Hue is the component. Darker is steeper. Stripes mean eroded, and closer stripes mean severely eroded.</p>' : ''}<h3 class="key">Key</h3>
-${SOURCES[opt.by] ? `<p>${SOURCES[opt.by][0]}</p>` : ''}${opt.by === 'shape' ? shapeKey() : isLand() ? landKey() : opt.by === 'wind' ? windKey() : '<p class="note">Map units within about 500 m</p>'}${items.map((q, i) => `<div class="leg"><canvas width="72" height="48" style="width:36px;height:24px" data-i="${i}"></canvas><span>${esc(q.t)}<small>${esc(q.s)}</small></span></div>`).join('')}${SOURCES[opt.by] ? `<details class="src"><summary>Where the numbers come from</summary>${SOURCES[opt.by][1]}</details>` : ''}`;
+${SOURCES[opt.by] ? `<p>${SOURCES[opt.by][0]}</p>` : ''}${opt.by === 'shape' ? shapeKey() : isLand() ? landKey() : opt.by === 'wind' ? windKey() : '<p class="note">Map units within about 500 m</p>'}${items.map((q, i) => `<div class="leg"><canvas width="72" height="48" style="width:36px;height:24px" data-i="${i}"></canvas><span>${esc(q.t)}<small>${esc(q.s)}</small></span></div>`).join('')}${SOURCES[opt.by] ? `<details class="src"><summary>Where the numbers come from</summary>${SOURCES[opt.by][1]}${RECHECK[opt.by] ? `<p class="note">Being rechecked against the source text: ${RECHECK[opt.by]}.</p>` : ''}</details>` : ''}`;
   el.querySelectorAll('canvas').forEach(c => { const g = c.getContext('2d'), m = items[+c.dataset.i].m; g.fillStyle = colorOf(m); g.fillRect(0, 0, 72, 48); stripes(g, m, 0, 0, 72, 48, 12); });
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { opt.by = b.dataset.b; keep(); terrKey = ''; paintAll(); colorsPanel(); const q = $('panel').querySelector('.key'); if (q) $('panel').scrollTop += q.getBoundingClientRect().top - $('panel').getBoundingClientRect().top - 12; });
 }
