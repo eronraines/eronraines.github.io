@@ -215,7 +215,7 @@ const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest'
 const LEVEL = 3;             // % slope. Nearly level: Soil Survey Manual (2017), Table 2-3
 const STRAIGHT = 1 / 600;    // 1/m. Linear when the radius of curvature is over 600 m: Dikau (1989), in MacMillan & Shary (2009)
 const LOW = 1.4, HIGH = 2.9; // degrees. Slope breaks for hillslope position: Miller & Schaetzl (2015)
-const CREEP = .005, CREEP_E = .002, PRAIRIE = 40;  // m2/yr, and mm per 1,000 years: Quarrier et al. (2023)
+const CREEP = .005, PRAIRIE = 40;  // m2/yr, and mm per 1,000 years: Quarrier et al. (2023)
 const DEEP = .5, SIDE = 3;   // m deep: smallest gully, USDA. Cells to each side (15 m): the Shelby County gully of Li et al. (2020) is 28 m wide
 const DOWN = ['Convex', 'Linear', 'Concave'], ACROSS = ['spreads water', 'straight across', 'gathers water'];
 const SHAPES = [['Nearly level', '#cfc7b8']]; [[24, 85], [52, 60], [212, 62]].forEach(([h, q], d) => [74, 58, 40].forEach((l, a) => SHAPES.push([`${DOWN[d]}, ${ACROSS[a]}`, `hsl(${h} ${q}% ${l}%)`])));
@@ -242,9 +242,9 @@ function landforms() {
   const G = GRID, f = () => new Float32Array(G * G), u = () => new Uint8Array(G * G), z = S.z;
   const s1 = fit(z, 1), s6 = fit(z, 6);          // 15 m for slope (published 9 m, finer than this grid); 65 m for curvature (published 63 m)
   const disc = (R, g) => { for (let b = -Math.floor(R); b <= R; b++) for (let a = -Math.floor(R); a <= R; a++) if (a * a + b * b <= R * R) g(a, b); };
-  const mean = new Float32Array(N * N), near = []; disc(2.4, (a, b) => near.push([a, b]));   // 12 m radius, as Quarrier et al. smoothed theirs
+  const mean = new Float32Array(N * N), near = []; disc(2.4, (a, b) => near.push([a, b]));   // 12 m smoothing radius: not confirmed in Quarrier et al.; flagged in RECHECK
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0; for (const [a, b] of near) t += z[clamp(j + b, 0, N - 1) * N + clamp(i + a, 0, N - 1)]; mean[j * N + i] = t / near.length; }
-  const ring = []; disc(13.5, (a, b) => ring.push([a, b]));                                  // 135 m across, for relative elevation
+  const ring = []; disc(27, (a, b) => { if (!(a & 1) && !(b & 1)) ring.push([a, b]); });      // 135 m radius (45 cells of 3 m in the authors' code), sampled every 10 m
   const L = { slope: u(), aspect: u(), shape: u(), pos: u(), ero: u(), creep: u() }, V = { slope: f(), aspect: f(), down: f(), across: f(), creep: f() };
   for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
     const k = j * N + i, q = j * G + i, g1 = Math.hypot(s1.x[k], s1.y[k]), pct = 100 * g1, deg = Math.atan(g1) / D, asp = mod(Math.atan2(-s1.x[k], -s1.y[k]) / D);
@@ -562,11 +562,11 @@ const HZ = h => /^[OA]/.test(h) ? (/^O/.test(h) ? '#3a2a20' : '#7a5a40') : /g/.t
 const ICON = d => `<svg viewBox="0 0 44 24" width="44" height="24" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linecap="round"><path d="${['M3 5C20 5 36 9 41 21', 'M3 4L41 21', 'M3 3C8 15 24 20 41 20'][d]}"/></svg>`;
 const f2 = v => v >= 100 ? String(Math.round(v)) : String(+v.toPrecision(2));
 // Sheet and rill erosion measured on loess soils in north Mississippi, t/ha/yr: [cover, low, high, land cover class, sources]
-const MEAS = [['Forest', .025, .3, 1], ['Pasture', 3.6, 3.6, 2], ['No-till soybean', 0, 1, 3], ['Tilled row crops', 16.6, 53.5, 3]];
+const MEAS = [['Forest', .002, .71, 1], ['Pasture', 2.7, 4.6, 2], ['No-till soybean', 0, 1, 3], ['Tilled corn', 15, 96.6, 3]]; // t/ha/yr. Yearly ranges in Table 2 of Dendy et al. (1979), tons/acre x 2.2417; no-till from Meyer et al. (1999)
 const COVER = ['', 'tree cover', 'grass', 'cropland', 'built-up land', 'bare ground', 'water', 'wetland'];
 const coverAt = (x, y) => S.lc ? S.lc[clamp(Math.floor((y + HALF) / 10), 0, 239) * 240 + clamp(Math.floor((x + HALF) / 10), 0, 239)] : 0;
 function eroAt(x, y) { const e = EX.ero?.[S.name]; if (!e) return null; const k = clamp(Math.floor((y + HALF) / 30), 0, 79) * 80 + clamp(Math.floor((x + HALF) / 30), 0, 79); return e.lo[k] < 0 ? null : [e.lo[k] / 100, e.hi[k] / 100]; }
-function creepText(c) { const a = Math.abs(c) / 1000, lo = a * (1 - CREEP_E / CREEP), hi = a * (1 + CREEP_E / CREEP); return hi < .001 ? 'Under 0.001 mm/yr' : `${c < 0 ? 'Loses' : 'Gains'} ${f2(lo)} to ${f2(hi)} mm/yr`; }
+function creepText(c) { const a = Math.abs(c) / 1000; return a < .001 ? 'Under 0.001 mm/yr' : `${c < 0 ? 'Loses' : 'Gains'} about ${f2(a)} mm/yr`; }
 function soilCard() {
   const m = cardMu, el = $('panel'); if (!m) { el.innerHTML = X + '<h2>No soil mapped here</h2>'; return; }
   const c = m.comps[cardC] || {}, p = cardSpot, at = k => cell(S.land[k], p.x, p.y), v = k => cell(S.val[k], p.x, p.y);
@@ -588,10 +588,10 @@ ${tile('Curvature', level ? 'Level' : `${ICON(Math.floor((q - 1) / 3))} ${DOWN[M
     const rate = (lo, hi) => lo === hi ? `${k(lo)} ${u}` : lo ? `${k(lo)} to ${k(hi)} ${u}` : `under ${k(hi)} ${u}`;
     body = `${e && e !== 6 ? `<div class="fact"><small>${e === 4 ? 'Terrain' : 'Soil survey'}</small><b>${esc(EROS[e][0])}</b><span>${esc(EROS[e][2].replace(/^(Soil survey|Terrain)\. ?/, ''))}</span></div>` : ''}
 ${md ? `<div class="fact"><small>Sheet and rill erosion ${spot}, modeled</small><b>${rate(md[0], md[1])}</b><span>From the course erosion map. It fits slope, soil and land cover to the measured rates below. 30 m cells.</span></div>` : ''}
-${isNaN(cr) ? '' : `<div class="fact"><small>Soil creep ${spot}, calculated</small><b>${creepText(cr)}</b><span>Curvature × 0.003 to 0.007 m² a year, measured on Midwest prairies.</span></div>`}
+${isNaN(cr) ? '' : `<div class="fact"><small>Soil creep ${spot}, calculated</small><b>${creepText(cr)}</b><span>Curvature × 0.005 m² a year, the average measured on Midwest prairies. No error range is published in the summary.</span></div>`}
 ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>${MEAS.map(r => `<tr${cov && r[3] === cov ? ' class="on"' : ''}><td>${r[0]}</td><td>${rate(r[1], r[2])}</td></tr>`).join('')}</table>
-<p class="note">Sheet and rill erosion on plots and small catchments in north Mississippi.${db ? ` Converted with this soil's bulk density, ${db} g/cm³.` : ''}${cov ? ` The land cover map shows ${COVER[cov]} ${spot}.` : ''}</p>
-<p class="src">${cite('Dendy and others, 1979', 'https://wrri.msstate.edu/pdf/Dendy79.pdf')} · ${cite('Ursic and Duffy, 1972', 'https://wrri.msstate.edu/pdf/Ursic72.pdf')} · ${cite('USGS, 1998', 'https://pubs.usgs.gov/of/1998/of98-440/of98-440.pdf')} · ${cite('Meyer and others, 1999', 'https://doi.org/10.13031/2013.13358')} · ${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}</p>` : '<p class="note">We found no measured erosion rate for this parent material near Memphis.</p>'}`;
+<p class="note">Lowest and highest yearly loss from small single-cover catchments in north Mississippi, 1958 to 1971.${db ? ` Converted with this soil's bulk density, ${db} g/cm³.` : ''}${cov ? ` The land cover map shows ${COVER[cov]} ${spot}.` : ''}</p>
+<p class="src">${cite('Dendy and others, 1979', 'https://wrri.msstate.edu/pdf/Dendy79.pdf')} · ${cite('Meyer and others, 1999', 'https://doi.org/10.13031/2013.13358')} · ${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}</p>` : '<p class="note">We found no measured erosion rate for this parent material near Memphis.</p>'}`;
   } else {
     const wt = windOf(c);
     body = `<div class="fact big"><small>Tree throw hazard of ${esc(c.n || 'this soil')}</small><b style="color:${WINDS.find(w => w[0] === wt)[1]}">${wt}</b></div>
@@ -810,16 +810,16 @@ function terrainPanel() {
 
 // ---------- layers ----------
 // Dec 24 2026 audit: numbers whose source text has not yet been reopened and compared.
-const RECHECK = { slope: 'the 3% limit for nearly level', aspect: 'the four numbers in the direct sun equation', shape: 'the 600 m radius', down: 'the 600 m radius', across: 'the 600 m radius', pos: 'the 1.4° and 2.9° slope breaks', creep: 'the ±0.002 m² a year', ero: 'the 0.5 m and 15 m limits for cut ground, the 25% and 75% erosion classes, and the pasture, pine and tilled crop rates' };
+const RECHECK = { creep: 'the 12 m smoothing of the terrain before curvature is taken', pos: 'that the 1.4 and 2.9 breaks are in degrees', ero: 'the no-till rate (the paper is not open to us)' };
 const cite = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, TERRAIN = 'Terrain: public elevation data on a 5 m grid. Shelby County comes from 2012 USGS lidar.';
 const SSM = cite('USDA Soil Survey Manual, 2017', 'https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch2.pdf');
 const SOURCES = {        // [how to read it, where each number comes from]
  slope: ['How steep the ground is, measured from the terrain.', `<p>The breaks are the slope classes in the Shelby County soil survey, so you can compare the measured slope with the mapped one. ${TERRAIN}</p>`],
- aspect: ['The direction the slope faces, measured from the terrain.', `<p>Nearly level is under 3% slope (${SSM}). Tap the ground to see the sun it gets, calculated with equation 3 of ${cite('McCune and Keon, 2002', 'https://doi.org/10.1658/1100-9233(2002)013[0603:EFPADI]2.0.CO;2')}. ${TERRAIN}</p>`],
+ aspect: ['The direction the slope faces, measured from the terrain.', `<p>Nearly level is under 3% slope (${SSM}). Tap the ground to see the sun it gets, calculated with equation 3 of ${cite('McCune and Keon, 2002', 'https://doi.org/10.1111/j.1654-1103.2002.tb02087.x')}. That equation holds from 30° to 60° north. ${TERRAIN}</p>`],
  shape: ['How the slope bends, measured from the terrain. The rows run downhill. The columns run across the slope.', `<p>A slope counts as linear when its radius of curvature is over 600 m (Dikau, 1989, as given by ${cite('MacMillan and Shary, 2009', 'https://doi.org/10.1016/S0166-2481(08)00009-3')}). Nearly level is under 3% slope (${SSM}). Measured over 65 m. ${TERRAIN}</p>`],
  pos: ['Found from slope, curvature and height above the land nearby.', `<p>${cite('Miller and Schaetzl, 2015', 'https://doi.org/10.2136/sssaj2014.07.0287')} set these rules to match what soil scientists called each position in the field. Over 2.9° is backslope. From 1.4° to 2.9° is shoulder if convex, footslope if concave. Under 1.4° is summit if high, toeslope if low. They worked in the Midwest, so check it here.</p><p>${TERRAIN}</p>`],
- ero: ['What the survey mapped, plus ground that is cut below its surroundings today.', `<p>Moderate and severe follow the erosion classes in the ${SSM}. Cut ground starts at 0.5 m deep, the USDA minimum for a gully (${cite('Thwaites and others, 2021', 'https://doi.org/10.1002/esp.5291')}). It is measured against land 15 m to each side, because one gully measured in Shelby County was 28 m across at its widest (${cite('Li and others, 2020', 'https://doi.org/10.3389/feart.2020.587999')}). Wider gullies can be missed. ${TERRAIN}</p>`],
- creep: ['How fast the surface drops or builds up as soil creeps downhill. Convex ground loses soil. Concave ground gains it.', `<p>This is calculated, not observed here. Rate = curvature × 0.005 m² a year, the middle of a measured range of 0.003 to 0.007. That range was measured on 14 native prairie hilltops in the Midwest (${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}). The break at 0.04 mm/yr is the middle erosion rate at those prairies. We found no measurement from Memphis loess. Steep slopes creep faster than this (${cite('Roering and others, 1999', 'https://doi.org/10.1029/1998WR900090')}).</p><p>${TERRAIN}</p>`],
+ ero: ['What the survey mapped, plus ground that is cut below its surroundings today.', `<p>Moderate and severe follow the erosion classes in the ${SSM}. Cut ground starts at 0.5 m deep. A gully is defined as over 0.5 m deep on average (${cite('Thwaites and others, 2021', 'https://doi.org/10.1002/esp.5291')}). It is measured against land 15 m to each side, because one gully measured in west Tennessee was about 28 m across at its widest (${cite('Li and others, 2020', 'https://doi.org/10.3389/feart.2020.587999')}). Wider gullies can be missed. ${TERRAIN}</p>`],
+ creep: ['How fast the surface drops or builds up as soil creeps downhill. Convex ground loses soil. Concave ground gains it.', `<p>This is calculated, not observed here. Rate = curvature × 0.005 m² a year. That is the average across 14 native prairies in the Midwest (${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}). The break at 0.04 mm/yr is the middle erosion rate at those prairies. We found no measurement from Memphis loess. Steep slopes creep faster than this (${cite('Roering and others, 1999', 'https://doi.org/10.1029/1998WR900090')}).</p><p>${TERRAIN}</p>`],
  pm: ['The material each soil formed in, in the classes of the course map.', `<p>USDA soil survey: the parent material of the largest soil in each map unit. Mississippi River and stream alluvium are told apart by soil series. The survey maps only what lies in the top 1.5 to 2 m. It has no map unit for Upland Complex gravel, older loess, lake sediment, braided-stream sand or colluvium.</p>`],
  wind: ['How likely wind is to tip trees over, roots and all, on the dominant component. Tap a soil to see why.', `<p>This is the USDA windthrow hazard rating from the soil survey. It rates how well the soil holds roots. It leaves out wind, tree size and aspect. In a Massachusetts forest, more trees tipped on steep slopes (${cite('Hellmer and others, 2015', 'https://doi.org/10.1002/esp.3690')}), so look there too.</p>`]
 };
