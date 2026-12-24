@@ -296,7 +296,10 @@ const PM_BELOW = {
  'Mississippi River alluvium, clayey': 'Sand and gravel lie deeper, from about −10 m in 5 drill holes (−5 to −15 m).',
  'Fill and graded land': 'Fill is usually 1 to 4 m deep in 29 Shelby drill holes. Loess or creek silt lies below.',
 };
-function pmBelow(m) { const w = ((m.comps[0] || {}).n || '').trim().split(/[ ,(]/)[0]; return PM_BELOW_SOIL[w] || (m.area === 'TN157' ? PM_BELOW[m.pmc] : '') || ''; }
+// eastern DeSoto County: state geologic maps, MDEQ OF-276 and OF-105 to OF-109 (loess thickness is their estimate). River sediment: USGS grid, Torak and Painter 2019 (medians by county)
+const PM_BELOW_MS033 = { 'Loess': 'Loess from 0 to about −2 to −5 m (state estimate for the eastern half of the county). Sand and gravel lie below most uplands. On low valley sides, older Coastal Plain sand or clay lies directly below.' };
+const PM_RIVER_BASE = { AR035: 44, TN157: 36, TN167: 46, MS033: 39 };
+function pmBelow(m) { const w = ((m.comps[0] || {}).n || '').trim().split(/[ ,(]/)[0], a = PM_BELOW_SOIL[w] || (m.area === 'TN157' ? PM_BELOW[m.pmc] : m.area === 'MS033' ? PM_BELOW_MS033[m.pmc] : '') || '', r = /^Mississippi River/.test(m.pmc || '') ? PM_RIVER_BASE[m.area] : 0; return a + (r ? `${a ? ' ' : ''}All river sediment ends at about −${r} m (USGS grid, county median).` : ''); }
 function pmClass(m) {
   const c = m.comps[0] || {}, p = (c.pm || '').toLowerCase(), n = (c.n || m.name).trim(), w = n.split(/[ ,(]/)[0];
   if (/^(water|miscellaneous water)/i.test(n)) return 'Water';
