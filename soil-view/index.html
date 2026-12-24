@@ -673,7 +673,7 @@ $('em').onclick = () => { phoneH = Math.max(.8, +(phoneH - .1).toFixed(1)); loca
 { const c = $('mc'); let grab = null; const at = e => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   c.onpointerdown = e => { if (!ms || ms.step !== 3) return; const q = at(e); let best = 60; for (const k in ms.pts) { const d = Math.hypot(ms.pts[k].x - q.x, ms.pts[k].y - q.y); if (d < best) { best = d; grab = k; } } if (grab) c.setPointerCapture(e.pointerId); };
   c.onpointermove = e => { if (grab && ms) { const q = at(e); ms.pts[grab] = { x: q.x, y: q.y - 46 }; measDraw(); } }; c.onpointerup = c.onpointercancel = () => { grab = null; }; }
-// Dry mass above ground from trunk width: ln(kg) = b0 + b1 ln(cm), for the four hardwood groups of Jenkins and others (2003). The paper puts agreement between equations at 30%.
+// Dry mass above ground from trunk width: ln(kg) = b0 + b1 ln(cm), for the four hardwood groups in Table 4 of Jenkins and others (2003), checked against the USFS copy on Dec 24 2026. Built on trees up to 56 to 73 cm wide. The paper puts agreement between equations at 30%.
 const HARDWOOD = [[-2.48, 2.4835], [-2.0127, 2.4342], [-1.9123, 2.3651], [-2.2094, 2.3867]];
 function treeBlock() {
   if (!tree) return '';
@@ -681,7 +681,7 @@ function treeBlock() {
   const tile = (k, t, s2) => `<div class="tile"><small>${k}</small><b>${t}</b>${s2 ? `<span>${s2}</span>` : ''}</div>`;
   return `<div class="tiles">${tile('Height', `${tree.H.toFixed(1)} m`, `From ${tree.d.toFixed(1)} m away`)}${tile('Trunk width', `${Math.round(cm)} cm`, 'At chest height')}
 ${tile('Lean', tree.lean < 2 ? 'Under 2°' : `${Math.round(tree.lean)}° to the ${card(tree.dir)}`, tree.lean < 2 ? 'Too small to measure' : `If the whole tree leaned like this, the top would sit about ${off.toFixed(1)} m off the base`)}${tile('Stem volume', `${f2(cone)} to ${f2(cone * 3)} m³`, 'Between a cone and a cylinder')}
-${tile('Dry mass above ground', `${f2(Math.min(...kg) / 1000)} to ${f2(Math.max(...kg) / 1000)} t`, 'Hardwood equations, each good to about 30%')}</div>
+${tile('Dry mass above ground', `${f2(Math.min(...kg) / 1000)} to ${f2(Math.max(...kg) / 1000)} t`, cm > 73 ? 'Hardwood equations. This trunk is wider than the 73 cm trees they were built on' : 'Hardwood equations, each good to about 30%')}</div>
 <p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. Sloping ground between you and the tree adds error. Lean is the part seen from where you stood.</p>`;
 }
 
