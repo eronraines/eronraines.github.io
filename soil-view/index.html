@@ -604,6 +604,17 @@ const f2 = v => v >= 100 ? String(Math.round(v)) : String(+v.toPrecision(2));
 const MEAS = [['Forest', .002, .71, 1], ['Pasture', 2.7, 4.6, 2], ['No-till soybean', 0, 1, 3], ['Tilled corn', 15, 96.6, 3]]; // t/ha/yr. Yearly ranges in Table 2 of Dendy et al. (1979), tons/acre x 2.2417; no-till from Meyer et al. (1999)
 const COVER = ['', 'tree cover', 'grass', 'cropland', 'built-up land', 'bare ground', 'water', 'wetland'];
 const coverAt = (x, y) => S.lc ? S.lc[clamp(Math.floor((y + HALF) / 10), 0, 239) * 240 + clamp(Math.floor((x + HALF) / 10), 0, 239)] : 0;
+let bcov = 0, plot = 100;   // m², the slope area the student sets for the soil budget
+// Soil budget: yearly mass = rate per area × area. 1 t/ha/yr = 0.1 kg/m²/yr.
+function budget(m, mapped, ru) {
+  const cov = bcov || (mapped >= 1 && mapped <= 3 ? mapped : 1), kg = t => { const q = t * plot / 10; return q >= 1000 ? `${f2(q / 1000)} t` : q >= 10 ? `${Math.round(q)} kg` : `${f2(q)} kg`; }, ms = /^Loess/.test(m.pmc) && MEAS.filter(r => r[3] === cov && r[0] !== 'No-till soybean')[0], rc = ru && RUSLE_C[cov];
+  if (!ms && !rc) return '';
+  return `<h3>Soil budget for a slope</h3><label class="slide"><span>Area of the slope</span><b id="plotv">${plot} m²</b><input id="plot" type="range" min="10" max="2000" step="10" value="${plot}"></label>
+<label class="slide"><span>Ground cover</span><select id="bcov">${RUSLE_C.slice(1).map((q, i) => `<option value="${i + 1}"${cov === i + 1 ? ' selected' : ''}>${q[0]}${mapped === i + 1 ? ' (mapped here)' : ''}</option>`).join('')}</select></label>
+${ms ? `<div class="fact"><small>Soil leaving each year, from measurements</small><b>${ms[1] ? `${kg(ms[1])} to ${kg(ms[2])}` : `under ${kg(ms[2])}`}</b><span>${ms[0]} on loess in north Mississippi, times your area.</span></div>` : ''}
+${rc ? `<div class="fact"><small>Soil leaving each year, calculated</small><b>${rc[2] ? 'At least ' : ''}${kg(ru.base * rc[1])}</b><span>The model rate for ${rc[0].toLowerCase()} here, times your area.</span></div>` : ''}
+<p class="note">This is sheet and rill wash only. It is what leaves the slope, not what reaches a pond or stream, because some settles on the way. Pick the cover you see.</p>`;
+}
 function loessAt(x, y) { const e = EX.lb?.[S.name]; if (!e) return null; const t = e[clamp(Math.floor((y + HALF) / 30), 0, 79) * 80 + clamp(Math.floor((x + HALF) / 30), 0, 79)]; return t < 0 ? null : t / 10; }   // metres of loess, modelled from Shelby County drill logs
 function eroAt(x, y) { const e = EX.ero?.[S.name]; if (!e) return null; const k = clamp(Math.floor((y + HALF) / 30), 0, 79) * 80 + clamp(Math.floor((x + HALF) / 30), 0, 79); return e.lo[k] < 0 ? null : [e.lo[k] / 100, e.hi[k] / 100]; }
 function creepText(c) { const a = Math.abs(c) / 1000, lo = a * (1 - CREEP_E / CREEP), hi = a * (1 + CREEP_E / CREEP); return hi < .001 ? 'Under 0.001 mm/yr' : `${c < 0 ? 'Loses' : 'Gains'} ${f2(lo)} to ${f2(hi)} mm/yr`; }
@@ -644,7 +655,7 @@ ${ru ? `<h3>Sheet and rill erosion ${spot}, calculated</h3><table>${RUSLE_C.slic
 ${isNaN(cr) ? '' : `<div class="fact"><small>Soil creep ${spot}, calculated</small><b>${creepText(cr)}</b><span>Curvature × 0.005 ± 0.002 m² a year, measured on Midwest prairies.</span></div>`}
 ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>${MEAS.map(r => `<tr${cov && r[3] === cov ? ' class="on"' : ''}><td>${r[0]}</td><td>${rate(r[1], r[2])}</td></tr>`).join('')}</table>
 <p class="note">Lowest and highest yearly loss from small single-cover catchments in north Mississippi, 1958 to 1971. Same loess belt and climate as Memphis.${db ? ` Converted with this soil's bulk density, ${db} g/cm³.` : ''}${cov ? ` The land cover map shows ${COVER[cov]} ${spot}.` : ''}</p>
-<p class="src">${cite('Dendy and others, 1979', 'https://wrri.msstate.edu/pdf/Dendy79.pdf')} · ${cite('Meyer and others, 1999', 'https://doi.org/10.13031/2013.13358')} · ${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}</p>` : '<p class="note">We found no measured erosion rate for this parent material near Memphis.</p>'}`;
+<p class="src">${cite('Dendy and others, 1979', 'https://wrri.msstate.edu/pdf/Dendy79.pdf')} · ${cite('Meyer and others, 1999', 'https://doi.org/10.13031/2013.13358')} · ${cite('Quarrier and others, 2023', 'https://doi.org/10.1130/G50667.1')}</p>` : '<p class="note">We found no measured erosion rate for this parent material near Memphis.</p>'}${p && e < 3 ? budget(m, cov, ru) : ''}`;
   } else {
     const wt = windOf(c);
     body = `<div class="fact big"><small>Tree throw hazard of ${esc(c.n || 'this soil')}</small><b style="color:${WINDS.find(w => w[0] === wt)[1]}">${wt}</b></div>
@@ -656,6 +667,8 @@ ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>$
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cardTab = b.dataset.t; soilCard(); });
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cardC = +b.dataset.c; soilCard(); });
   if ($('meas1')) $('meas1').onclick = measStart;
+  const bc = $('bcov'); if (bc) bc.onchange = () => { bcov = +bc.value; const y = el.scrollTop; soilCard(); el.scrollTop = y; };
+  const pl = $('plot'); if (pl) { pl.oninput = () => { plot = +pl.value; $('plotv').textContent = plot + ' m²'; }; pl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
   const sl = $('dbh'); if (sl) { sl.oninput = () => { dbh = +sl.value; $('dbhv').textContent = dbh + ' cm'; }; sl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
 }
 
