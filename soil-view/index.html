@@ -607,11 +607,11 @@ const f2 = v => v >= 100 ? String(Math.round(v)) : String(+v.toPrecision(2));
 const MEAS = [['Forest', .002, .71, 1], ['Pasture', 2.7, 4.6, 2], ['No-till soybean', 0, 1, 3], ['Tilled corn', 15, 96.6, 3]]; // t/ha/yr. Yearly ranges in Table 2 of Dendy et al. (1979), tons/acre x 2.2417; no-till from Meyer et al. (1999)
 const COVER = ['', 'tree cover', 'grass', 'cropland', 'built-up land', 'bare ground', 'water', 'wetland'];
 const coverAt = (x, y) => S.lc ? S.lc[clamp(Math.floor((y + HALF) / 10), 0, 239) * 240 + clamp(Math.floor((x + HALF) / 10), 0, 239)] : 0;
-let bcov = 0, plot = 100, gyL = 1, gyW = 10, gyD = 10, gyY = 10;   // gully length m, width cm, depth cm
+let bcov = 0, plot = 100, gyL = 1, gyW = 10, gyD = 10, gyY = 10, gyCam = false;   // gully length m, width cm, depth cm
 // Gully: 300 tons per acre of gully surface a year (Dendy and others 1979, p. 53, an average from older north Mississippi studies) = 67.25 kg/m² a year at 2.2417 t/ha per ton/acre.
 function gullyBlock(c) {
   const a = gyL * gyW / 100, v = a * gyD / 100, db = c.db, yr = a * 67.25, kg = q => q >= 1000 ? `${f2(q / 1000)} t` : q >= 10 ? `${Math.round(q)} kg` : `${f2(q)} kg`, sl = (id, lab, val, u, mn, mx, st) => `<label class="slide"><span>${lab}</span><b id="${id}v">${val} ${u}</b><input id="${id}" type="range" min="${mn}" max="${mx}" step="${st}" value="${val}"></label>`;
-  return `<h3>Measure a gully</h3>${sl('gyl', 'Length', gyL, 'm', .5, 50, .5)}${sl('gyw', 'Width at the top', gyW, 'cm', 5, 500, 5)}${sl('gyd', 'Depth', gyD, 'cm', 5, 300, 5)}
+  return `<h3>Measure a gully</h3><button class="go2" id="measg">Measure length and width with the camera</button>${gyCam ? `<p class="note">Measured with the camera: ${gyL} m long and ${gyW} cm wide. It uses the phone's tilt, its height above the ground and the slope of the ground. Check it against a tape. Set the depth by hand.</p>` : ''}${sl('gyl', 'Length', gyL, 'm', .5, 50, .5)}${sl('gyw', 'Width at the top', gyW, 'cm', 5, 500, 5)}${sl('gyd', 'Depth', gyD, 'cm', 5, 300, 5)}
 <div class="fact"><small>Soil already removed, calculated</small><b>${f2(v / 2)} to ${f2(v)} m³${db ? `, or ${kg(v / 2 * db * 1000)} to ${kg(v * db * 1000)}` : ''}</b><span>The low end is a V shape and the high end is a box${db ? `, at this soil's surveyed density of ${db} g/cm³` : ''}.</span></div>
 <div class="fact"><small>Soil leaving each year if the gully is active, calculated</small><b>About ${kg(yr)}</b><span>Active gullies in north Mississippi loess hills lost about 300 tons per acre of gully surface a year. That is an average from older studies of large gullies, so it is rough for a small one.</span></div>
 ${db ? `<div class="fact"><small>Time to cut this gully at that rate, calculated</small><b>${f2(v / 2 * db * 1000 / yr)} to ${f2(v * db * 1000 / yr)} years</b><span>Soil removed divided by the yearly loss. A real gully cuts in bursts during storms, so this is only a scale.</span></div>` : ''}
@@ -689,7 +689,8 @@ ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>$
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cardTab = b.dataset.t; soilCard(); });
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cardC = +b.dataset.c; soilCard(); });
   if ($('meas1')) $('meas1').onclick = measStart;
-  for (const [id, u, set] of [['gyl', 'm', v => gyL = v], ['gyw', 'cm', v => gyW = v], ['gyd', 'cm', v => gyD = v], ['gyy', 'years', v => gyY = v]]) { const q = $(id); if (q) { q.oninput = () => { set(+q.value); $(id + 'v').textContent = q.value + ' ' + u; }; q.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; } }
+  if ($('measg')) $('measg').onclick = () => measStart('g');
+  for (const [id, u, set] of [['gyl', 'm', v => gyL = v], ['gyw', 'cm', v => gyW = v], ['gyd', 'cm', v => gyD = v], ['gyy', 'years', v => gyY = v]]) { const q = $(id); if (q) { q.oninput = () => { set(+q.value); if (id !== 'gyd' && id !== 'gyy') gyCam = false; $(id + 'v').textContent = q.value + ' ' + u; }; q.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; } }
   const bc = $('bcov'); if (bc) bc.onchange = () => { bcov = +bc.value; const y = el.scrollTop; soilCard(); el.scrollTop = y; };
   const pl = $('plot'); if (pl) { pl.oninput = () => { plot = +pl.value; $('plotv').textContent = plot + ' m²'; }; pl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
   const sl = $('dbh'); if (sl) { sl.oninput = () => { dbh = +sl.value; $('dbhv').textContent = dbh + ' cm'; }; sl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
@@ -721,20 +722,36 @@ function measDraw() {
   const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); if (!ms) return;
   if (ms.img) g.drawImage(ms.img, 0, 0, w, h);
   g.lineWidth = 2; g.strokeStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 3;
-  if (ms.step < 3) { g.beginPath(); g.moveTo(w / 2 - 22, h / 2); g.lineTo(w / 2 + 22, h / 2); g.moveTo(w / 2, h / 2 - 22); g.lineTo(w / 2, h / 2 + 22); g.stroke(); return; }
+  if (ms.step < 3 || ms.kind === 'g') { g.beginPath(); g.moveTo(w / 2 - 22, h / 2); g.lineTo(w / 2 + 22, h / 2); g.moveTo(w / 2, h / 2 - 22); g.lineTo(w / 2, h / 2 + 22); g.stroke(); return; }
   const P = ms.pts; g.beginPath(); g.moveTo(P.L.x, P.L.y); g.lineTo(P.R.x, P.R.y); g.moveTo(P.B.x, P.B.y); g.lineTo(P.T.x, P.T.y); g.stroke();
   g.font = '600 13px system-ui'; for (const [k2, t] of [['B', 'Base'], ['L', 'Left edge'], ['R', 'Right edge'], ['T', 'Up the trunk']]) { const q = P[k2]; g.fillStyle = '#e0a030'; g.beginPath(); g.arc(q.x, q.y, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.textAlign = k2 === 'L' ? 'right' : 'left'; g.fillText(t, q.x + (k2 === 'L' ? -15 : 15), q.y + 4); }
 }
+// Where the line of sight meets the ground, walking out over the terrain from the phone. Used for trees and gullies, so the slope between is real.
+function groundHit(a, far) {
+  const b = bearing() * D, z0 = elev(eye.x, eye.y) + phoneH, t = Math.tan(a); let prev = phoneH;
+  for (let q = .05; q <= far; q += .05) { const x = eye.x + Math.sin(b) * q, y = eye.y + Math.cos(b) * q, gap = z0 + q * t - elev(x, y); if (gap <= 0) { const d = q - .05 + .05 * prev / (prev - gap); return { d, x: eye.x + Math.sin(b) * d, y: eye.y + Math.cos(b) * d, z: z0 + d * t }; } prev = gap; }
+  return null;
+}
+const GSTEPS = [['Aim at one end of the gully', 'Stand a few steps away, where you see all of it. Hold the phone at the height shown below.'], ['Aim at the other end', 'Stay where you are.'], ['Aim at one edge, at the widest part', 'Aim at the lip of the gully, not its floor.'], ['Aim at the opposite edge', 'Aim at the lip straight across.']];
+function gullyMark() {
+  const h = groundHit(tilt(), 30); if (!h || h.d < .3) return say('Aim at the ground within 30 m.', 3500);
+  ms.g.push(h); if (ms.g.length < 4) { ms.step++; return measStep(); }
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z), L = dist(ms.g[0], ms.g[1]), W = dist(ms.g[2], ms.g[3]);
+  if (!(L > .1 && W > .01)) { ms.g = []; ms.step = 0; say('The marks were too close together. Try again.', 4000); return measStep(); }
+  gyL = +L.toFixed(2); gyW = Math.max(1, Math.round(W * 100)); gyCam = true; measEnd(); cardMu = muAt(eye.x, eye.y); cardC = 0; cardSpot = { x: eye.x, y: eye.y }; cardUnder = true; cardTab = 'ero'; panel('card'); soilCard(); $('measg')?.scrollIntoView({ block: 'center' });
+}
 function measStep() {
+  if (ms.kind === 'g') { const T = GSTEPS[ms.step]; $('mh').textContent = T[0]; $('mp').textContent = T[1]; $('mk').textContent = 'Mark'; $('mey').hidden = ms.step !== 0; $('ev').textContent = phoneH.toFixed(1) + ' m'; return measDraw(); }
   const T = [['Aim at the base of the trunk', 'Stand where you see the whole tree. If it leans, stand so it leans left or right. Hold the phone at the height shown below.'], ['Aim at the top of the tree', 'Stay where you are. Tilt up to the highest twig.'], ['Aim at the trunk at chest height', 'Keep the base of the trunk in view. The picture freezes when you tap.'], ['Drag the four dots', 'Put Base where the trunk meets the ground. Put the edges on the bark at chest height. Put the top dot on the middle of the trunk, as high as it runs straight.']][ms.step];
   $('mh').textContent = T[0]; $('mp').textContent = T[1]; $('mk').textContent = ms.step < 2 ? 'Mark' : ms.step === 2 ? 'Freeze' : 'Done'; $('mey').hidden = ms.step !== 0; $('ev').textContent = phoneH.toFixed(1) + ' m'; measDraw();
 }
-function measStart() {
+function measStart(kind) {
   if (!(mode === 'live' && motion && dev)) return say('Measuring needs the motion sensor. Open the page on a phone and tap Use my location.', 6000);
-  closePanel(); ms = { step: 0 }; $('meas').hidden = false; document.body.classList.add('measuring'); measStep();
+  closePanel(); ms = { step: 0, kind: kind === 'g' ? 'g' : 't', g: [] }; $('meas').hidden = false; document.body.classList.add('measuring'); measStep();
 }
 function measEnd() { ms = null; $('meas').hidden = true; document.body.classList.remove('measuring'); measDraw(); }
 function measMark() {
+  if (ms.kind === 'g') return gullyMark();
   const c = $('mc'), w = c.clientWidth, h = c.clientHeight, a = tilt();
   if (ms.step === 0) {     // walk the line of sight out over the terrain until it meets the ground: that is the base, on whatever slope lies between
     const b = bearing() * D, z0 = elev(eye.x, eye.y) + phoneH, t = Math.tan(a); let d = 0, prev = phoneH;
