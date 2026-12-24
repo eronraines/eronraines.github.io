@@ -474,7 +474,24 @@ let watch = null, busy = false, camOn = false;
 const EX = JSON.parse($('extras').textContent || '{}');
 const inScene = (r, la, lo, pad = 250) => Math.abs((lo - r.lon) * mPerLon(r.lat)) < HALF - pad && Math.abs((la - r.lat) * mPerLat) < HALF - pad;
 function moveTo(x, y) { eye = { x: clamp(x, -HALF + 20, HALF - 20), y: clamp(y, -HALF + 20, HALF - 20) }; seen(); suggest(); if (open === 'under') { cardMu = muAt(eye.x, eye.y); cardC = 0; cardSpot = { x: eye.x, y: eye.y }; soilCard(); } }
-async function loadCover() {     // land cover around the scene, on a 10 m grid, from the stored ESA WorldCover map
+const IO_LC = [0, 6, 1, 0, 7, 3, 0, 4, 5, 0, 0, 2];   // service class 1 water, 2 trees, 4 flooded vegetation, 5 crops, 7 built, 8 bare, 11 rangeland (from the service's own description) to COVER
+async function recentCover(sc) {   // newest yearly land cover from Sentinel-2 images, 10 m cells, worldwide. Falls back to the 2021 maps.
+  if (IN_CLAUDE) return false; const n = 240, k = HALF / mPerLon(sc.lat), q = HALF / mPerLat;
+  const u = `https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer/exportImage?bbox=${[sc.lon - k, sc.lat - q, sc.lon + k, sc.lat + q].map(v => v.toFixed(6)).join()}&bboxSR=4326&imageSR=4326&size=${n},${n}&format=png&pixelType=U8&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image`;
+  try {
+    const res = await fetch(u); if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image')) return false;
+    const bm = await createImageBitmap(await res.blob()), cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bm, 0, 0);
+    const d = g.getImageData(0, 0, n, n).data, out = new Uint8Array(n * n); let any = 0;
+    for (let row = 0; row < n; row++) for (let i = 0; i < n; i++) {
+      const o = (row * n + i) * 4, v = d[o]; if (d[o + 3] < 128) continue; if (v > 11 || d[o + 1] !== v || d[o + 2] !== v) return false;   // not raw class values: do not guess
+      const c = IO_LC[v]; out[(n - 1 - row) * n + i] = c; any += c > 0;
+    }
+    if (any <= n * n / 2) return false;
+    gotCover(sc, out, 'Sentinel-2 land cover by Impact Observatory, Microsoft and Esri, newest year, in 10 m cells'); return true;
+  } catch (e) { return false; }
+}
+async function loadCover() { if (await recentCover(S)) return; return storedCover(); }
+async function storedCover() {     // land cover around the scene, on a 10 m grid, from the stored ESA WorldCover map
   const L = EX.lc, sc = S; if (!L) return nlcd(sc); const n = 240, out = new Uint8Array(n * n), dx = (L.E - L.W) / (L.T * L.tw), dy = (L.N - L.S) / (L.T * L.th), tiles = {};
   const col = i => Math.floor((sc.lon + (-HALF + (i + .5) * 10) / mPerLon(sc.lat) - L.W) / dx), rw = j => Math.floor((L.N - (sc.lat + (-HALF + (j + .5) * 10) / mPerLat)) / dy);
   const c0 = col(0), c1 = col(n - 1), r0 = rw(n - 1), r1 = rw(0); if (c0 < 0 || r0 < 0 || c1 >= L.T * L.tw || r1 >= L.T * L.th) return nlcd(sc);
