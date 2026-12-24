@@ -86,6 +86,15 @@ label.sl output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.2
 #slt{margin:2px 0 0;color:var(--mut);font-size:13px;line-height:1.35}
 #strip .lnk{font-size:13px;min-height:32px}
 #msg{position:fixed;left:16px;right:16px;top:calc(66px + var(--sat));z-index:7;background:#f5f5f5;color:#111;border-radius:12px;padding:12px 14px;font-size:15px;max-width:520px;margin:auto}
+#meas{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+body.measuring>*:not(#stage):not(#meas):not(#msg),body.measuring #foot,body.measuring nav{visibility:hidden}body.measuring #gl,body.measuring #ov{visibility:hidden}
+#mc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#meas .mt{position:relative;border-radius:14px;padding:12px 14px;pointer-events:none}#meas .mt b{font-size:17px;font-weight:600}#meas .mt p{margin:3px 0 0;font-size:13.5px;color:var(--mut);line-height:1.35}
+#meas .mb{position:relative;display:grid;gap:10px;justify-items:center}#meas .go{width:100%;max-width:340px;padding:15px;border-radius:14px;border:0;background:#f5f5f5;color:#111;font:600 16px inherit}
+#mx{background:none;border:0;color:#f5f5f5;font:inherit;text-decoration:underline;padding:6px;text-shadow:0 1px 3px #000}
+#mey{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#f5f5f5;text-shadow:0 1px 3px #000}#mey button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(20,20,20,.6);color:#fff;font-size:18px}
+.linkb{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:8px 0}
+.go2{display:block;width:100%;padding:13px;border-radius:12px;border:0;background:#f5f5f5;color:#111;font:600 15px inherit;margin:10px 0 4px}
 #cal{position:fixed;inset:0;z-index:5;background:rgba(10,10,10,.82);display:grid;place-items:center;text-align:center;padding:24px}
 #cal svg{width:170px}#cal b{font-size:21px;font-weight:600;display:block;margin:12px 0 4px}#cal p{color:var(--mut);margin:0 0 18px}
 #start{position:fixed;inset:0;background:#fafafa;color:#111;overflow:auto;z-index:6;padding:var(--sat) 0 var(--sab);display:grid;align-items:center}
@@ -110,6 +119,7 @@ label.sl output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.2
 <div id="strip" class="glass" hidden><button class="x" aria-label="Close">&times;</button><div class="hd"><b>Slice ahead</b><span class="rad"><button id="rm" aria-label="Shorter">&minus;</button><output id="rv"></output><button id="rp" aria-label="Longer">+</button></span></div><canvas id="slice"></canvas><p id="slt"></p><button class="lnk" id="sug"></button></div>
 <div id="foot" class="glass"><button id="look"><i id="lsw"></i><span><b id="l1"></b><small id="l2"></small></span></button>
 <nav><button data-p="under">Here</button><button data-p="slice">Slice</button><button data-p="map">Terrain</button><button data-p="colors">Layers</button></nav></div>
+<div id="meas" hidden><canvas id="mc"></canvas><div class="mt glass"><b id="mh"></b><p id="mp"></p></div><div class="mb"><label id="mey">Phone height <button id="em" aria-label="Lower">&minus;</button><output id="ev"></output><button id="ep" aria-label="Higher">+</button></label><button id="mk" class="go"></button><button id="mx">Cancel</button></div></div>
 <div id="cal" hidden><div><svg viewBox="0 0 190 120" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linejoin="round"><path d="M20 92l40-14 46 10-42 16z"/><path d="M108 74c22-4 30-22 30-40" stroke-dasharray="6 6"/><rect x="142" y="14" width="34" height="66" rx="6"/></svg><b id="calh">Hold the phone flat</b><p id="calp">Keep it level for a second so the compass can find north. Then raise it to eye level.</p><button class="lnk" id="calskip">Skip. I will drag the view into place.</button></div></div>
 <div id="start"><div class="in"><h1>Soil view</h1><p>See the soils mapped around you. Hold up your phone and turn.</p>
 <button class="pri" id="go">Use my location</button><p class="fine" id="noloc" hidden>This preview cannot read your location. Open a stored site below.</p>
@@ -592,6 +602,7 @@ ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>$
 <div class="tabs">${[['soil', 'Soil'], ['land', 'Land'], ['ero', 'Erosion'], ['trees', 'Trees']].map(t => `<button data-t="${t[0]}" aria-pressed="${t[0] === cardTab}">${t[1]}</button>`).join('')}</div>${body}`;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cardTab = b.dataset.t; soilCard(); });
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cardC = +b.dataset.c; soilCard(); });
+  if ($('meas1')) $('meas1').onclick = measStart;
   const sl = $('dbh'); if (sl) { sl.oninput = () => { dbh = +sl.value; $('dbhv').textContent = dbh + ' cm'; }; sl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
 }
 
@@ -611,16 +622,89 @@ async function nlcd(sc) {
   if (any > n * n / 2) gotCover(sc, out, 'USGS National Land Cover Database 2021, mapped from Landsat satellite images, in 30 m cells');
 }
 
+// ---------- measure a tree with the camera and the tilt sensor ----------
+// Height is the clinometer method: the distance comes from the phone's height and the angle down to the base on level ground.
+// Trunk width and lean come from marks on a frozen picture. The picture's scale comes from the known angle between the base and the cross.
+let tree = null, phoneH = +(localStorage.phoneH || 1.5), ms = null;
+const tilt = () => Math.asin(clamp(dev.f[2], -1, 1));
+function measDraw() {
+  const c = $('mc'), w = c.clientWidth, h = c.clientHeight, k = devicePixelRatio || 1; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
+  const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); if (!ms) return;
+  if (ms.img) g.drawImage(ms.img, 0, 0, w, h);
+  g.lineWidth = 2; g.strokeStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 3;
+  if (ms.step < 3) { g.beginPath(); g.moveTo(w / 2 - 22, h / 2); g.lineTo(w / 2 + 22, h / 2); g.moveTo(w / 2, h / 2 - 22); g.lineTo(w / 2, h / 2 + 22); g.stroke(); return; }
+  const P = ms.pts; g.beginPath(); g.moveTo(P.L.x, P.L.y); g.lineTo(P.R.x, P.R.y); g.moveTo(P.B.x, P.B.y); g.lineTo(P.T.x, P.T.y); g.stroke();
+  g.font = '600 13px system-ui'; for (const [k2, t] of [['B', 'Base'], ['L', 'Left edge'], ['R', 'Right edge'], ['T', 'Up the trunk']]) { const q = P[k2]; g.fillStyle = '#e0a030'; g.beginPath(); g.arc(q.x, q.y, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.textAlign = k2 === 'L' ? 'right' : 'left'; g.fillText(t, q.x + (k2 === 'L' ? -15 : 15), q.y + 4); }
+}
+function measStep() {
+  const T = [['Aim at the base of the trunk', 'Stand on level ground where you see the whole tree. If it leans, stand so it leans left or right. Hold the phone at the height shown below.'], ['Aim at the top of the tree', 'Stay where you are. Tilt up to the highest twig.'], ['Aim at the trunk at chest height', 'Keep the base of the trunk in view. The picture freezes when you tap.'], ['Drag the four dots', 'Put Base where the trunk meets the ground. Put the edges on the bark at chest height. Put the top dot on the middle of the trunk, as high as it runs straight.']][ms.step];
+  $('mh').textContent = T[0]; $('mp').textContent = T[1]; $('mk').textContent = ms.step < 2 ? 'Mark' : ms.step === 2 ? 'Freeze' : 'Done'; $('mey').hidden = ms.step !== 0; $('ev').textContent = phoneH.toFixed(1) + ' m'; measDraw();
+}
+function measStart() {
+  if (!(mode === 'live' && motion && dev)) return say('Measuring needs the motion sensor. Open the page on a phone and tap Use my location.', 6000);
+  closePanel(); ms = { step: 0 }; $('meas').hidden = false; document.body.classList.add('measuring'); measStep();
+}
+function measEnd() { ms = null; $('meas').hidden = true; document.body.classList.remove('measuring'); measDraw(); }
+function measMark() {
+  const c = $('mc'), w = c.clientWidth, h = c.clientHeight, a = tilt();
+  if (ms.step === 0) { if (a > -2 * D) return say('Aim lower, at the foot of the trunk.', 3000); ms.p0 = a; ms.d = phoneH / Math.tan(-a); ms.b = bearing(); if (ms.d > 60) return say('That is over 60 m away. Move closer.', 3000); }
+  else if (ms.step === 1) { if (a < ms.p0 + 5 * D) return say('Tilt up to the top of the tree.', 3000); ms.p1 = a; ms.H = phoneH + ms.d * Math.tan(a); }
+  else if (ms.step === 2) {
+    if (a - ms.p0 < 3 * D) return say('Aim higher on the trunk, about chest height.', 3000);
+    ms.p2 = a; ms.h = unit(cross(dev.f, [0, 0, 1])); ms.v = cross(ms.h, dev.f); ms.r = unit(cross(dev.f, dev.u)); ms.u = cross(ms.r, dev.f);
+    const vd = $('video'); if (camOn && vd.videoWidth) { const cv = document.createElement('canvas'), k = Math.max(w / vd.videoWidth, h / vd.videoHeight); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(vd, (w - vd.videoWidth * k) / 2, (h - vd.videoHeight * k) / 2, vd.videoWidth * k, vd.videoHeight * k); ms.img = cv; }
+    ms.pts = { B: { x: w / 2, y: h * .78 }, L: { x: w / 2 - 40, y: h / 2 }, R: { x: w / 2 + 40, y: h / 2 }, T: { x: w / 2, y: h * .24 } };
+  } else return measDone();
+  ms.step++; measStep();
+}
+function measCalc(m, w, h) {     // screen marks to the upright frame, then to metres
+  const up = q => { const x = q.x - w / 2, y = h / 2 - q.y, o = m.r.map((v, i) => v * x + m.u[i] * y); return { x: dot(o, m.h), y: dot(o, m.v) }; };
+  const B = up(m.pts.B), L = up(m.pts.L), R = up(m.pts.R), T = up(m.pts.T); if (B.y > -8) return null;
+  const f = -B.y / Math.tan(m.p2 - m.p0), sl = m.d / Math.cos(m.p2), wd = Math.hypot(R.x - L.x, R.y - L.y) / f * sl;
+  const rise = m.d * (Math.tan(m.p2 + Math.atan(T.y / f)) - Math.tan(m.p0)), side = (T.x - B.x) / f * sl, lean = Math.atan2(side, rise) / D;
+  return { d: m.d, H: m.H, w: wd, lean: Math.abs(lean), dir: mod(m.b + (lean > 0 ? 90 : -90)), f };
+}
+function measDone() {
+  const c = $('mc'), t = measCalc(ms, c.clientWidth, c.clientHeight); if (!t || !(t.w > .03 && t.w < 3)) return say('Check the dots. Base must sit below the edge dots.', 4000);
+  tree = t; dbh = clamp(Math.round(t.w * 100 / 5) * 5, 10, 120); measEnd(); cardMu = muAt(eye.x, eye.y); cardC = 0; cardSpot = { x: eye.x, y: eye.y }; cardUnder = true; cardTab = 'trees'; panel('card'); soilCard(); document.querySelector('#panel .tiles')?.scrollIntoView({ block: 'center' });
+}
+$('mk').onclick = measMark; $('mx').onclick = measEnd;
+$('em').onclick = () => { phoneH = Math.max(.8, +(phoneH - .1).toFixed(1)); localStorage.phoneH = phoneH; measStep(); }; $('ep').onclick = () => { phoneH = Math.min(2.2, +(phoneH + .1).toFixed(1)); localStorage.phoneH = phoneH; measStep(); };
+{ const c = $('mc'); let grab = null; const at = e => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  c.onpointerdown = e => { if (!ms || ms.step !== 3) return; const q = at(e); let best = 60; for (const k in ms.pts) { const d = Math.hypot(ms.pts[k].x - q.x, ms.pts[k].y - q.y); if (d < best) { best = d; grab = k; } } if (grab) c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (grab && ms) { const q = at(e); ms.pts[grab] = { x: q.x, y: q.y - 46 }; measDraw(); } }; c.onpointerup = c.onpointercancel = () => { grab = null; }; }
+// Dry mass above ground from trunk width: ln(kg) = b0 + b1 ln(cm), for the four hardwood groups of Jenkins and others (2003). The paper puts agreement between equations at 30%.
+const HARDWOOD = [[-2.48, 2.4835], [-2.0127, 2.4342], [-1.9123, 2.3651], [-2.2094, 2.3867]];
+function treeBlock() {
+  if (!tree) return '';
+  const cm = tree.w * 100, kg = HARDWOOD.map(e => Math.exp(e[0] + e[1] * Math.log(cm))), cone = Math.PI / 12 * tree.w ** 2 * tree.H, off = tree.H * Math.tan(tree.lean * D);
+  const tile = (k, t, s2) => `<div class="tile"><small>${k}</small><b>${t}</b>${s2 ? `<span>${s2}</span>` : ''}</div>`;
+  return `<div class="tiles">${tile('Height', `${tree.H.toFixed(1)} m`, `From ${tree.d.toFixed(1)} m away`)}${tile('Trunk width', `${Math.round(cm)} cm`, 'At chest height')}
+${tile('Lean', tree.lean < 2 ? 'Under 2°' : `${Math.round(tree.lean)}° to the ${card(tree.dir)}`, tree.lean < 2 ? 'Too small to measure' : `If the whole tree leaned like this, the top would sit about ${off.toFixed(1)} m off the base`)}${tile('Stem volume', `${f2(cone)} to ${f2(cone * 3)} m³`, 'Between a cone and a cylinder')}
+${tile('Dry mass above ground', `${f2(Math.min(...kg) / 1000)} to ${f2(Math.max(...kg) / 1000)} t`, 'Hardwood equations, each good to about 30%')}</div>
+<p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * 2 * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. Sloping ground between you and the tree adds error. Lean is the part seen from where you stood.</p>`;
+}
+
 // ---------- tree throw: where strong wind pushes, and what the roots would lift ----------
 let dbh = 40;
-async function loadWind(sc) {     // the 100 strongest gust hours of ten years, from the ERA5 weather record
+async function loadWind(sc) {     // the 100 strongest gust hours of ten years: measured at the nearest airport, or else from the ERA5 weather model
   if (sc.wind || IN_CLAUDE) return; sc.wind = 'wait';
+  const done = (g, dd, src) => { const ix = []; for (let i = 0; i < g.length; i++) if (g[i] > 0 && dd[i] != null) ix.push(i); ix.sort((x, y) => g[y] - g[x]); const top = ix.slice(0, 100), to = new Array(8).fill(0); if (top.length < 100) throw 0; top.forEach(i => to[Math.round(mod(dd[i] + 180) / 45) % 8]++); sc.wind = { to, lo: Math.round(g[top[99]]), hi: Math.round(g[top[0]]), src }; };
   try {
-    const j = await (await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${sc.lat.toFixed(2)}&longitude=${sc.lon.toFixed(2)}&start_date=2015-01-01&end_date=2024-12-31&hourly=wind_gusts_10m,wind_direction_10m&wind_speed_unit=kmh&timezone=GMT`)).json();
-    const g = j.hourly.wind_gusts_10m, dd = j.hourly.wind_direction_10m, ix = []; for (let i = 0; i < g.length; i++) if (g[i] != null && dd[i] != null) ix.push(i);
-    ix.sort((a, b) => g[b] - g[a]); const top = ix.slice(0, 100), to = new Array(8).fill(0); if (top.length < 100) throw 0;
-    top.forEach(i => to[Math.round(mod(dd[i] + 180) / 45) % 8]++); sc.wind = { to, lo: Math.round(g[top[99]]), hi: Math.round(g[top[0]]) };
-  } catch { sc.wind = 'none'; }
+    const n = {}; sc.mus.forEach(m => { const k = (m.area || '').slice(0, 2); if (k) n[k] = (n[k] || 0) + 1; }); const st = Object.keys(n).sort((x, y) => n[y] - n[x])[0]; if (!st) throw 0;
+    const net = await (await fetch(`https://mesonet.agron.iastate.edu/geojson/network/${st}_ASOS.geojson`)).json(); let best = null;
+    for (const f of net.features) { const q = f.properties, [lo, la] = f.geometry.coordinates, km = Math.hypot((lo - sc.lon) * mPerLon(sc.lat), (la - sc.lat) * mPerLat) / 1000; if (q.online && q.archive_begin && q.archive_begin < '2015-01-02' && (!best || km < best.km)) best = { id: q.sid, name: q.sname, km }; }
+    if (!best || best.km > 50) throw 0;
+    const txt = await (await fetch(`https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=${best.id}&data=drct&data=gust&year1=2015&month1=1&day1=1&year2=2025&month2=1&day2=1&tz=Etc/UTC&format=onlycomma&latlon=no&missing=empty&report_type=3`)).text();
+    const g = [], dd = []; for (const ln of txt.split('\n')) { const c = ln.split(','); if (c[3] && c[2] && +c[3] > 0) { g.push(+c[3] * 1.852); dd.push(+c[2]); } }
+    const nm = best.name.toLowerCase().replace(/\b[a-z]/g, ch => ch.toUpperCase()).replace(/\bIntl\b/, 'International').replace(/\bArpt\b/, 'Airport');
+    done(g, dd, `measured at ${nm}, ${Math.round(best.km)} km away`); sc.wind.obs = true;
+  } catch {
+    try {
+      const j = await (await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${sc.lat.toFixed(2)}&longitude=${sc.lon.toFixed(2)}&start_date=2015-01-01&end_date=2024-12-31&hourly=wind_gusts_10m,wind_direction_10m&wind_speed_unit=kmh&timezone=GMT`)).json();
+      done(j.hourly.wind_gusts_10m, j.hourly.wind_direction_10m, 'from the ERA5 weather model, on a grid of about 25 km');
+    } catch { sc.wind = 'none'; }
+  }
   if (S === sc && open === 'card' && cardTab === 'trees') soilCard();
 }
 function rose(to, down) {     // eight spokes, each as long as its share; the dashed line points downslope
@@ -633,15 +717,16 @@ ${down == null ? '' : `<line x1="100" y1="100" x2="${P(down, 62).split(',')[0]}"
 function throwBlock(c, p, pct, asp) {
   const w = S.wind, steep = p && pct >= LEVEL, lim = c.rk && c.rd != null ? c.rd : null, deep = Math.min(Math.round(dbh * 3.6), 200, lim ?? 1e9), by = lim != null && deep === lim ? `the ${c.rk.toLowerCase()}` : deep === 200 ? 'the 2 m limit seen in the field' : 'the size of the trunk';
   const fall = IN_CLAUDE ? '<p class="note">The wind record needs the full page, opened in your phone browser.</p>' : !w || w === 'wait' ? '<p class="note">Reading ten years of wind here…</p>' : w === 'none' ? '<p class="note">The wind record did not load. Check the signal and open this card again.</p>'
-    : `${rose(w.to, steep ? asp : null)}<p class="note">Each bar is the share of the 100 strongest gust hours from 2015 to 2024 (${w.lo} to ${w.hi} km/h) that pushed toward that direction. Uprooted trees lie along the storm wind.${steep ? ` The dashed line points downslope, to the ${card(asp)}. On steep ground, about two thirds of 215 fallen trees lay downslope in one study.` : ''}</p>`;
+    : `${rose(w.to, steep ? asp : null)}<p class="note">Each bar is the share of the 100 strongest gust hours from 2015 to 2024 (${w.lo} to ${w.hi} km/h), ${w.src}, that pushed toward that direction. Uprooted trees lie along the storm wind.${steep ? ` The dashed line points downslope, to the ${card(asp)}. On steep ground, about two thirds of 215 fallen trees lay downslope in one study.` : ''}</p>`;
   const t = v => c.db ? `${f2(v * c.db)} t` : '';
   return `<h3 class="sec">Where a tree here would likely fall</h3>${fall}
 <h3 class="sec">What the roots would lift</h3>
-<label class="slide"><span>Trunk width at chest height</span><b id="dbhv">${dbh} cm</b><input id="dbh" type="range" min="10" max="120" step="5" value="${dbh}"></label>
+${treeBlock()}<button class="go2" id="meas1">${tree ? 'Measure another tree' : 'Measure a tree with the camera'}</button>
+<label class="slide"><span>${tree ? 'Trunk width, from your measurement' : 'Or set the trunk width by hand'}</span><b id="dbhv">${dbh} cm</b><input id="dbh" type="range" min="10" max="120" step="5" value="${dbh}"></label>
 <div class="fact"><small>Root plate depth, calculated</small><b>About ${deep} cm</b><span>Set by ${by}. The rule is 3.6 cm of depth for each cm of trunk width, up to 2 m.</span></div>
 <div class="fact"><small>Soil and roots in a root plate, measured</small><b>0.4 to 3.8 m³</b><span>56 uprooted birch on mineral soil.${c.db ? ` Filled with this soil at ${c.db} g/cm³, that is at most ${t(.41)} to ${t(3.8)}.` : ''} Means for spruce and beech in another study were 0.4 to 4.2 m³.</span></div>
-<p class="note">The fall directions are observed wind, and the link to tree fall is inferred. The weather record is a model on a grid of about 10 km, so trees and buildings near you are not in it.</p>
-<p class="src">${cite('Pawlik and others, 2026', 'https://doi.org/10.1002/ldr.70641')} · ${cite('Greenwood and others, 2021', 'https://doi.org/10.5194/gh-76-319-2021')} · ${cite('Robbins and others, 2014', 'https://doi.org/10.21236/ada606867')} · ${cite('Samariks and others, 2020', 'https://doi.org/10.3390/f12010020')} · ${cite('Pawlik and others, 2016', 'https://doi.org/10.1002/esp.3950')} · ${cite('ERA5 wind through Open-Meteo', 'https://open-meteo.com/en/docs/historical-weather-api')}</p>`;
+<p class="note">The fall directions are observed wind, and the link to tree fall is inferred. ${w && w.obs ? 'The wind was measured over open ground at the airport, so shelter from trees and buildings near you is not in it.' : 'A weather model does not see trees and buildings near you.'}</p>
+<p class="src">${cite('Jenkins and others, 2003', 'https://doi.org/10.1093/forestscience/49.1.12')} · ${cite('Pawlik and others, 2026', 'https://doi.org/10.1002/ldr.70641')} · ${cite('Greenwood and others, 2021', 'https://doi.org/10.5194/gh-76-319-2021')} · ${cite('Robbins and others, 2014', 'https://doi.org/10.21236/ada606867')} · ${cite('Samariks and others, 2020', 'https://doi.org/10.3390/f12010020')} · ${cite('Pawlik and others, 2016', 'https://doi.org/10.1002/esp.3950')} · ${cite('Airport wind records, Iowa Environmental Mesonet', 'https://mesonet.agron.iastate.edu/request/download.phtml')} · ${cite('ERA5 through Open-Meteo', 'https://open-meteo.com/en/docs/historical-weather-api')}</p>`;
 }
 
 // ---------- radius: how far the slice and the terrain view reach ----------
@@ -810,7 +895,7 @@ async function savePic() {
 };
 
 if (!gl) say('This browser cannot draw the 3D ground. Here, Slice and Terrain still work.', 9000);
-self.soilView = { fit, landforms, sun, loadLive, packDem, scene: () => S, moveTo, seen, panel, showCard, setRadius, sug, site: i => { setScene(SITES[i]); moveTo(0, 0); pitch = -14; show('drag'); }, set: o => { if (o.yaw != null) yaw = o.yaw; if (o.pitch != null) pitch = o.pitch; if (o.by) { opt.by = o.by; terrKey = ''; paintAll(); } }, state: () => ({ mode, eye, yaw, pitch, bearing: bearing(), motion, north, tags: tags.length, here: S && muAt(eye.x, eye.y)?.sym, acc, open, radius, sug: sug.r, cam: camOn, lc: !!S?.lc }) };
+self.soilView = { measCalc, meas: () => ms, tree: () => tree, fit, landforms, sun, loadLive, packDem, scene: () => S, moveTo, seen, panel, showCard, setRadius, sug, site: i => { setScene(SITES[i]); moveTo(0, 0); pitch = -14; show('drag'); }, set: o => { if (o.yaw != null) yaw = o.yaw; if (o.pitch != null) pitch = o.pitch; if (o.by) { opt.by = o.by; terrKey = ''; paintAll(); } }, state: () => ({ mode, eye, yaw, pitch, bearing: bearing(), motion, north, tags: tags.length, here: S && muAt(eye.x, eye.y)?.sym, acc, open, radius, sug: sug.r, cam: camOn, lc: !!S?.lc }) };
 loop();
 }
 </script>
