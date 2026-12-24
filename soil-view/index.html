@@ -56,6 +56,8 @@ nav button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 2px 
 .fact{padding:12px 0;border-bottom:1px solid var(--line)}
 .fact b{display:block;font-size:18px;font-weight:600;line-height:1.25}
 .fact.big b{font-size:30px}
+h3.sec{font-size:13px;font-weight:600;letter-spacing:.02em;margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.slide{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;margin:8px 0 2px;font-size:13.5px}.slide span{color:var(--mut)}.slide input{grid-column:1/3;width:100%}
 dl{margin:0;font-size:15px}dd{margin:0 0 9px;line-height:1.3}
 .comps{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:0 0 6px;gap:1px}
 .comps button{min-width:26px;font-weight:600;font-size:13px;color:#111;overflow:hidden;white-space:nowrap;padding:0 4px}
@@ -463,14 +465,17 @@ const EX = JSON.parse($('extras').textContent || '{}');
 const inScene = (r, la, lo, pad = 250) => Math.abs((lo - r.lon) * mPerLon(r.lat)) < HALF - pad && Math.abs((la - r.lat) * mPerLat) < HALF - pad;
 function moveTo(x, y) { eye = { x: clamp(x, -HALF + 20, HALF - 20), y: clamp(y, -HALF + 20, HALF - 20) }; seen(); suggest(); if (open === 'under') { cardMu = muAt(eye.x, eye.y); cardC = 0; cardSpot = { x: eye.x, y: eye.y }; soilCard(); } }
 async function loadCover() {     // land cover around the scene, on a 10 m grid, from the stored ESA WorldCover map
-  const L = EX.lc, sc = S; if (!L) return; const n = 240, out = new Uint8Array(n * n), dx = (L.E - L.W) / (L.T * L.tw), dy = (L.N - L.S) / (L.T * L.th), tiles = {};
+  const L = EX.lc, sc = S; if (!L) return nlcd(sc); const n = 240, out = new Uint8Array(n * n), dx = (L.E - L.W) / (L.T * L.tw), dy = (L.N - L.S) / (L.T * L.th), tiles = {};
   const col = i => Math.floor((sc.lon + (-HALF + (i + .5) * 10) / mPerLon(sc.lat) - L.W) / dx), rw = j => Math.floor((L.N - (sc.lat + (-HALF + (j + .5) * 10) / mPerLat)) / dy);
-  const c0 = col(0), c1 = col(n - 1), r0 = rw(n - 1), r1 = rw(0); if (c0 < 0 || r0 < 0 || c1 >= L.T * L.tw || r1 >= L.T * L.th) return;
+  const c0 = col(0), c1 = col(n - 1), r0 = rw(n - 1), r1 = rw(0); if (c0 < 0 || r0 < 0 || c1 >= L.T * L.tw || r1 >= L.T * L.th) return nlcd(sc);
   for (const tj of new Set([Math.floor(r0 / L.th), Math.floor(r1 / L.th)])) for (const ti of new Set([Math.floor(c0 / L.tw), Math.floor(c1 / L.tw)])) {
     const im = new Image(); im.src = 'data:image/png;base64,' + L.tiles[tj * L.T + ti]; await im.decode(); const cv = document.createElement('canvas'); cv.width = L.tw; cv.height = L.th; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); tiles[tj + ',' + ti] = g.getImageData(0, 0, L.tw, L.th).data;
   }
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const c = col(i), r = rw(j); out[j * n + i] = Math.round(tiles[Math.floor(r / L.th) + ',' + Math.floor(c / L.tw)][((r % L.th) * L.tw + c % L.tw) * 4] / 30); }
-  if (S !== sc) return; S.lc = out; suggest(); terrKey = ''; if (open === 'slice' || open === 'map') setRadius(open === 'slice' && sug.r ? sug.r : radius);
+  gotCover(sc, out, 'ESA WorldCover 2021, mapped from Sentinel satellite images, in 20 m cells');
+}
+function gotCover(sc, out, src) {
+  if (S !== sc) return; S.lc = out; S.lcSrc = src; suggest(); terrKey = ''; if (open === 'slice' || open === 'map') setRadius(open === 'slice' && sug.r ? sug.r : radius);
 }
 async function goTo(la, lo, name) {
   const r = S && inScene(S, la, lo) ? S : SITES.find(s => inScene(s, la, lo));
@@ -505,6 +510,9 @@ async function enter(place) {
   setTimeout(() => { if (!motion && mode === 'live') { $('cal').hidden = true; pitch = -14; show('drag'); say('No motion sensor here. Drag to look around.'); } }, 2000);
 }
 $('go').onclick = () => enter(here);
+// a link ending in ?at=35.60,-88.82 opens that place, for planning a visit from a desk
+const AT = /[?&]at=(-?\d+\.?\d*),(-?\d+\.?\d*)/.exec(location.search);
+if (AT && !IN_CLAUDE) { $('go').textContent = `Open ${AT[1]}, ${AT[2]}`; $('go').onclick = () => enter(async () => { stopWatch(); try { await goTo(+AT[1], +AT[2], 'Chosen place'); return true; } catch (e) { say(e.message, 8000); return false; } }); }
 $('places').innerHTML = SITES.map((s, i) => `<button data-i="${i}">${esc(s.name)}</button>`).join('');
 $('places').onclick = e => { const b = e.target.closest('button'); if (b) enter(stored(+b.dataset.i)); };
 if (IN_CLAUDE) { $('go').hidden = true; $('noloc').hidden = false; $('offl').open = true; }
@@ -578,12 +586,62 @@ ${/^Loess/.test(m.pmc) ? `<h3>Measured on loess soils like this one</h3><table>$
     const wt = windOf(c);
     body = `<div class="fact big"><small>Tree throw hazard of ${esc(c.n || 'this soil')}</small><b style="color:${WINDS.find(w => w[0] === wt)[1]}">${wt}</b></div>
 <dl style="margin-top:12px">${row('Roots stopped by', wt === 'Not rated' ? '' : c.rk && c.rd != null ? `${c.rk.toLowerCase()} at ${c.rd} cm` : 'no limiting layer recorded')}${row('Wet soil in the wettest month', c.wd == null ? '' : c.wd === 0 ? 'at the surface' : `from ${c.wd} cm down`)}${p ? row('Slope ' + spot, `${v('slope').toFixed(v('slope') < 10 ? 1 : 0)}%`) : ''}</dl>
-<p class="note">USDA rates how well each soil anchors roots. A shallow or wet root zone raises the hazard. The rating leaves out the tree, the wind and the slope.</p>`;
+<p class="note">USDA rates how well each soil anchors roots. A shallow or wet root zone raises the hazard. The rating leaves out the tree, the wind and the slope.</p>${throwBlock(c, p, p ? v('slope') : 0, p ? v('aspect') : 0)}`; loadWind(S);
   }
   el.innerHTML = X + `<h2>${esc(m.short)}</h2><p class="sub">${esc([m.sym, m.phase].filter(Boolean).join(' · '))}</p><p class="sub">${esc([m.pmc, m.dr !== 'Not given' && m.dr, p && POSN[at('pos')][0]].filter(Boolean).join(' · '))}</p>
 <div class="tabs">${[['soil', 'Soil'], ['land', 'Land'], ['ero', 'Erosion'], ['trees', 'Trees']].map(t => `<button data-t="${t[0]}" aria-pressed="${t[0] === cardTab}">${t[1]}</button>`).join('')}</div>${body}`;
   el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cardTab = b.dataset.t; soilCard(); });
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cardC = +b.dataset.c; soilCard(); });
+  const sl = $('dbh'); if (sl) { sl.oninput = () => { dbh = +sl.value; $('dbhv').textContent = dbh + ' cm'; }; sl.onchange = () => { const y = el.scrollTop; soilCard(); el.scrollTop = y; }; }
+}
+
+// Outside the stored map: the USGS National Land Cover Database, lower 48 states, 30 m cells, asked for as a picture.
+const NLCD = [[70, 107, 159, 6], [222, 197, 197, 2], [217, 146, 130, 4], [235, 0, 0, 4], [171, 0, 0, 4], [179, 172, 159, 5], [104, 171, 95, 1], [28, 95, 44, 1], [181, 197, 143, 1], [204, 184, 121, 2], [223, 223, 194, 2], [220, 217, 57, 2], [171, 108, 40, 3], [184, 217, 235, 1], [108, 159, 184, 7]];
+async function nlcd(sc) {
+  if (IN_CLAUDE) return; const n = 240, k = HALF / mPerLon(sc.lat), q = HALF / mPerLat;
+  const u = `https://www.mrlc.gov/geoserver/mrlc_display/NLCD_2021_Land_Cover_L48/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=NLCD_2021_Land_Cover_L48&STYLES=&SRS=EPSG:4326&BBOX=${[sc.lon - k, sc.lat - q, sc.lon + k, sc.lat + q].map(v => v.toFixed(6)).join()}&WIDTH=${n}&HEIGHT=${n}&FORMAT=image/png`;
+  const res = await fetch(u); if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image')) return;
+  const bm = await createImageBitmap(await res.blob()), cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bm, 0, 0);
+  const d = g.getImageData(0, 0, n, n).data, out = new Uint8Array(n * n), memo = {}; let any = 0;
+  for (let row = 0; row < n; row++) for (let i = 0; i < n; i++) {
+    const o = (row * n + i) * 4; if (d[o + 3] < 128) continue; const key = d[o] << 16 | d[o + 1] << 8 | d[o + 2]; let c = memo[key];
+    if (c === undefined) { let best = 1e9; for (const e of NLCD) { const t = (e[0] - d[o]) ** 2 + (e[1] - d[o + 1]) ** 2 + (e[2] - d[o + 2]) ** 2; if (t < best) { best = t; c = e[3]; } } if (best > 600) c = 0; memo[key] = c; }
+    out[(n - 1 - row) * n + i] = c; any += c > 0;
+  }
+  if (any > n * n / 2) gotCover(sc, out, 'USGS National Land Cover Database 2021, mapped from Landsat satellite images, in 30 m cells');
+}
+
+// ---------- tree throw: where strong wind pushes, and what the roots would lift ----------
+let dbh = 40;
+async function loadWind(sc) {     // the 100 strongest gust hours of ten years, from the ERA5 weather record
+  if (sc.wind || IN_CLAUDE) return; sc.wind = 'wait';
+  try {
+    const j = await (await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${sc.lat.toFixed(2)}&longitude=${sc.lon.toFixed(2)}&start_date=2015-01-01&end_date=2024-12-31&hourly=wind_gusts_10m,wind_direction_10m&wind_speed_unit=kmh&timezone=GMT`)).json();
+    const g = j.hourly.wind_gusts_10m, dd = j.hourly.wind_direction_10m, ix = []; for (let i = 0; i < g.length; i++) if (g[i] != null && dd[i] != null) ix.push(i);
+    ix.sort((a, b) => g[b] - g[a]); const top = ix.slice(0, 100), to = new Array(8).fill(0); if (top.length < 100) throw 0;
+    top.forEach(i => to[Math.round(mod(dd[i] + 180) / 45) % 8]++); sc.wind = { to, lo: Math.round(g[top[99]]), hi: Math.round(g[top[0]]) };
+  } catch { sc.wind = 'none'; }
+  if (S === sc && open === 'card' && cardTab === 'trees') soilCard();
+}
+function rose(to, down) {     // eight spokes, each as long as its share; the dashed line points downslope
+  const m = Math.max(...to), P = (b, r) => `${(100 + Math.sin(b * D) * r).toFixed(1)},${(100 - Math.cos(b * D) * r).toFixed(1)}`;
+  return `<svg viewBox="0 0 200 200" width="190" height="190" style="display:block;margin:10px auto 4px" role="img" aria-label="Directions strong gusts push toward"><circle cx="100" cy="100" r="62" fill="none" stroke="var(--line)"/>
+${to.map((n, k) => n ? `<polygon points="${P(k * 45 - 14, 8)} ${P(k * 45 - 14, 8 + 54 * n / m)} ${P(k * 45 + 14, 8 + 54 * n / m)} ${P(k * 45 + 14, 8)}" fill="currentColor" opacity="${n === m ? .95 : .45}"/>` : '').join('')}
+${to.map((n, k) => { const [x, y] = P(k * 45, 84).split(','); return `<text x="${x}" y="${+y + 4}" text-anchor="middle" font-size="12" fill="currentColor" opacity="${n ? 1 : .4}">${['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][k]} ${n}%</text>`; }).join('')}
+${down == null ? '' : `<line x1="100" y1="100" x2="${P(down, 62).split(',')[0]}" y2="${P(down, 62).split(',')[1]}" stroke="#e0a030" stroke-width="2.5" stroke-dasharray="5 4"/>`}</svg>`;
+}
+function throwBlock(c, p, pct, asp) {
+  const w = S.wind, steep = p && pct >= LEVEL, lim = c.rk && c.rd != null ? c.rd : null, deep = Math.min(Math.round(dbh * 3.6), 200, lim ?? 1e9), by = lim != null && deep === lim ? `the ${c.rk.toLowerCase()}` : deep === 200 ? 'the 2 m limit seen in the field' : 'the size of the trunk';
+  const fall = IN_CLAUDE ? '<p class="note">The wind record needs the full page, opened in your phone browser.</p>' : !w || w === 'wait' ? '<p class="note">Reading ten years of wind here…</p>' : w === 'none' ? '<p class="note">The wind record did not load. Check the signal and open this card again.</p>'
+    : `${rose(w.to, steep ? asp : null)}<p class="note">Each bar is the share of the 100 strongest gust hours from 2015 to 2024 (${w.lo} to ${w.hi} km/h) that pushed toward that direction. Uprooted trees lie along the storm wind.${steep ? ` The dashed line points downslope, to the ${card(asp)}. On steep ground, about two thirds of 215 fallen trees lay downslope in one study.` : ''}</p>`;
+  const t = v => c.db ? `${f2(v * c.db)} t` : '';
+  return `<h3 class="sec">Where a tree here would likely fall</h3>${fall}
+<h3 class="sec">What the roots would lift</h3>
+<label class="slide"><span>Trunk width at chest height</span><b id="dbhv">${dbh} cm</b><input id="dbh" type="range" min="10" max="120" step="5" value="${dbh}"></label>
+<div class="fact"><small>Root plate depth, calculated</small><b>About ${deep} cm</b><span>Set by ${by}. The rule is 3.6 cm of depth for each cm of trunk width, up to 2 m.</span></div>
+<div class="fact"><small>Soil and roots in a root plate, measured</small><b>0.4 to 3.8 m³</b><span>56 uprooted birch on mineral soil.${c.db ? ` Filled with this soil at ${c.db} g/cm³, that is at most ${t(.41)} to ${t(3.8)}.` : ''} Means for spruce and beech in another study were 0.4 to 4.2 m³.</span></div>
+<p class="note">The fall directions are observed wind, and the link to tree fall is inferred. The weather record is a model on a grid of about 10 km, so trees and buildings near you are not in it.</p>
+<p class="src">${cite('Pawlik and others, 2026', 'https://doi.org/10.1002/ldr.70641')} · ${cite('Greenwood and others, 2021', 'https://doi.org/10.5194/gh-76-319-2021')} · ${cite('Robbins and others, 2014', 'https://doi.org/10.21236/ada606867')} · ${cite('Samariks and others, 2020', 'https://doi.org/10.3390/f12010020')} · ${cite('Pawlik and others, 2016', 'https://doi.org/10.1002/esp.3950')} · ${cite('ERA5 wind through Open-Meteo', 'https://open-meteo.com/en/docs/historical-weather-api')}</p>`;
 }
 
 // ---------- radius: how far the slice and the terrain view reach ----------
@@ -653,7 +711,7 @@ function terrainPanel() {
   $('panel').innerHTML = X + `<h2>Terrain</h2><p class="note">The ground around you, north up. The wedge shows where you face. Tap to stand somewhere else.</p><canvas id="map" width="720" height="720"></canvas>
 <label class="sl" for="rr">Radius<input type="range" id="rr" min="20" max="1000" step="10" value="${radius}"><output id="rro">${radius} m</output></label><button class="lnk" id="sug2"></button>
 <div class="tabs"><button data-v="elev" aria-pressed="${terr === 'elev'}">Elevation</button><button data-v="layer" aria-pressed="${terr === 'layer'}">Active layer</button></div><p class="note" id="tnote"></p>
-<p class="src">Elevation: public terrain tiles on a 5 m grid. Tree cover: ESA WorldCover 2021, mapped from Sentinel satellite images, in 20 m cells. The dashed ring is the suggested radius.</p>`;
+<p class="src">Elevation: public terrain tiles on a 5 m grid. ${S.lcSrc ? `Tree cover: ${S.lcSrc}. ` : ''}The dashed ring is the suggested radius.</p>`;
   $('rr').oninput = e => setRadius(+e.target.value); $('sug2').onclick = () => sug.r && setRadius(sug.r);
   $('panel').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { terr = b.dataset.v; terrainPanel(); });
   $('map').onclick = e => { const r = e.target.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 2 - 1) * radius, y = (1 - (e.clientY - r.top) / r.height * 2) * radius; if (Math.hypot(x, y) > radius) return; stopWatch(); moveTo(eye.x + x, eye.y + y); setRadius(radius); };
