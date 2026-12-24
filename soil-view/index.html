@@ -682,7 +682,7 @@ function treeBlock() {
   return `<div class="tiles">${tile('Height', `${tree.H.toFixed(1)} m`, `From ${tree.d.toFixed(1)} m away`)}${tile('Trunk width', `${Math.round(cm)} cm`, 'At chest height')}
 ${tile('Lean', tree.lean < 2 ? 'Under 2°' : `${Math.round(tree.lean)}° to the ${card(tree.dir)}`, tree.lean < 2 ? 'Too small to measure' : `If the whole tree leaned like this, the top would sit about ${off.toFixed(1)} m off the base`)}${tile('Stem volume', `${f2(cone)} to ${f2(cone * 3)} m³`, 'Between a cone and a cylinder')}
 ${tile('Dry mass above ground', `${f2(Math.min(...kg) / 1000)} to ${f2(Math.max(...kg) / 1000)} t`, 'Hardwood equations, each good to about 30%')}</div>
-<p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * 2 * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. Sloping ground between you and the tree adds error. Lean is the part seen from where you stood.</p>`;
+<p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. Sloping ground between you and the tree adds error. Lean is the part seen from where you stood.</p>`;
 }
 
 // ---------- tree throw: where strong wind pushes, and what the roots would lift ----------
