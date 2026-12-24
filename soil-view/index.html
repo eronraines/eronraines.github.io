@@ -637,7 +637,7 @@ function measDraw() {
   g.font = '600 13px system-ui'; for (const [k2, t] of [['B', 'Base'], ['L', 'Left edge'], ['R', 'Right edge'], ['T', 'Up the trunk']]) { const q = P[k2]; g.fillStyle = '#e0a030'; g.beginPath(); g.arc(q.x, q.y, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.textAlign = k2 === 'L' ? 'right' : 'left'; g.fillText(t, q.x + (k2 === 'L' ? -15 : 15), q.y + 4); }
 }
 function measStep() {
-  const T = [['Aim at the base of the trunk', 'Stand on level ground where you see the whole tree. If it leans, stand so it leans left or right. Hold the phone at the height shown below.'], ['Aim at the top of the tree', 'Stay where you are. Tilt up to the highest twig.'], ['Aim at the trunk at chest height', 'Keep the base of the trunk in view. The picture freezes when you tap.'], ['Drag the four dots', 'Put Base where the trunk meets the ground. Put the edges on the bark at chest height. Put the top dot on the middle of the trunk, as high as it runs straight.']][ms.step];
+  const T = [['Aim at the base of the trunk', 'Stand where you see the whole tree. If it leans, stand so it leans left or right. Hold the phone at the height shown below.'], ['Aim at the top of the tree', 'Stay where you are. Tilt up to the highest twig.'], ['Aim at the trunk at chest height', 'Keep the base of the trunk in view. The picture freezes when you tap.'], ['Drag the four dots', 'Put Base where the trunk meets the ground. Put the edges on the bark at chest height. Put the top dot on the middle of the trunk, as high as it runs straight.']][ms.step];
   $('mh').textContent = T[0]; $('mp').textContent = T[1]; $('mk').textContent = ms.step < 2 ? 'Mark' : ms.step === 2 ? 'Freeze' : 'Done'; $('mey').hidden = ms.step !== 0; $('ev').textContent = phoneH.toFixed(1) + ' m'; measDraw();
 }
 function measStart() {
@@ -647,8 +647,13 @@ function measStart() {
 function measEnd() { ms = null; $('meas').hidden = true; document.body.classList.remove('measuring'); measDraw(); }
 function measMark() {
   const c = $('mc'), w = c.clientWidth, h = c.clientHeight, a = tilt();
-  if (ms.step === 0) { if (a > -2 * D) return say('Aim lower, at the foot of the trunk.', 3000); ms.p0 = a; ms.d = phoneH / Math.tan(-a); ms.b = bearing(); if (ms.d > 60) return say('That is over 60 m away. Move closer.', 3000); }
-  else if (ms.step === 1) { if (a < ms.p0 + 5 * D) return say('Tilt up to the top of the tree.', 3000); ms.p1 = a; ms.H = phoneH + ms.d * Math.tan(a); }
+  if (ms.step === 0) {     // walk the line of sight out over the terrain until it meets the ground: that is the base, on whatever slope lies between
+    const b = bearing() * D, z0 = elev(eye.x, eye.y) + phoneH, t = Math.tan(a); let d = 0, prev = phoneH;
+    for (let q = .25; q <= 60; q += .25) { const gap = z0 + q * t - elev(eye.x + Math.sin(b) * q, eye.y + Math.cos(b) * q); if (gap <= 0) { d = q - .25 + .25 * prev / (prev - gap); break; } prev = gap; }
+    if (d < 1.5) return say(a > -1 * D ? 'The line of sight does not meet the ground within 60 m. Aim at the foot of the trunk, or move closer.' : 'Step back from the tree.', 4000);
+    ms.p0 = a; ms.d = d; ms.b = bearing(); ms.z0 = z0; ms.zb = z0 + d * t; ms.gs = (ms.zb - elev(eye.x, eye.y)) / d * 100;
+  }
+  else if (ms.step === 1) { if (a < ms.p0 + 5 * D) return say('Tilt up to the top of the tree.', 3000); ms.p1 = a; ms.H = ms.d * (Math.tan(a) - Math.tan(ms.p0)); }
   else if (ms.step === 2) {
     if (a - ms.p0 < 3 * D) return say('Aim higher on the trunk, about chest height.', 3000);
     ms.p2 = a; ms.h = unit(cross(dev.f, [0, 0, 1])); ms.v = cross(ms.h, dev.f); ms.r = unit(cross(dev.f, dev.u)); ms.u = cross(ms.r, dev.f);
@@ -662,7 +667,7 @@ function measCalc(m, w, h) {     // screen marks to the upright frame, then to m
   const B = up(m.pts.B), L = up(m.pts.L), R = up(m.pts.R), T = up(m.pts.T); if (B.y > -8) return null;
   const f = -B.y / Math.tan(m.p2 - m.p0), sl = m.d / Math.cos(m.p2), wd = Math.hypot(R.x - L.x, R.y - L.y) / f * sl;
   const rise = m.d * (Math.tan(m.p2 + Math.atan(T.y / f)) - Math.tan(m.p0)), side = (T.x - B.x) / f * sl, lean = Math.atan2(side, rise) / D;
-  return { d: m.d, H: m.H, w: wd, lean: Math.abs(lean), dir: mod(m.b + (lean > 0 ? 90 : -90)), f };
+  return { d: m.d, H: m.H, gs: m.gs, w: wd, lean: Math.abs(lean), dir: mod(m.b + (lean > 0 ? 90 : -90)), f };
 }
 function measDone() {
   const c = $('mc'), t = measCalc(ms, c.clientWidth, c.clientHeight); if (!t || !(t.w > .03 && t.w < 3)) return say('Check the dots. Base must sit below the edge dots.', 4000);
@@ -679,10 +684,10 @@ function treeBlock() {
   if (!tree) return '';
   const cm = tree.w * 100, kg = HARDWOOD.map(e => Math.exp(e[0] + e[1] * Math.log(cm))), cone = Math.PI / 12 * tree.w ** 2 * tree.H, off = tree.H * Math.tan(tree.lean * D);
   const tile = (k, t, s2) => `<div class="tile"><small>${k}</small><b>${t}</b>${s2 ? `<span>${s2}</span>` : ''}</div>`;
-  return `<div class="tiles">${tile('Height', `${tree.H.toFixed(1)} m`, `From ${tree.d.toFixed(1)} m away`)}${tile('Trunk width', `${Math.round(cm)} cm`, 'At chest height')}
+  return `<div class="tiles">${tile('Height', `${tree.H.toFixed(1)} m`, `From ${tree.d.toFixed(1)} m away, over ground that ${Math.abs(tree.gs) < 1 ? 'is level' : `${tree.gs > 0 ? 'rises' : 'falls'} ${Math.abs(tree.gs).toFixed(0)}%`}`)}${tile('Trunk width', `${Math.round(cm)} cm`, 'At chest height')}
 ${tile('Lean', tree.lean < 2 ? 'Under 2°' : `${Math.round(tree.lean)}° to the ${card(tree.dir)}`, tree.lean < 2 ? 'Too small to measure' : `If the whole tree leaned like this, the top would sit about ${off.toFixed(1)} m off the base`)}${tile('Stem volume', `${f2(cone)} to ${f2(cone * 3)} m³`, 'Between a cone and a cylinder')}
 ${tile('Dry mass above ground', `${f2(Math.min(...kg) / 1000)} to ${f2(Math.max(...kg) / 1000)} t`, cm > 73 ? 'Hardwood equations. This trunk is wider than the 73 cm trees they were built on' : 'Hardwood equations, each good to about 30%')}</div>
-<p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. Sloping ground between you and the tree adds error. Lean is the part seen from where you stood.</p>`;
+<p class="note">Measured with the tilt sensor and your marks. A tilt error of 1° moves the height by about ${f2(tree.d * D / Math.cos(Math.atan((tree.H - phoneH) / tree.d)) ** 2)} m. The distance uses the terrain map between you and the tree, on a 5 m grid, and your location to within the accuracy shown at the top. Lean is the part seen from where you stood.</p>`;
 }
 
 // ---------- tree throw: where strong wind pushes, and what the roots would lift ----------
