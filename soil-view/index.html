@@ -279,18 +279,40 @@ const isLand = () => opt.by in LAND, landAt = (x, y) => LAND[opt.by][1][cell(S.l
 const HUE = { Memphis: [28, 78], Loring: [48, 82], Grenada: [6, 66], Calloway: [330, 50], Henry: [288, 38], Falaya: [152, 46], Waverly: [186, 58], Collins: [108, 42], Adler: [82, 52], Convent: [168, 40], Sharkey: [226, 58], Tunica: [250, 48], Bonn: [310, 34], Robinsonville: [70, 45], Crevasse: [56, 40], Commerce: [130, 35], Bowdre: [268, 42], Water: [205, 75], Lexington: [18, 60], Natchez: [38, 60] };
 function hueOf(n) { const w = (n || '').split(/[ ,(]/)[0]; if (HUE[w]) return HUE[w]; if (/^(udorth|urban|made|arents|levee|borrow|graded|filled)/i.test(n)) return [30, 6]; if (/^gullied/i.test(n)) return [348, 80]; let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; return [h % 360, 50]; }
 // Parent material: the classes of the course's surface parent material map (USDA parent material of the largest soil; river and stream alluvium split by soil series)
-const PMS = [['Loess', '#e3c878'], ['Loess over Coastal Plain sediment', '#d08b45'], ['Coastal Plain sediment', '#b5482f'], ['Stream alluvium', '#7fb069'], ['Mississippi River alluvium, sandy and loamy', '#6fb7d6'], ['Mississippi River alluvium, clayey', '#3b5b92'], ['Fill and graded land', '#8d8d8d'], ['Gullied land, silty', '#a678b8'], ['Gullied land, sandy', '#7b3f8c'], ['Pits and mines', '#3a3a3a'], ['Water', '#cfe8f5'], ['Not rated', '#e6e6e6']];
+const PMS = [['Loess', '#e3c878'], ['Loess over Coastal Plain sediment', '#d08b45'], ['Coastal Plain sediment', '#b5482f'], ['Loess over terrace sediment', '#c9e265'], ['Upland Complex gravel', '#6b2d12'], ['Stream alluvium', '#7fb069'], ['Mississippi River alluvium, sandy and loamy', '#6fb7d6'], ['Mississippi River alluvium, clayey', '#3b5b92'], ['Fill and graded land', '#8d8d8d'], ['Gullied land, silty', '#a678b8'], ['Gullied land, sandy', '#7b3f8c'], ['Pits and mines', '#3a3a3a'], ['Water', '#cfe8f5'], ['Not rated', '#e6e6e6']];
 const RIVER = /^(AR|TN(157|167|097|045|095|131)|MS(033|143))/, CLAYS = ['Sharkey', 'Tunica', 'Bowdre', 'Roellen', 'Alligator', 'Dowling', 'Forestdale', 'Earle'], LOAMS = ['Crevasse', 'Bruno', 'Robinsonville', 'Convent', 'Commerce', 'Mhoon', 'Dubbs', 'Dundee', 'Beulah', 'Bosket', 'Amagon', 'Vacherie', 'Jeanerette'];
+// What lies below the surface material. Copied from the course parent material map, version 2. Depths in metres, surface = 0, negative down. Drill logs were compiled for Shelby County only.
+const PM_BELOW_SOIL = {
+ Lexington: 'Loess from 0 to about −0.8 or −1.0 m, then Coastal Plain sand (USDA soil survey).',
+ Providence: 'Loess from 0 to about −0.9 m, then Coastal Plain sand (USDA soil survey).',
+ Natchez: 'Leached loess from 0 to about −0.6 m, then loess that still holds lime (USDA soil survey).',
+ Tunica: 'Clay from 0 to about −0.7 m, then sandier river sediment (USDA soil survey).',
+ Bowdre: 'Clay from 0 to about −0.4 m, then loamy river sediment (USDA soil survey).',
+};
+const PM_BELOW = {
+ 'Loess': 'Loess from 0 to about −8 m, then gravel and sand of the Upland Complex. In 55 Shelby drill holes the loess ended between −1 and −15 m.',
+ 'Stream alluvium': 'Silt from 0 to about −5 m, then sand. In 52 Shelby drill holes the silt ended between −2 and −9 m.',
+ 'Mississippi River alluvium, sandy and loamy': 'Sand and gravel lie deeper, from about −10 m in 5 drill holes (−5 to −15 m).',
+ 'Mississippi River alluvium, clayey': 'Sand and gravel lie deeper, from about −10 m in 5 drill holes (−5 to −15 m).',
+ 'Fill and graded land': 'Fill is usually 1 to 4 m deep in 29 Shelby drill holes. Loess or creek silt lies below.',
+};
+function pmBelow(m) { const w = ((m.comps[0] || {}).n || '').trim().split(/[ ,(]/)[0]; return PM_BELOW_SOIL[w] || (m.area === 'TN157' ? PM_BELOW[m.pmc] : '') || ''; }
 function pmClass(m) {
   const c = m.comps[0] || {}, p = (c.pm || '').toLowerCase(), n = (c.n || m.name).trim(), w = n.split(/[ ,(]/)[0];
   if (/^(water|miscellaneous water)/i.test(n)) return 'Water';
   if (/^gullied/i.test(n)) return /sandy/i.test(m.name) ? 'Gullied land, sandy' : 'Gullied land, silty';
-  if (/^(gravel pit|pit|mines)/i.test(n)) return 'Pits and mines';
-  if (/^(udorthents|udults|levee|dam|spillway|borrow|urban|made land|arents|graded|filled)/i.test(n)) return 'Fill and graded land';
+  if (/^(gravel pit|pit|mines|borrow)/i.test(n)) return 'Pits and mines';
+  if (/^(udorthents|udults|levee|dam|spillway|urban|made land|arents|graded|filled)/i.test(n)) return 'Fill and graded land';
   if (w === 'Rosebloom' && !p) return 'Stream alluvium';
-  if (RIVER.test(m.area || '')) { if (CLAYS.includes(w)) return PMS[5][0]; if (LOAMS.includes(w)) return PMS[4][0]; }
-  if (/loess/.test(p)) return /over.*marine/.test(p) ? PMS[1][0] : 'Loess';
-  if (/marine/.test(p)) return PMS[2][0];
+  // The next five rules come from the course parent material map, version 2 (five counties).
+  if (m.area === 'TN167' && ['Amagon', 'Dubbs', 'Vacherie', 'Morganfield'].includes(w)) return 'Stream alluvium';   // Hatchie River and creek valleys
+  if (m.area === 'MS033' && /^(alluvial soils|land subject)/i.test(n)) return 'Mississippi River alluvium, sandy and loamy';
+  if (/gravelly/.test(p) && !p.includes('loess')) return 'Upland Complex gravel';
+  if (RIVER.test(m.area || '')) { if (CLAYS.includes(w)) return 'Mississippi River alluvium, clayey'; if (LOAMS.includes(w)) return 'Mississippi River alluvium, sandy and loamy'; }
+  if (/alluvium derived from loess/.test(p)) return 'Stream alluvium';
+  if (/loess over silty alluvium/.test(p)) return 'Loess over terrace sediment';
+  if (/loess/.test(p)) return /over.*marine/.test(p) ? 'Loess over Coastal Plain sediment' : 'Loess';
+  if (/marine/.test(p)) return 'Coastal Plain sediment';
   if (/alluvi/.test(p)) return 'Stream alluvium';
   return 'Not rated';
 }
@@ -608,7 +630,7 @@ function soilCard() {
     const ll = hz.map(h => { const y = h[1], b = Math.min(200, h[2] ?? 200), hh = b - y; return `<rect x="0" y="${y}" width="46" height="${hh}" fill="${/^H\d/.test(h[0]) ? (h[1] === 0 ? '#7a5a40' : h[4] >= 20 ? '#a9673a' : '#cda56b') : HZ(h[0] || '')}" stroke="#111"/><text x="54" y="${y + Math.min(13, hh / 2 + 5)}" font-weight="600">${esc(h[0])}</text>${hh > 27 ? `<text x="54" y="${y + 26}" font-size="10.5" fill="#a3a3a3">${esc(h[4] != null ? Math.round(h[4]) + '% clay' : '')}</text>` : ''}${hh > 39 && h[5] ? `<text x="54" y="${y + 38}" font-size="10.5" fill="#a3a3a3">pH ${esc(h[5])}</text>` : ''}`; }).join('');
     body = `${m.comps.length > 1 ? `<div class="comps">${m.comps.map((q, i) => `<button data-c="${i}" aria-pressed="${i === cardC}" style="flex:${q.pct || 1} 1 0;background:hsl(${hueOf(q.n)[0]} ${hueOf(q.n)[1]}% 70%)" aria-label="${esc(q.n)}, ${q.pct}%">${q.pct >= 18 ? esc(q.n) + ' ' : ''}${q.pct ?? ''}%</button>`).join('')}</div><p class="note">This map unit holds ${m.comps.length} soils. Tap one. The survey gives each share, not where it sits.</p>` : ''}
 <div class="two"><div>${hz.length ? `<svg viewBox="0 -2 124 206" width="100%" font-size="12" fill="#f5f5f5" font-family="inherit">${ll}</svg><small class="note">Top ${Math.min(200, hz[hz.length - 1][2])} cm</small>` : '<p class="note">No horizons given.</p>'}</div>
-<dl>${row('Soil', m.comps.length > 1 ? `${c.n}, ${c.pct}% of the map unit` : c.n)}${row('Parent material', c.pm)}${row('Drainage class', c.dr)}${row('Found on', [c.hill, c.geom].filter(Boolean).join(', ').toLowerCase())}${row('Mapped slope', c.sl != null ? `${c.sl} to ${c.sh}%` : '')}${row('Ecological site', c.eco)}${row('Subgroup', c.tax)}${row('Climate', c.t != null && c.p ? `${Math.round(c.t)} °C, ${Math.round(c.p / 10) * 10} mm of rain a year` : '')}</dl></div>${/^Loess/.test(m.pmc || '') && p && loessAt(p.x, p.y) != null ? `<div class="fact"><small>Loess thickness ${spot}, modeled</small><b>About ${f2(loessAt(p.x, p.y))} m</b><span>Depth to the base of the loess, fitted to Shelby County drill logs. The error is about 3 m.</span></div>` : ''}${/^Loess/.test(m.pmc || '') && /^(TN|MS|KY|LA)/.test(m.area || '') ? `<div class="fact"><small>Time this soil has had, inferred</small><b>Since about 13,000 to 10,000 radiocarbon years ago</b><span>Soils in Mississippi Valley loess began to form then (${cite('Muhs and others, 2001', 'https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=2292&context=usgsstaffpub')}). That is the most time it can have had. Erosion, grading or fill restart it.</span></div>` : ''}`;
+<dl>${row('Soil', m.comps.length > 1 ? `${c.n}, ${c.pct}% of the map unit` : c.n)}${row('Parent material', c.pm)}${row('Drainage class', c.dr)}${row('Found on', [c.hill, c.geom].filter(Boolean).join(', ').toLowerCase())}${row('Mapped slope', c.sl != null ? `${c.sl} to ${c.sh}%` : '')}${row('Ecological site', c.eco)}${row('Subgroup', c.tax)}${row('Climate', c.t != null && c.p ? `${Math.round(c.t)} °C, ${Math.round(c.p / 10) * 10} mm of rain a year` : '')}</dl></div>${pmBelow(m) ? `<div class="fact"><small>What lies below</small><span>${esc(pmBelow(m))}</span></div>` : ''}${/^Loess/.test(m.pmc || '') && p && loessAt(p.x, p.y) != null ? `<div class="fact"><small>Loess thickness ${spot}, modeled</small><b>About ${f2(loessAt(p.x, p.y))} m</b><span>Depth to the base of the loess, fitted to Shelby County drill logs. The error is about 3 m.</span></div>` : ''}${/^Loess/.test(m.pmc || '') && /^(TN|MS|KY|LA)/.test(m.area || '') ? `<div class="fact"><small>Time this soil has had, inferred</small><b>Since about 13,000 to 10,000 radiocarbon years ago</b><span>Soils in Mississippi Valley loess began to form then (${cite('Muhs and others, 2001', 'https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=2292&context=usgsstaffpub')}). That is the most time it can have had. Erosion, grading or fill restart it.</span></div>` : ''}`;
   } else if (!p && cardTab === 'land') body = '<p class="note">Tap the ground, or open Here, to read the land at one spot.</p>';
   else if (cardTab === 'land') {
     const pct = v('slope'), asp = v('aspect'), q = at('shape'), level = pct < LEVEL, sn = Math.round(sun(pct, asp)), R = k => { const x = Math.abs(1 / v(k)); return x > 5000 ? 'over 5 km' : `${x < 100 ? Math.round(x) : Math.round(x / 10) * 10} m`; };
