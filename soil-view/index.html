@@ -5,6 +5,7 @@
 <title>Soil view</title>
 <meta name="claude:search" content="A phone viewer that draws mapped soils onto the ground in front of you, the way PeakFinder labels mountains. A student shares their location, holds up the phone or opens a photo, and sees each soil map unit colored and labeled in perspective, with its components, horizons, slope and a slice of the land ahead. Augmented reality SSURGO soil map.">
 <meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://sdmdataaccess.sc.egov.usda.gov" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://claude.ai https://*.claude.ai https://*.claudeusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com; media-src 'self' blob: mediastream:; worker-src 'self' blob:; connect-src 'self' data: blob: https://sdmdataaccess.sc.egov.usda.gov https://elevation.nationalmap.gov https://ic.imagery1.arcgis.com https://www.mrlc.gov https://mesonet.agron.iastate.edu https://archive-api.open-meteo.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -166,7 +167,7 @@ textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line
 <script>
 {
 'use strict';
-const VER = 'Dec 25, 4:26 PM', note = self.soilNote; const $ = i => document.getElementById(i), D = Math.PI / 180;
+const VER = 'Dec 25, 4:51 PM', note = self.soilNote; const $ = i => document.getElementById(i), D = Math.PI / 180;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mod = a => ((a % 360) + 360) % 360;
 const IN_CLAUDE = !!self.claude;          // a claude.ai page cannot reach USDA or the phone's location
@@ -185,8 +186,8 @@ async function sda(query) {
   return rows.map(x => Object.fromEntries(h.map((k, i) => [k, x[i]])));
 }
 const mPerLat = 111195, mPerLon = la => 111195 * Math.cos(la * D);
-async function loadTerrain(lat, lon) {
-  const z = 15, n = 2 ** z * 256, px = lo => (lo + 180) / 360 * n, py = la => (1 - Math.asinh(Math.tan(la * D)) / Math.PI) / 2 * n;
+async function loadTerrain(lat, lon, z = 15) {
+  const n = 2 ** z * 256, px = lo => (lo + 180) / 360 * n, py = la => (1 - Math.asinh(Math.tan(la * D)) / Math.PI) / 2 * n;
   const lo = x => lon + x / mPerLon(lat), la = y => lat + y / mPerLat;
   const X0 = Math.floor((px(lo(-HALF)) - 1) / 256), X1 = Math.floor((px(lo(HALF)) + 1) / 256), Y0 = Math.floor((py(la(HALF)) - 1) / 256), Y1 = Math.floor((py(la(-HALF)) + 1) / 256);
   const c = document.createElement('canvas'); c.width = (X1 - X0 + 1) * 256; c.height = (Y1 - Y0 + 1) * 256;
@@ -201,10 +202,10 @@ async function loadTerrain(lat, lon) {
   }
   return out;
 }
-async function loadLive(lat, lon, name) {
+async function loadLive(lat, lon, name, dem0 = loadTerrain(lat, lon)) {
   const dx = HALF / mPerLon(lat), dy = HALF / mPerLat, W = lon - dx, E = lon + dx, S = lat - dy, T = lat + dy;
   const box = `geometry::STGeomFromText('POLYGON((${W} ${S},${E} ${S},${E} ${T},${W} ${T},${W} ${S}))',4326)`;
-  const [rows, dem] = await Promise.all([sda(`SELECT P.mukey, M.musym, M.muname, P.areasymbol, P.mupolygongeo.STIntersection(${box}).STAsText() AS wkt FROM mupolygon P INNER JOIN mapunit M ON M.mukey=P.mukey WHERE P.mupolygongeo.STIntersects(${box})=1`), loadTerrain(lat, lon)]);
+  const [rows, dem] = await Promise.all([sda(`SELECT P.mukey, M.musym, M.muname, P.areasymbol, P.mupolygongeo.STIntersection(${box}).STAsText() AS wkt FROM mupolygon P INNER JOIN mapunit M ON M.mukey=P.mukey WHERE P.mupolygongeo.STIntersects(${box})=1`), dem0]); note('soil shapes in');
   if (!rows.length) throw new Error('No soil survey data here');
   const keys = [...new Set(rows.map(r => String(+r.mukey)))].join(',');
   const pick = (col, t) => `(SELECT TOP 1 ${col} FROM ${t} q WHERE q.cokey=c.cokey)`;
@@ -225,7 +226,7 @@ function packDem(a) { const lo = a.reduce((x, y) => Math.min(x, y)), b = new Uin
 function unpackDem(p) { const s = atob(p.b), a = new Array(s.length / 2); for (let i = 0; i < a.length; i++) a[i] = p.lo + s.charCodeAt(2 * i) + 256 * s.charCodeAt(2 * i + 1); return a; }
 
 // ---------- scene ----------
-let S = null, eye = { x: 0, y: 0 }, acc = null;
+let S = null, eye = { x: 0, y: 0 }, acc = null, pend = '';
 function setScene(raw) {
   const z = Float32Array.from(Array.isArray(raw.dem) ? raw.dem : unpackDem(raw.dem), v => v / 100), id = new Uint16Array(GRID * GRID);
   raw.polys.forEach(([, rings], k) => {              // even-odd scanline fill
@@ -237,7 +238,9 @@ function setScene(raw) {
       for (let q = 0; q + 1 < xs.length; q += 2) for (let i = Math.max(0, Math.ceil((xs[q] + HALF) / CELL - .5)); i < GRID && -HALF + (i + .5) * CELL < xs[q + 1]; i++) id[j * GRID + i] = k + 1;
     }
   });
-  fine = scan = null; S = { ...raw, z, id }; S.mus.forEach(describe); landforms(); S.forms = forms(); buildMesh(); paintAll(); suggest(); loadCover().catch(() => {}); loadFar().catch(() => {});
+  fine = scan = null; S = { ...raw, z, id, forms: [], pic: {}, ready: false }; const none = new Uint8Array(GRID * GRID), nil = new Float32Array(GRID * GRID); S.land = { slope: none, aspect: none, shape: none, pos: none, ero: none, creep: none }; S.val = { slope: nil, aspect: nil, down: nil, across: nil, creep: nil };
+  S.mus.forEach(describe); buildMesh(); paintAll(); if (raw.draft) return; suggest(); const sc = S;      // the land and soils show at once; land shape, land cover and the far hills follow
+  setTimeout(async () => { if (!await landforms()) return; sc.forms = forms(); sc.vis = null; ridgeKey = ''; sc.ready = true; paintAll(); note('all ready'); if (pend) { const p = pend; pend = ''; say(''); if (!open) panel(p); } loadCover().catch(() => {}); loadFar().catch(() => {}); loadFine().catch(() => {}); }, 50);
 }
 // Finer ground laid over the 5 m grid: 1 m USGS lidar near the student, and what the camera scans. Each patch holds height differences from the grid, faded to zero at its edge.
 let fine = null, scan = null;
@@ -275,15 +278,15 @@ function fit(z, R) {         // best-fit quadratic surface in a window 2R+1 cell
   const w = f => Float64Array.from({ length: n }, (_, i) => f(i - R)), one = w(() => 1 / n), lin = w(i => i / (n * m2) / STEP), sq = w(i => 2 * (i * i - m2) / q4 / STEP / STEP), a = pass(z, one, 1, 0), b = pass(z, lin, 1, 0), c = pass(z, sq, 1, 0);
   return { x: pass(b, one, 0, 1), y: pass(a, lin, 0, 1), xx: pass(c, one, 0, 1), yy: pass(a, sq, 0, 1), xy: pass(b, lin, 0, 1) };
 }
-function landforms() {
-  const G = GRID, f = () => new Float32Array(G * G), u = () => new Uint8Array(G * G), z = S.z;
-  const s1 = fit(z, 1), s6 = fit(z, 6);          // 15 m for slope (published 9 m, finer than this grid); 65 m for curvature (published 63 m)
+async function landforms() {        // works in short turns, so the screen keeps answering
+  const sc = S, rest = async () => { if (performance.now() - t0 < 60) return true; await new Promise(k => setTimeout(k)); t0 = performance.now(); return S === sc; }; let t0 = performance.now(); const G = GRID, f = () => new Float32Array(G * G), u = () => new Uint8Array(G * G), z = S.z;
+  const s1 = fit(z, 1); if (!await rest()) return false; const s6 = fit(z, 6); if (!await rest()) return false;          // 15 m for slope (published 9 m, finer than this grid); 65 m for curvature (published 63 m)
   const disc = (R, g) => { for (let b = -Math.floor(R); b <= R; b++) for (let a = -Math.floor(R); a <= R; a++) if (a * a + b * b <= R * R) g(a, b); };
   const mean = new Float32Array(N * N), near = []; disc(2.4, (a, b) => near.push([a, b]));   // 12 m: Quarrier et al. smoothed 4 m terrain over a three-cell radius
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0; for (const [a, b] of near) t += z[clamp(j + b, 0, N - 1) * N + clamp(i + a, 0, N - 1)]; mean[j * N + i] = t / near.length; }
+  for (let j = 0; j < N; j++) { if (!await rest()) return false; for (let i = 0; i < N; i++) { let t = 0; for (const [a, b] of near) t += z[clamp(j + b, 0, N - 1) * N + clamp(i + a, 0, N - 1)]; mean[j * N + i] = t / near.length; } }
   const ring = []; disc(27, (a, b) => { if (!(a & 1) && !(b & 1)) ring.push([a, b]); });      // 135 m radius (45 cells of 3 m in the authors' code), sampled every 10 m
   const L = { slope: u(), aspect: u(), shape: u(), pos: u(), ero: u(), creep: u() }, V = { slope: f(), aspect: f(), down: f(), across: f(), creep: f() };
-  for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
+  for (let j = 0; j < G; j++) { if (!await rest()) return false; for (let i = 0; i < G; i++) {
     const k = j * N + i, q = j * G + i, g1 = Math.hypot(s1.x[k], s1.y[k]), pct = 100 * g1, deg = Math.atan(g1) / D, asp = mod(Math.atan2(-s1.x[k], -s1.y[k]) / D);
     const x = s6.x[k], y = s6.y[k], g2 = x * x + y * y, up = 1 + g2, { xx, yy, xy } = s6;
     const down = g2 ? (xx[k] * x * x + 2 * xy[k] * x * y + yy[k] * y * y) / (g2 * up ** 1.5) : 0, across = g2 ? (xx[k] * y * y - 2 * xy[k] * x * y + yy[k] * x * x) / (g2 * Math.sqrt(up)) : 0;
@@ -298,8 +301,8 @@ function landforms() {
       const mm = V.creep[q] = 1e6 * CREEP * (mean[k + 1] + mean[k - 1] + mean[k + N] + mean[k - N] - 4 * mean[k]) / STEP / STEP;   // mm per 1,000 years; below 0 is loss
       L.creep[q] = mm < -PRAIRIE ? 1 : mm < 0 ? 2 : mm <= PRAIRIE ? 3 : 4;
     } else V.creep[q] = NaN;
-  }
-  S.land = L; S.val = V; S.pic = {};
+  } }
+  S.land = L; S.val = V; S.pic = {}; return true;
 }
 function picOf(key) {        // each layer is colored the first time it is shown
   if (S.pic[key]) return S.pic[key]; const G = GRID, arr = S.land[key], cv = document.createElement('canvas'); cv.width = cv.height = G; const g = cv.getContext('2d'), im = g.createImageData(G, G);
@@ -630,7 +633,7 @@ function draw() {
 function readout() {
   const p = hit(W / 2, H / 2), m = p && muAt(p.x, p.y), here = muAt(eye.x, eye.y); la = m && isLand() ? landAt(p.x, p.y) : null; last = { p, m };
   $('where').innerHTML = `${esc(S.name)}<small>Facing ${card(bearing())}, ${Math.round(bearing()) % 360}°${acc ? ` · ±${Math.round(acc)} m` : ''}</small>`;
-  $('lsw').style.background = la ? la[1] : m ? colorOf(m) : 'none'; $('l1').textContent = la ? la[0] : m ? `${m.sym}  ${m.short}` : 'Sky or beyond the map';
+  $('lsw').style.background = la ? la[1] : m ? colorOf(m) : 'none'; $('l1').textContent = la ? la[0] : m ? `${m.sym}  ${m.short}` : S.none ? 'No soil survey data here' : S.failed ? 'The soils did not load' : S.draft && !S.mus.length ? 'Loading the soil names…' : 'Sky or beyond the map';
   $('l2').textContent = la ? `${m.sym}  ${m.short} · ${dist(p.d)} away` : m ? `${opt.by === 'wind' ? 'Tree throw: ' + windOf(m.comps[0]).toLowerCase() + ' · ' : m.phase ? m.phase + ' · ' : ''}${dist(p.d)} away` : here ? `You are standing on ${here.sym}, ${here.short}` : 'Aim the circle at the ground';
   if (open === 'slice') drawSlice(); if (open === 'map') drawMap();
 }
@@ -693,14 +696,14 @@ function tiffF32(buf) {                  // the plain 32-bit tiles the USGS serv
   off.forEach((p, k) => { const x0 = k % nx * tw, y0 = Math.floor(k / nx) * th; for (let y = 0; y < th && y0 + y < H; y++) for (let x = 0; x < tw && x0 + x < W; x++) out[(y0 + y) * W + x0 + x] = v.getFloat32(p + 4 * (y * tw + x), le); }); return out;
 }
 async function loadFine() {              // 1 m grid, 300 m across, from the USGS 3D Elevation Program
-  if (IN_CLAUDE || fineBusy || !S || (fine && Math.max(Math.abs(eye.x - fine.x), Math.abs(eye.y - fine.y)) < 60)) return; fineBusy = true; const sc = S, h = 150, s = 1, n = 301, x = Math.round(eye.x / 100) * 100, y = Math.round(eye.y / 100) * 100;   // whole blocks, never the exact spot
+  if (IN_CLAUDE || fineBusy || !S?.ready || (fine && Math.max(Math.abs(eye.x - fine.x), Math.abs(eye.y - fine.y)) < 60)) return; fineBusy = true; const sc = S, h = 150, s = 1, n = 301, x = Math.round(eye.x / 100) * 100, y = Math.round(eye.y / 100) * 100;   // whole blocks, never the exact spot
   try {
     const kx = mPerLon(sc.lat), lo = m => (sc.lon + m / kx).toFixed(8), la = m => (sc.lat + m / mPerLat).toFixed(8);
     const res = await fetch(`https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=${[lo(x - h - .5), la(y - h - .5), lo(x + h + .5), la(y + h + .5)].join()}&bboxSR=4326&imageSR=4326&size=${n},${n}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image`); if (!res.ok) return;
     const z = tiffF32(await res.arrayBuffer()); if (S !== sc || z.some(v => !(v > -500 && v < 9000))) return;
     const d = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const e = Math.min(i, j, n - 1 - i, n - 1 - j); d[j * n + i] = (z[(n - 1 - j) * n + i] - grid5(x - h + i, y - h + j)) * clamp(e / 15, 0, 1); }
     fine = { x, y, h, s, n, d, id: `${x},${y}` }; patchMesh(fine, 3); if (scan) patchMesh(scan, 1); terrKey = '';
-  } catch {} finally { fineBusy = false; if (S !== sc) loadFine().catch(() => {}); else if (!fine) setTimeout(() => loadFine().catch(() => {}), 20000); }
+  } catch {} finally { fineBusy = false; if (fine) note('1 m lidar in'); if (S !== sc) loadFine().catch(() => {}); else if (!fine) setTimeout(() => loadFine().catch(() => {}), 20000); }
 }
 async function loadFar() {               // hills out to 6 km, for the skyline
   far = null; if (IN_CLAUDE) return; const sc = S, h = 6000, s = 60, n = 201, z = 12, kx = mPerLon(sc.lat), px = lon => (lon + 180) / 360 * 2 ** z * 256, py = lat => (1 - Math.log(Math.tan(lat * D) + 1 / Math.cos(lat * D)) / Math.PI) / 2 * 2 ** z * 256;
@@ -710,11 +713,29 @@ async function loadFar() {               // hills out to 6 km, for the skyline
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = (clamp(Math.floor(py(sc.lat + (-h + j * s) / mPerLat) - Y0 * 256), 0, c.height - 1) * c.width + clamp(Math.floor(px(sc.lon + (-h + i * s) / kx) - X0 * 256), 0, c.width - 1)) * 4; d[j * n + i] = q[k] * 256 + q[k + 1] + q[k + 2] / 256 - 32768; }
   if (S === sc) far = { h, s, n, d };
 }
+let blockN = 0;
+function openBlock(lat, lon, name) {      // resolves as soon as there are hills to draw: a light terrain first, then the soil names, then the full terrain
+  const n = ++blockN, now = () => n === blockN; let light = null, full = null, raw = null, stage = ''; say('Drawing the land…', 0);
+  return new Promise((ok, no) => {
+    const put = () => {
+      if (!now()) return ok(); const dem = full || light; if (!dem) return; const st = (full ? 'full' : 'light') + (raw ? '+soils' : ''); if (st === stage) return; stage = st;
+      setScene({ ...(raw || { name, lat, lon, mus: [], polys: [] }), dem, draft: !(full && raw) }); seen(); note(`drawn: ${st}`); say(raw ? '' : 'Loading the soil names…', 0); ok();
+    };
+    const tries = async f => { for (let i = 0; ; i++) try { return await Promise.race([f(), new Promise((_, k) => setTimeout(() => k(new Error('slow')), 25000))]); } catch (e) { note('load failed: ' + e.message); if (i === 2 || !now() || /No soil/.test(e.message)) throw e; await new Promise(k => setTimeout(k, 1500)); } };
+    const first = loadTerrain(lat, lon, 13).then(d => { light = d; put(); }, () => {});
+    const a = Promise.race([first, new Promise(k => setTimeout(k, 3000))]).then(() => tries(() => loadTerrain(lat, lon))).then(d => { full = d; put(); });
+    const b = tries(() => loadLive(lat, lon, name, null)).then(d => { raw = d; put(); });
+    Promise.all([a, b]).catch(e => {
+      if (!now()) return ok(); const none = /No soil/.test(e.message), t = none ? 'No soil survey data here.' : 'The soils did not load. Tap any button below to try again.';
+      if (S && S.lat === lat && S.lon === lon) { S.failed = none ? null : [lat, lon, name]; S.none = none; say(t, 0); ok(); } else no(new Error(none ? t : 'Could not load this place. Check your signal, or open a stored site.'));
+    });
+  });
+}
 async function goTo(la, lo, name) {
   const S0 = S, r = S && inScene(S, la, lo) ? S : SITES.find(s => !s.stub && inScene(s, la, lo));
-  if (r) { if (r !== S) setScene(r); } else {
+  if (r) { if (r !== S) { blockN++; setScene(r); } } else {
     if (IN_CLAUDE) throw new Error('This preview holds only the stored sites.');
-    say('Loading soils and terrain…', 0); try { setScene(await Promise.race([loadLive(Math.round(la * 100) / 100, Math.round(lo * 100) / 100, name || 'Your location'), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 45000))])); } catch (e) { throw new Error(/No soil/.test(e.message) ? 'No soil survey data here.' : 'Could not load soils here. Check your signal, or open a stored site.'); } finally { say(''); }
+    await openBlock(Math.round(la * 100) / 100, Math.round(lo * 100) / 100, name || 'Your location');
   }
   glideTo((lo - S.lon) * mPerLon(S.lat), (la - S.lat) * mPerLat, r === S0);
 }
@@ -722,10 +743,12 @@ function stopWatch() { if (watch != null) navigator.geolocation.clearWatch(watch
 function locate() {
   return new Promise((ok, no) => {
     if (!navigator.geolocation) return no(new Error('This browser gives no location.')); let first = true; stopWatch();
-    watch = navigator.geolocation.watchPosition(async p => { acc = p.coords.accuracy; if (first) note(`location found, good to ${Math.round(acc)} m`); if (busy) return; busy = true; try { await goTo(p.coords.latitude, p.coords.longitude); if (first) ok(); first = false; } catch (e) { if (first) no(e); first = false; } busy = false; }, er => { note(`location error ${er.code}: ${er.message}`); if (first) no(new Error(er.code === 3 ? 'The phone did not find its location in time. Try again, or open a stored site below.' : 'Location is off for this page. Allow it in the browser settings, then try again. Or open a stored site below.')); first = false; }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+    const got = async p => { acc = p.coords.accuracy; if (first) note(`location found, good to ${Math.round(acc)} m`); if (busy) return; busy = true; try { await goTo(p.coords.latitude, p.coords.longitude); if (first) ok(); first = false; } catch (e) { if (first) no(e); first = false; } busy = false; };
+    navigator.geolocation.getCurrentPosition(p => { if (first && !busy && p.coords.accuracy < 1500) got(p); }, () => {}, { enableHighAccuracy: false, maximumAge: 600000, timeout: 8000 });
+    watch = navigator.geolocation.watchPosition(got, er => { note(`location error ${er.code}: ${er.message}`); if (first) no(new Error(er.code === 3 ? 'The phone did not find its location in time. Try again, or open a stored site below.' : 'Location is off for this page. Allow it in the browser settings, then try again. Or open a stored site below.')); first = false; }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
   });
 }
-const here = async () => { say('Finding your location…', 0); try { await locate(); say(''); return true; } catch (e) { stopWatch(); say(e.message, 8000); return false; } };
+const here = async () => { say('Finding your location…', 0); try { await locate(); return true; } catch (e) { stopWatch(); say(e.message, 8000); return false; } };
 const stored = i => async () => { stopWatch(); if (SITES[i].stub) { say('Loading the stored site…', 0); try { await fullSites(); } catch { say('The stored site did not load. Check your signal and try again.', 8000); return false; } say(''); } setScene(SITES[i]); moveTo(0, 0); return true; };
 
 // ---------- camera and views ----------
@@ -741,10 +764,12 @@ async function enter(place) {
   let asked = Promise.resolve('no prompt'); try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) asked = DeviceOrientationEvent.requestPermission(); } catch (e) { note('motion prompt failed: ' + e.message); }
   asked = Promise.race([asked.catch(e => 'refused: ' + e.message), new Promise(k => setTimeout(() => k('no answer in 25 s'), 25000))]); asked.then(v => note('motion permission: ' + v));
   addEventListener('deviceorientationabsolute', onMotion); addEventListener('deviceorientation', onMotion);
-    const go = $('go'), was = go.textContent; go.textContent = 'Loading…'; let ok = false; const cam = startCam(); try { ok = await place(); } catch (e) { say('Could not open this place. ' + (e.message || ''), 9000); } go.textContent = was; if (!ok) { cam.then(stopCam); return; } cam.then(() => S && restyle());
-  adjY = adjP = 0; locked = false; lockOff = relA = null; pitch = 0; show('live'); note('view opened');
+  adjY = adjP = 0; locked = false; lockOff = relA = null; pitch = 0; const cam = startCam(); show('live'); note('view opened');
   $('calh').textContent = 'Lay the phone flat for a second'; $('calp').textContent = 'This lets the compass find north. Or drag the lines onto the land.'; $('cal').hidden = false; setTimeout(() => $('cal').hidden = true, 15000);
-  asked.then(() => setTimeout(() => { if (!motion && mode === 'live') { $('cal').hidden = true; pitch = -14; show('drag'); say('No motion sensor here. Drag to look around.'); note('no motion events'); } }, 2500));
+  cam.then(() => { if ($('start').hidden) restyle(); });
+  let ok = false; try { ok = await place(); } catch (e) { say('Could not open this place. ' + (e.message || ''), 9000); }
+  if (!ok) { cam.then(stopCam); $('cal').hidden = true; $('start').hidden = false; return; }
+  asked.then(() => setTimeout(() => { if (!motion && mode === 'live' && $('start').hidden) { $('cal').hidden = true; pitch = -14; show('drag'); say('No motion sensor here. Drag to look around.'); note('no motion events'); } }, 2500));
 }
 $('go').disabled = false; $('go').textContent = 'Use my location'; $('go').onclick = () => enter(here);
 // a link ending in ?at=35.60,-88.82 opens that place, for planning a visit from a desk
@@ -1413,8 +1438,9 @@ function menuPanel() {
     if (k === 'vx') { opt.vx = { 1: 2, 2: 4, 4: 1 }[opt.vx] || 1; keep(); seen(); menuPanel(); } else if (k === 'align') { open = ''; panel('align'); } else if (k === 'photo') { closePanel(); $('file').click(); } else if (k === 'save') { closePanel(); savePic(); } else if (k === 'home') goHome();
     else { if (camOn) stopCam(); else if (!await startCam()) say('The camera is not available here. Allow it in the browser settings.', 7000); closePanel(); } });
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => panel(b.dataset.p));
-$('more').onclick = () => panel('menu'); $('look').onclick = () => showCard(last.m, last.p);
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { if (S?.ready || b.dataset.p === 'shared') return panel(b.dataset.p); wait(b.dataset.p, b.textContent.trim()); });
+$('more').onclick = () => panel('menu'); $('look').onclick = () => { if (S?.ready) showCard(last.m, last.p); else wait('under', 'The soil card'); };
+function wait(p, t) { if (S?.none) return say('No soil survey data here.', 6000); pend = p; if (S?.failed) { const f = S.failed; S.failed = null; openBlock(...f).catch(e => say(e.message, 8000)); } say(`${t} opens as soon as the soils are in…`, 0); }
 $('h').oninput = e => { rise = +e.target.value; const h = eyeH(); $('hv').textContent = rise < 2 ? 'Eye level' : `${h < 10 ? h.toFixed(1) : Math.round(h)} m`; if (mode === 'drag' && rise > 20 && pitch > -12) pitch = -14; seen(); };
 let fadeT, paintT; const fadeHide = () => { clearTimeout(fadeT); fadeT = setTimeout(() => $('fade').hidden = true, 3000); };
 $('fadeb').onclick = () => { if (!opt.fill) { opt.fill = true; keep(); paintAll(); } if (!$('fade').hidden) return $('fade').hidden = true; $('tr2').value = opt.trans; $('fade').hidden = false; fadeHide(); };
