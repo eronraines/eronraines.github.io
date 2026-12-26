@@ -72,7 +72,7 @@
       return numeric(l, only(r.v, val, cellOf), i => range(l, lo[cellOf(i)], hi[cellOf(i)]));
     }
     if (!q) throw missing('This map is stored for the five teaching sites only.');
-    const [dx, dy] = shift(q); let F; try { F = await app.more(`mods/layers/${q[0]}/${l.id}.json`); } catch (e) { throw missing(navigator.onLine === false ? 'No signal. Try again when you are connected.' : 'This map does not cover this site.'); }
+    const [dx, dy] = shift(q); let F; try { F = await app.more(`mods/layers/${q[0]}/${l.id}.json`); } catch (e) { throw missing(/40[34]/.test(e.message) ? 'This map does not cover this site.' : 'This map did not load. Check your signal and try again.'); }
     if (l.ty === 'class') {
       const raw = unpack(F.b[0]).map(v => v === v ? F.codes[v] : -1), n = F.n, c = 2 * F.r / n; let code = null, fitted = false;
       if (!l.raw) try { await fitter(); const coarse = { w: n, h: n, code: raw, at: (x, y) => [(x + dx + F.r) / c - .5, (y + dy + F.r) / c - .5] };
