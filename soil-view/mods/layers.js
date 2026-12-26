@@ -51,11 +51,13 @@
   function classes(names, code, gone = NONE) { const keys = Object.keys(names).map(Number), pos = new Map(keys.map((k, i) => [k, i + 1])), cells = new Uint8Array(G * G); for (let q = 0; q < G * G; q++) cells[q] = pos.get(code[q]) || 0; const cls = [gone, ...keys.map(k => names[k])]; return { cells, cls, at: q => cls[cells[q]][0] }; }
   const range = (l, lo, hi) => lo === lo && hi === hi ? ` (${lo.toFixed(l.dp || 0)} to ${hi.toFixed(l.dp || 0)})` : '', missing = t => { const e = new Error(t); e.plain = true; return e; };
 
+  // A smoothed map must not invent a value where the publisher gives none. val: the publisher's cells, cellOf: which cell a spot falls in.
+  const only = (v, val, cellOf) => { const o = Float32Array.from(v); for (let i = 0; i < o.length; i++) { const x = val[cellOf(i)]; if (x !== x || x === undefined) o[i] = NaN; } return o; };
   async function build(l, d) {
     const S = app.S, q = site();
     if (l.ty === 'solus') {
       let r = null; try { await fitter(); r = await self.soilLayer(l.id, l.id === 'resdept' ? 0 : DEPTHS[d][0], S.z, app.N, app.STEP, S.lat, S.lon); } catch (e) { if (!l.sv) throw e; }
-      if (r) { const C = r.coarse, near = i => { const x = (i % G) * 5 - 1197.5, y = Math.floor(i / G) * 5 - 1197.5, [a, b] = C.at(x, y), k = Math.round(b) * C.w + Math.round(a); return range(l, C.lo[k], C.hi[k]); }; return numeric(l, r.v, near); }
+      if (r) { const C = r.coarse, cellOf = i => { const [a, b] = C.at((i % G) * 5 - 1197.5, Math.floor(i / G) * 5 - 1197.5); return Math.round(b) * C.w + Math.round(a); }; return numeric(l, only(r.v, C.val, cellOf), i => range(l, C.lo[cellOf(i)], C.hi[cellOf(i)])); }
       if (!l.sv) throw missing('This map is stored for the Memphis area only.'); l = { ...l, ty: 'surv', id: l.sv, swap: 1 };
     }
     if (l.ty === 'surv') { await survey(); const cm = DEPTHS[d][2], at = S.mus.map(m => surveyAt(m, l.id, cm)), o = numeric(l, perUnit(m => { const r = surveyAt(m, l.id, cm); return r ? r[0] : NaN; }), i => { const r = at[S.polys[S.id[i] - 1][0]]; return r ? range(l, r[1], r[2]) : ''; }); o.swap = l.swap; return o; }
@@ -66,8 +68,8 @@
     }
     if (l.ty === 'nit') {                   // soil nitrogen: 250 m cells, spread smoothly by the topo work
       const L = q && (await app.more(`land/more/${q[0] === 'big-river-crossing' ? 'bigriver' : q[0].replace('-', '')}.json`)).soilgrids_nitrogen_g_kg; if (!L) throw missing('This map is stored for the five teaching sites only.'); await fitter();
-      const [dx, dy] = shift(q), a = L.at, at = (x, y) => [a[0] + a[1] * (x + dx) + a[2] * (y + dy), a[3] + a[4] * (x + dx) + a[5] * (y + dy)], k = NDEP[d], f = t => Float32Array.from(L[t][k], v => v === null ? NaN : v), lo = f('lo'), hi = f('hi'), r = self.fitGrid({ z: S.z, n: app.N, step: app.STEP, land: false, coarse: { w: L.w, h: L.h, val: f('val'), lo, hi, at } });
-      return numeric(l, r.v, i => { const [u, v] = at((i % G) * 5 - 1197.5, Math.floor(i / G) * 5 - 1197.5), c = Math.round(v) * L.w + Math.round(u); return range(l, lo[c], hi[c]); });
+      const [dx, dy] = shift(q), a = L.at, at = (x, y) => [a[0] + a[1] * (x + dx) + a[2] * (y + dy), a[3] + a[4] * (x + dx) + a[5] * (y + dy)], k = NDEP[d], f = t => Float32Array.from(L[t][k], v => v === null ? NaN : v), lo = f('lo'), hi = f('hi'), val = f('val'), r = self.fitGrid({ z: S.z, n: app.N, step: app.STEP, land: false, coarse: { w: L.w, h: L.h, val, lo, hi, at } }), cellOf = i => { const [u, v] = at((i % G) * 5 - 1197.5, Math.floor(i / G) * 5 - 1197.5); return Math.round(v) * L.w + Math.round(u); };
+      return numeric(l, only(r.v, val, cellOf), i => range(l, lo[cellOf(i)], hi[cellOf(i)]));
     }
     if (!q) throw missing('This map is stored for the five teaching sites only.');
     const [dx, dy] = shift(q); let F; try { F = await app.more(`mods/layers/${q[0]}/${l.id}.json`); } catch (e) { throw missing(navigator.onLine === false ? 'No signal. Try again when you are connected.' : 'This map does not cover this site.'); }
