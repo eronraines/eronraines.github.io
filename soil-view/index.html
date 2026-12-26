@@ -170,7 +170,7 @@ textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line
 // The app log. It records taps, errors and loading steps, and sends them to the instructor's own server, never to anyone else.
 // Who is logged: a person with an invite who accepted the terms (name and place too), a phone that opened the ?test address, or everyone if the server says "all".
 // Texts for the server hold button ids only: no typed words, no place names, no coordinates. Only 'place' holds a position, and only for an accepted invite.
-self.soilVer = 'Dec 26, 5:44 PM'; self.soilShare = "https://skylog-admin.tail399189.ts.net:10000".replace(/^SHARE.*/, '');
+self.soilVer = 'Dec 26, 5:54 PM'; self.soilShare = "https://skylog-admin.tail399189.ts.net:10000".replace(/^SHARE.*/, '');
 (() => {
   const URL0 = "https://skylog-admin.tail399189.ts.net:10000", t0 = performance.now(), L = [], $ = i => document.getElementById(i); let n = 0;
   const get = k => { try { return localStorage[k] || ''; } catch (e) { return ''; } }, put = (k, v) => { try { if (v) localStorage[k] = v; else localStorage.removeItem(k); } catch (e) {} };
@@ -202,7 +202,7 @@ self.soilVer = 'Dec 26, 5:44 PM'; self.soilShare = "https://skylog-admin.tail399
   async function flush() {
     if (S.busy || !S.q.length || !may() || performance.now() < S.at) return; S.busy = true; const id = S.s, e = S.sending = S.q.splice(0, 120);
     try { const j = await ask('/api/log', body(e)); S.fails = 0; S.at = performance.now() + 900; if (j.ok === false) { S.mode = ''; S.q = []; S.at = performance.now() + 60000; setTimeout(hello, 60000); } }
-    catch (x) { if (id === S.s && !(x.status >= 400 && x.status < 429)) S.q = e.concat(S.q); S.at = performance.now() + Math.min(60000, 3000 * 2 ** S.fails++); }
+    catch (x) { if (id === S.s && x.status !== 400 && x.status !== 413) S.q = e.concat(S.q); S.at = performance.now() + Math.min(60000, 3000 * 2 ** S.fails++); }
     S.sending = null; S.busy = false; keep();
   }
   // Asks the server who is logged, opens an invite, and shows the terms once. A server that does not answer changes nothing in the app.
@@ -224,7 +224,7 @@ self.soilVer = 'Dec 26, 5:44 PM'; self.soilShare = "https://skylog-admin.tail399
     helloing = false; words(); await flush(); await past();
   }
   async function past() { if (!S.met || !may() || S.older || !boxes().length) return; S.older = true; try { await older(); } catch (e) {} S.older = false; }
-  setInterval(past, 20000);
+  setInterval(past, 20000); setTimeout(past, 7000);
   const ready = fn => document.body && $('start') ? fn() : addEventListener('DOMContentLoaded', fn);
   const tell = t => ready(() => { const e = $('logsay'); e.textContent = t; e.hidden = false; S.told = true; });
   // The start screen always says what is recorded.
@@ -253,7 +253,8 @@ self.soilVer = 'Dec 26, 5:44 PM'; self.soilShare = "https://skylog-admin.tail399
   addEventListener('error', e => { if (e.message) note(`ERROR ${e.message} at ${String(e.filename || '').split(/[?#]/)[0].split('/').pop() || 'page'} ${e.lineno}:${e.colno}${trail(e.error)}`); }); addEventListener('unhandledrejection', e => note('ERROR ' + (e.reason && e.reason.message || e.reason) + trail(e.reason)));
   const c = /[#&]c=([A-Za-z0-9-]{6,20})/.exec(location.hash); if (c) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (URL0) { put('soilcode', c[1]); S.no = false; S.told = false; } }
   S.code = URL0 ? get('soilcode') : ''; S.hold = !!S.code; words(); hello(); setInterval(() => { flush(); if (!S.busy) keep(); }, 3000); addEventListener('online', () => { if (!S.met) hello(); });
-  const last1 = () => { if (S.q.length && !S.fails && S.met && may() && navigator.sendBeacon) { const e = S.q.splice(0, 200); if (!navigator.sendBeacon(URL0 + '/api/log', new Blob([body(e)], { type: 'text/plain' }))) S.q = e.concat(S.q); } keep(); }; addEventListener('pagehide', last1);
+  const last1 = () => keep();      // nothing is sent while the page closes: inside the iPhone app the server has to refuse such a request, and the page never learns of it. The entries stay on the phone and go out at the next opening
+  addEventListener('pagehide', last1);
   if (on) L.push('0.0s ' + navigator.userAgent); note(`screen ${innerWidth}x${innerHeight}, ${self.isSecureContext ? 'secure' : 'NOT secure'}, ${self === top ? 'own tab' : 'inside another page'}`, 'note'); { const d = new Date(), z = v => String(v).padStart(2, '0'); note(`visit began ${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())} phone time, version ${self.soilVer}${on ? ', test phone' : ''}`, 'note'); }
   let down = 0, done = true; addEventListener('pointerdown', e => { down = ++n; const k = n, w = bare(e.target); note(`tap ${n} on ${name(e.target)}`, 'tap', w); setTimeout(() => { if (down === k && !done && e.target.closest && e.target.closest('button,summary,a')) note(`tap ${k} made NO click`, 'noclick', w); }, 2500); done = false; }, true);
   addEventListener('click', e => { done = true; const w = name(e.target), f = bare(e.target); setTimeout(() => { const v = self.soilView && self.soilView.state(), x = v ? ` -> view ${v.mode}, open "${v.open}"` : ''; note(`click ${w}${x}`, 'click', f + x); }, 60); }, true);
