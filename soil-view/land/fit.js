@@ -1,0 +1,1 @@
+importScripts("land.js");onmessage=e=>{try{const o=e.data,B=o.B;o.still=B?(x,y)=>{const c=self.soilLand.changeIn({...B,v:[],lim:[]},x,y);return!!c&&c.c>0&&c.c<4}:null;const F=self.soilLand.fitSoils(o);postMessage({polys:F.polys,id:F.id,stats:F.stats})}catch(x){postMessage({err:x.message})}};
