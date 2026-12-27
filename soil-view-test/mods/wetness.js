@@ -49,7 +49,7 @@
       : `<p class="note" style="margin:8px 0 6px"><b>${beside(r.d)}.</b> Surface after rain, by satellite:</p><div role="img" aria-label="After rain: ${WHEN.map((t, i) => t + ' ' + STEP[r.st[i]]).join(', ')}" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${r.st.map((k, i) => `<div style="text-align:center"><div style="height:34px;line-height:34px;border-radius:8px;font-weight:600;font-size:14px;background:${BLUE[k]};color:${k > 2 ? '#fff' : '#111'}">${STEP[k]}</div><small>${WHEN[i]}</small></div>`).join('')}</div>`;
     app.sheetUp('wetness', { need: app.H * .6, t: 'Soil wetness', s: p.aim ? 'Under the circle' : 'Where you stand', info: info(r), me: () => open(), back: () => (way.back || app.home.soil)(),
       body: (water ? '<p class="note"><b>Open water.</b> No soil is mapped here.</p>' : m ? `${moved ? '<p class="note"><b>People moved this ground.</b> The soil map may not fit.</p>' : ''}${pairs(tile('Drainage class', esc(c && c.dr || 'Not given'), 'Soil map'), tile('Water table', ...(w || ['Loading…', ''])), fl && tile('Flooding', esc(fl), 'Soil map'))}` : '<p class="note">No soil is mapped here.</p>') + sky,
-      bar: [['Soil water maps', () => { const id = far ? 'wtdepannmin' : 'wetsteps'; return way.maps ? way.maps(id) : app.tool('layers', id); }], ...(way.spots ? [['Wet spots to check', () => way.spots()]] : [])] });
+      bar: [['Soil water maps', () => { const id = far ? 'wtdepannmin' : 'wetsteps'; return way.maps ? way.maps(id) : app.tool('layers', id); }], ...(way.spots ? [['Wet spots to check', () => way.spots()]] : []), ...(app.has && app.has('waterways') ? [['Where the water goes', () => app.tool('waterways')]] : [])] });
   }
   async function open(q) {
     if (q && (q.back || q.maps)) way = q;

@@ -298,6 +298,12 @@
        "path": []
       },
       {
+       "name": "Through the year",
+       "mean": "Water, air and heat by month",
+       "page": "yearsoil",
+       "path": []
+      },
+      {
        "name": "How it formed",
        "mean": "Change one factor, see the soil",
        "page": "formed",
@@ -468,6 +474,12 @@
         "Bioturbation",
         "Bioturbation over time"
        ]
+      },
+      {
+       "name": "Forest and lawn",
+       "mean": "Litter, A horizon and mixing",
+       "page": "forestlawn",
+       "path": []
       }
      ]
     }

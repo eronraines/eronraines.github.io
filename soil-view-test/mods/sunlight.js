@@ -215,7 +215,7 @@ function page() {
   const opt = (v, t, on) => `<option value="${v}"${on ? ' selected' : ''}>${t}</option>`;
   app.sheetUp('sunlight', { t: 'Sunlight and soil life', s: made && made.R.t.none[cellAt(app.eye.x, app.eye.y)] ? 'No tree map here: trees are left out' : made && made.R.t.sat && made.R.t.sat[cellAt(app.eye.x, app.eye.y)] ? 'Rough: trees from satellite' : 'Calculated from lidar, slope and sun', me: page, back: () => (app.home.maps || app.home.soil)(), info: about(),
     body: `<div style="display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:8px;margin:0 0 6px"><select id="snW" aria-label="Map" style="${SEL}">${Object.keys(KIND).map(k => opt(k, KIND[k].n, k === what)).join('')}</select><select id="snM" aria-label="Month" style="${SEL}">${MON.map((t, i) => opt(i, t, i === now)).join('')}</select></div><p class="aim" id="snV" style="margin:0!important;white-space:normal;line-height:20px">${under()}</p>${keyRow()}`,
-    bar: [['Measure litter', () => litterPage()], ['Through the year', yearPage]],
+    bar: [['Measure litter', () => litterPage()], ['Year chart', yearPage], ...(app.tool && app.hasTool?.('sunenergy') ? [['Sun energy', () => app.tool('sunenergy', { month: now, back: page })]] : [])],
     on: el => { el.querySelector('#snW').onchange = e => { what = e.target.value; app.note('sunlight map ' + what); if (T0 && T0.months[now] && T0.S === app.S && !busy) { paint(T0); page(); } else show(); }; el.querySelector('#snM').onchange = e => { now = +e.target.value; app.note('sunlight month ' + (now + 1)); show(); }; } });
 }
 

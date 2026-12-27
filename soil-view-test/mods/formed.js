@@ -86,6 +86,7 @@
         ['A', 0, 10, '10YR 4/2', 'f', 'Drawn as in the Memphis soil', 'Not measured'],
         ['E', 10, 23, '10YR 4/3', 'f', 'Drawn as in the Memphis soil', 'Not measured'],
         ['Bt', 23, 200, '5YR 4/4', 'f', 'More clay, and more of it kaolinite', 'Thicker than today. Depth and color are not measured', 'q']] }] }];
+  const HELD = ['sediment', 'slope', 'wetness', 'cover', 'time'];      // said on the screen, so that only one thing changes
   const START = { t: 'Start: Memphis', h: MEMPHIS };
   const U = u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/, '')}</a>`;
   const ABOUT = [
@@ -102,7 +103,7 @@
 #howformed .h button::after{inset:0}
 #howformed .g{flex:none;display:flex;align-items:center;padding:0 12px}#howformed .g div{flex:1;min-width:0;text-align:center}#howformed .g b,#howformed .g small{display:block;white-space:nowrap;font-weight:600}#howformed .g small{color:#a3a3a3;font-size:12px;font-weight:400}#howformed .g button{flex:none;width:52px;font-size:26px;line-height:1}
 #howformed .c{flex:1;min-height:0;position:relative}#howformed canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#howformed .s{flex:none;padding:4px 16px 0;height:118px;overflow:hidden}#howformed .s p{margin:0 0 4px;font-size:14px;line-height:1.28;color:#dcdcdc}#howformed .s p:first-child{font-size:15px;color:#fff}#howformed .s .m{color:#b0b0b0;font-size:13px}@media(max-width:350px){#howformed .s p,#howformed .s p:first-child{font-size:13px;margin-bottom:3px}#howformed .s .m{font-size:12px}#howformed .a p{font-size:14px;margin-bottom:9px}}
+#howformed .s{flex:none;padding:4px 16px 0;height:118px;overflow:hidden}#howformed .s p{margin:0 0 4px;font-size:14px;line-height:1.28;color:#dcdcdc}#howformed .s p:first-child{font-size:15px;color:#fff}#howformed .s .m{color:#b0b0b0;font-size:13px}@media(max-width:350px){#howformed .g small{font-size:10.5px}#howformed .s p,#howformed .s p:first-child{font-size:13px;margin-bottom:3px}#howformed .s .m{font-size:12px}#howformed .a p{font-size:14px;margin-bottom:9px}}
 #howformed .n{flex:none;display:flex;border-top:1px solid rgba(255,255,255,.14)}#howformed .n button{flex:1;height:50px;font-size:14px}#howformed .n button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 2px #fff}
 #howformed .a{flex:1;min-height:0;padding:4px 16px;overflow:hidden}#howformed .a h2{margin:0 0 10px;font-size:18px}#howformed .a p{margin:0 0 12px;font-size:15px;line-height:1.42}#howformed .a a{color:#fff;display:block;font-size:13px;padding:6px 0;overflow-wrap:anywhere}#howformed .p{flex:none;display:flex;justify-content:center;align-items:center;gap:18px;color:#a3a3a3;height:50px}#howformed .p button{width:56px;font-size:26px}#howformed .p button:disabled{opacity:.25}#howformed [hidden]{display:none!important}`;
   let st = { f: 0, o: F.map(() => 0), view: 'h', sel: null };      // kept while the page is open, so Cut one link can come back to the same choice
@@ -156,7 +157,7 @@
     if (what === 'f') st.f = (st.f + d + F.length) % F.length; else { const n = F[st.f].o.length; st.o[st.f] = (st.o[st.f] + d + n) % n; } st.sel = null; st.hit = null; paint();
   }
   function paint() {
-    const f = F[st.f], o = opt(), n = f.o.length; $('.ft').innerHTML = `${f.t}<small>factor ${st.f + 1} of ${F.length}</small>`; $('.ot').innerHTML = `${o.t}<small>${n > 1 ? `change ${st.o[st.f] + 1} of ${n}` : 'one change'}</small>`;
+    const f = F[st.f], o = opt(), n = f.o.length; $('.ft').innerHTML = `${f.t}<small>held: ${HELD.filter((h, i) => i !== st.f && !(o.also || '').split('.')[0].replace('parent material', 'sediment').includes(h)).join(', ')}</small>`; $('.ot').innerHTML = `${o.t}<small>${n > 1 ? `change ${st.o[st.f] + 1} of ${n}` : 'one change'}</small>`;
     p.el.querySelectorAll('.og button').forEach(b => { b.style.visibility = n > 1 ? '' : 'hidden'; }); p.el.querySelectorAll('.n [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.view)); text(); draw();
   }
   function about(n) {
@@ -172,11 +173,11 @@
       el.innerHTML = `<div class="h"><div><b>How it formed</b><small>${known ? `Soil map here: ${esc(mapped)}` : 'Change one factor'}</small></div><button class="i" aria-label="About and sources">i</button><button class="x" aria-label="Close">&times;</button></div>
 <div class="g fg"><button aria-label="Previous factor">&lsaquo;</button><div><b class="ft"></b></div><button aria-label="Next factor">&rsaquo;</button></div><div class="g og"><button aria-label="Previous change">&lsaquo;</button><div><b class="ot"></b></div><button aria-label="Next change">&rsaquo;</button></div>
 <div class="c"><canvas role="img" aria-label="Two soil profiles, Memphis and the predicted soil"></canvas></div><div class="s" aria-live="polite"></div><div class="a" hidden></div><div class="p" hidden><button class="pb" aria-label="Previous page">&lsaquo;</button><span></span><button class="pn" aria-label="Next page">&rsaquo;</button></div>
-<div class="n"><button data-v="h">Horizons</button><button data-v="o">Laid down or formed</button>${has('cutlink') ? '<button class="cl">Cut one link</button>' : ''}</div>`;
+<div class="n"><button data-v="h">Horizons</button><button data-v="o">Laid down or formed</button>${has('cutlink') ? '<button class="cl">Cut one link</button>' : ''}${has('floodlayers') ? '<button class="fl">Flood layers</button>' : ''}</div>`;
       const fb = el.querySelectorAll('.fg button'), ob = el.querySelectorAll('.og button'); fb[0].onclick = () => step(-1, 'f'); fb[1].onclick = () => step(1, 'f'); ob[0].onclick = () => step(-1); ob[1].onclick = () => step(1);
       el.querySelector('.x').onclick = () => page >= 0 ? about(-1) : me.close(); el.querySelector('.i').onclick = () => about(page >= 0 ? -1 : 0); el.querySelector('.pb').onclick = () => about(Math.max(0, page - 1)); el.querySelector('.pn').onclick = () => about(Math.min(ABOUT.length - 1, page + 1));
       el.querySelectorAll('.n [data-v]').forEach(b => { b.onclick = () => { st.view = b.dataset.v; st.sel = null; st.hit = null; paint(); }; }); el.querySelector('canvas').onclick = tap;
-      const cl = el.querySelector('.cl'); if (cl) cl.onclick = () => { const s = opt().s, q = { back: () => app.tool('formed', { keep: true }) }; if (s) q.soil = s.toUpperCase(); app.tool('cutlink', q); };
+      const fl = el.querySelector('.fl'); if (fl) fl.onclick = () => app.tool('floodlayers', { back: () => app.tool('formed', { keep: true }) }); const cl = el.querySelector('.cl'); if (cl) cl.onclick = () => { const s = opt().s, q = { back: () => app.tool('formed', { keep: true }) }; if (s) q.soil = s.toUpperCase(); app.tool('cutlink', q); };
       if (self.ResizeObserver) { ro = new ResizeObserver(() => draw()); ro.observe(el.querySelector('.c')); } paint();
     },
     data: { start: START, factors: F, about: ABOUT }      // for tests
