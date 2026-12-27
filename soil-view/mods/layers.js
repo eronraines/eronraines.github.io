@@ -132,7 +132,7 @@
     made = { l, o, S, id: S.id }; const P = G * 2, cv = document.createElement('canvas'), one = document.createElement('canvas'); one.width = one.height = G; cv.width = cv.height = P; const g = one.getContext('2d'), im = g.createImageData(G, G);
     const rgb = o.cls.map(c => { g.fillStyle = c[1]; g.fillRect(0, 0, 1, 1); return g.getImageData(0, 0, 1, 1).data; }); for (let q = 0; q < G * G; q++) im.data.set(rgb[o.cells[q]], ((G - 1 - Math.floor(q / G)) * G + q % G) * 4); g.putImageData(im, 0, 0);
     const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(one, 0, 0, P, P); c.drawImage(one, 1, -1, P, P);      // the app lays the picture half a cell to the south-west, so it is moved back here
-    tone = { name: l.n, pic: cv, key: o.cls.slice(1), at: (x, y) => { const q = cellAt(x, y); return q < 0 ? 'No data here' : o.at(q); } }; app.tint(tone);
+    tone = { id: l.id + ',' + dep, name: l.n, pic: cv, key: o.cls.slice(1), at: (x, y) => { const q = cellAt(x, y); return q < 0 ? 'No data here' : o.at(q); } }; app.tint(tone);
   }
   const ours = () => !!tone && app.opt.by === 'tint' && !!app.LAND.tint && app.LAND.tint[1] === tone.key;
   return {
@@ -140,6 +140,7 @@
       if (!LIST) LIST = await app.more('mods/layers.json'); const k = app.opt.by, l = id && by(id) || (ours() ? made && made.l : by(k)) || LIST[0];
       if (l.ty === 'app' ? k === l.id && app.opt.fill : ours() && made && made.l === l && made.S === app.S) { cur = l; return page(); } return pick(l);
     },
+    async again(id, d) { if (!LIST) LIST = await app.more('mods/layers.json'); const l = by(id); if (l && l.ty !== 'app') { dep = +d || 0; await pick(l, true); } },      // the map chosen on the last visit
     draw() {
       if (later && app.S.ready) { const l = later; later = null; pick(l, true); }
       if (made && made.S === app.S && made.id !== app.S.id) { made.id = app.S.id; if (['surv', 'sunit', 'sclass'].includes(made.l.ty) || made.o.swap || made.l.id === 'pmap') later = made.l; }      // the soil lines were just fitted to the land

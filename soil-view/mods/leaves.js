@@ -66,18 +66,18 @@ function open(from) {
   Array.from(q('.n').children).forEach(b => { b.onclick = () => { U.tab = b.dataset.k; U.about = false; U.t = 0; app.note('leaf pile: ' + U.tab); sync(); }; }); q('.q').onclick = () => page.close(); q('.i').onclick = () => { U.about = !U.about; sync(); };
   U.rs = () => { U.box = null; if (U.about) about(0); }; addEventListener('resize', U.rs); sync(); U.raf = requestAnimationFrame(tick);
 }
-const log = () => app.note(`leaf pile: ${U.tab === 'pile' ? 'width ' + U.wide : 'crown ' + U.crown + ', age ' + U.age}`);
+const log = () => { if (U.tab === 'tree') U.sure = true; app.note(`leaf pile: ${U.tab === 'pile' ? 'width ' + U.wide : 'crown ' + U.crown + ', age ' + U.age}`); };
 function sync() {
   const u = U, q = u.q, p = u.tab === 'pile', t = u.tab === 'tree', ab = !!u.about; Array.from(q('.n').children).forEach(b => b.setAttribute('aria-pressed', String(!ab && b.dataset.k === u.tab)));
   q('.a').hidden = q('.p').hidden = !ab; q('.s').hidden = ab; q('.e1').hidden = ab || !(p || t); q('.e2').hidden = ab || !t; q('.e1 b').textContent = p ? `Pile is ${u.wide} m wide` : `Crown is ${u.crown} m wide`; q('.e2 b').textContent = `Tree is ${u.age} years old`;
-  q('.h small').textContent = ab ? 'How this works, and sources' : p ? 'Stand at the pile' : t ? 'What moving leaves take away' : 'One year of leaves';
+  q('.h small').textContent = ab ? 'How this works, and sources' : p ? 'Stand at the pile' : t ? u.sure ? 'What moving leaves take away' : 'Example tree. Set your crown and age.' : 'One year of leaves';
   const lo = p ? 1 : 2, hi = p ? 10 : 30, v = p ? u.wide : u.crown; q('.e1').children[0].disabled = v <= lo; q('.e1').children[2].disabled = v >= hi; q('.e2').children[0].disabled = u.age <= 10; q('.e2').children[2].disabled = u.age >= 300;
   u.runs = [0, 1].map(c => grow(c, u.up.len, u.wide)); u.box = null; words(); if (ab) about(0);
 }
 function words() {
   const u = U; let a = '', b = ''; if (u.tab === 'pile') { const r = ratio(u.up.len, u.wide); a = u.up.len ? `Pile: ${span(r[0], r[1])} times as deep` : 'No slope above you'; b = u.up.len ? `Leaves come from ${f2(u.up.len)} m uphill, a slope of ${Math.round(u.up.deg)}°. Calculated.` : 'Leaves leave a hilltop more than they arrive. Try the foot of a slope.'; }
   else if (u.tab === 'year') { a = `${span(FALL[0], FALL[1])} g of leaves per m² a year`; b = `Of these, ${span(FALL[0] * MOVE[0], FALL[1] * MOVE[1])} g move downhill. The rest rot in place.`; }
-  else { const e = took(EL[0]); a = `Potassium moved away: ${mass(e.away)}`; b = `In ${u.age} years, under one tree. Calculated from measured leaves.`; }
+  else { const e = took(EL[0]); a = `${u.sure ? 'Potassium moved away' : 'Example tree'}: ${mass(e.away)}`; b = u.sure ? `In ${u.age} years, under one tree. Calculated from measured leaves.` : `Potassium moved away in ${u.age} years. Set your own tree below.`; }
   u.q('.s b').textContent = a; u.q('.s span').textContent = b;
 }
 const took = e => { const A = Math.PI * U.crown * U.crown / 4, lo = A / 3 * U.age * e[2] / 1000, hi = A * U.age * e[3] / 1000; return { all: [lo, hi], away: [lo * MOVE[0], hi * MOVE[1]] }; };      // kg
