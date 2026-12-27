@@ -1,6 +1,6 @@
 // Terrafirmalog without signal. Everything the page opened, and the tools themselves, stay on the phone and answer when the network does not.
 // The network always comes first, so nobody works with an old version while there is signal. The log, the shared map and the soil service are never stored here.
-const NAME = 'terrafirmalog-1', LANDS = ['elevation.nationalmap.gov', 'basemap.nationalmap.gov', 's3.amazonaws.com', 'ic.imagery1.arcgis.com'], MOST = 700, WAIT = 6000;
+const NAME = 'terrafirmalog-1', LANDS = ['elevation.nationalmap.gov', 'basemap.nationalmap.gov', 'imagery.nationalmap.gov'], MOST = 700, WAIT = 6000;
 let weak = 0;      // after one slow answer the kept copies are used first for half a minute
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
