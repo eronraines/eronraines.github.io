@@ -131,7 +131,7 @@ const I = {
   coat: `<p>Clay that water carried down lines the faces of the pieces as thin, shiny films. This movement is called lessivage. It makes a Bt horizon. Faces pressed and smeared by swelling also shine, but there sand grains stick out bare. ${SSM}, pages 164 and 165.</p>`,
   ph: `<p>Use the LaMotte kit or a pH meter set with fresh buffers. Write down which one, because they do not give the same number. The names are the USDA classes. ${SSM}, table 3-15.</p>`,
   black: `<p>Drugstore hydrogen peroxide (3%) fizzes fast on manganese oxides. Organic matter also fizzes, but slowly. ${SSM}, page 201.</p><p>Peroxide stings eyes and cuts. Wear gloves and glasses.</p>`,
-  lime: `<p>Dilute hydrochloric acid (1 normal) bubbles on carbonates. The bubbles show that carbonates are there, not how much. ${SSM}, page 200. A fragipan must not bubble. Near Memphis, carbonates can mean loess that has not been leached yet.</p><p>The acid burns. Only the instructor mixes and drops it.</p>`,
+  lime: `<p>Dilute hydrochloric acid (1 normal) bubbles on carbonates. The bubbles show that carbonates are there, not how much. ${SSM}, page 200. A fragipan must not bubble. Near Memphis, carbonates can mean loess that has not been leached yet. On limestone, they can mean pieces of the rock.</p><p>The acid burns. Only the instructor mixes and drops it.</p>`,
   home: `<p>Each test uses augered or cored soil from one depth. The results stay on this phone and fill in the soil series key.</p><p>The steps and limits come from the USDA manuals named on each page. Nobody has tried this guide in the field yet.</p>${SAFE}`,
 };
 const FITS = 19, long = (t, o) => t.length > FITS ? o : t;      // a longer title is cut off on a narrow phone, so the page shows it below
@@ -324,7 +324,7 @@ function pickLayer(i = 0) {
 // Two taps: the top and the bottom of the sample, in 5 cm steps
 function marks(deep = 0, top = null) {
   const V = Array.from({ length: 25 }, (_, i) => (deep * 24 + i) * 5), listed = used(hole) || lay;
-  app.sheetUp('field test depth', { t: top == null ? 'Top of the sample' : 'Bottom of the sample', s: top == null ? 'Tap its mark on the auger or tray, in cm' : `From ${top} cm. Tap the lower mark`, me: () => marks(deep, top), tall: small(), back: top != null ? () => marks(top >= 120 ? 1 : 0) : listed ? () => pickLayer() : null, info: I.home, body: `<div class="ftm">${V.map(v => `<button data-v="${v}"${top != null ? v <= top ? ' disabled' : '' : v === 240 ? ' disabled' : ''}>${v}</button>`).join('')}</div>`, bar: [deep ? ['0 to 120 cm', () => marks(0, top)] : ['Below 120 cm', () => marks(1, top)], ...(used(hole) && top == null ? [['Another hole or tray', whichHole]] : [])], on: el => el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = +b.dataset.v; top == null ? marks(v >= 120 ? 1 : deep, v) : take(cmT(top, v), top, v); }) });
+  app.sheetUp('field test depth', { t: top == null ? 'Top of the sample' : 'Bottom of the sample', s: top == null ? 'Tap its mark on the auger or tray, in cm' : `From ${top} cm. Tap the lower mark`, me: () => marks(deep, top), tall: true, back: top != null ? () => marks(top >= 120 ? 1 : 0) : listed ? () => pickLayer() : null, info: I.home, body: `<div class="ftm">${V.map(v => `<button data-v="${v}"${top != null ? v <= top ? ' disabled' : '' : v === 240 ? ' disabled' : ''}>${v}</button>`).join('')}</div>`, bar: [deep ? ['0 to 120 cm', () => marks(0, top)] : ['Below 120 cm', () => marks(1, top)], ...(used(hole) && top == null ? [['Another hole or tray', whichHole]] : [])], on: el => el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = +b.dataset.v; top == null ? marks(v >= 120 ? 1 : deep, v) : take(cmT(top, v), top, v); }) });
 }
 // Several holes or trays at one place, such as trays on a table: each keeps its own results
 function whichHole(i = 0) {
@@ -339,6 +339,7 @@ function open() {
   const p = here(), now = hole && holes.find(q => q.id === hole.id), h = [now, ...holes].find(q => q && dist(q, p) < NEAR && Date.now() - q.t < WEEK);      // the hole the student is on comes first
    if (h && hole && h.id === hole.id && lay) lay = hole.layers.find(l => l.top === lay.top && l.bot === lay.bot) || null; else lay = null; hole = h && hole && h.id === hole.id ? hole : h || { id: Date.now(), ...p, layers: [] };
   const back = holes.filter(q => q !== h && q.layers && q.layers.some(l => l.r.cup && !l.r.cup.cloud || l.r.texture)).slice(0, 1); if (!lay && !asked && !h && back.length && !once) { once = true; const o = back[0], d = new Date(o.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); return app.choose('field test holes', 'Texture and consistence', [['New hole', 'Start here', () => pickLayer()], [`Hole of ${d}`, 'Add a test, such as the dry piece', () => { hole = o; pickLayer(); }]], null, false, I.home); }
+  if (asked && F && F.fresh) { hole = { id: Date.now(), ...p, layers: [] }; lay = null; }      // another tool brings a new sample: nothing from an older hole is offered
   if (asked && F && F.top >= 0 && F.bot > F.top) return take(cmT(F.top, F.bot), F.top, F.bot);
   lay && !asked ? home() : pickLayer();
 }

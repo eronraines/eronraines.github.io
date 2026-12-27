@@ -39,12 +39,12 @@ const rng = (a, u) => Math.round(a[0]) === Math.round(a[1]) ? `${Math.round(a[0]
 const fromHeight = m => { if (!m.up) return ''; const [n, , nobt] = pitsFor(m.up); return nobt / n >= .7 ? 'c' : nobt / n <= .3 ? 'u' : ''; };
 const fromTrees = t => ({ low: 'u', mid: '', high: 'c' })[group(score(t))];
 function verdict(q) { if (q.map === 'r') return { place: 'r', why: 'map' }; const a = fromHeight(q.m), b = fromTrees(q.trees); if (a && b && a !== b) return { place: '', why: 'clash' }; return { place: b || a, why: b && a ? 'both' : b ? 'trees' : a ? 'height' : 'none' }; }
-const mapSays = m => { const p = (m && m.pmc) || ''; return /Mississippi|^River/i.test(p) ? 'r' : /alluv|stream|creek/i.test(p) ? 'c' : /loess|coastal|terrace|upland|gullied/i.test(p) ? 'u' : ''; };
+const mapSays = m => { const p = (m && m.pmc) || ''; return /residuum$|^(Old alluv|Colluv|Glacial|Rock at|Windblown|Volcanic)/.test(p) ? 'u' : /Mississippi|^River/i.test(p) ? 'r' : /alluv|stream|creek/i.test(p) ? 'c' : /loess|coastal|terrace|upland|gullied/i.test(p) ? 'u' : ''; };
 // ---------- pages ----------
 const sheet = o => app.sheetUp('landclues', { info: INFO, tall: true, ...o });
 function open() {
   need(); const S = app.S; if (!S) return app.say('Open a place first.', 4000);
-  if (!S.mus || !S.mus.some(q => AREAS.test(q.area))) return sheet({ t: 'Soil-landscape clues', body: '<p class="note">These steps cover only the soils around Memphis: Shelby, Fayette, Tipton, DeSoto and Crittenden counties.</p>' });
+  const R = app.region ? app.region() : { home: !!S.mus && S.mus.some(q => AREAS.test(q.area)), county: '' }; if (!R.home) return sheet({ t: 'Soil-landscape clues', info: '', body: `<p class="note">Not for ${R.county || 'this place'} yet. These clues were worked out from soil pits and trees around Memphis, and nobody has tested them here.</p><p class="note">The Soil series key works here.</p>` });
   const p = app.spot(), mu = app.muAt(p.x, p.y), [lat, lon] = latlon(p); w = { lat, lon, m: measure(p), map: mapSays(mu), water: '', trees: [], signs: [], at: 0 }; app.note('land clues: start'); water();
 }
 function water() {

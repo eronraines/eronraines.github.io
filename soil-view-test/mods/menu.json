@@ -6,6 +6,11 @@
    "icon": "line.3.horizontal.decrease",
    "rows": [
     {
+     "name": "Survey an area",
+     "mean": "Walk it until its topo is steady",
+     "own": "survey"
+    },
+    {
      "name": "Topographic lines",
      "mean": "How far they show, and how fast they fade",
      "own": "lines"
@@ -36,14 +41,9 @@
      ]
     },
     {
-     "name": "Survey the ground",
-     "mean": "Let the camera measure what the maps miss",
+     "name": "Scans and relief maps",
+     "mean": "One feature, a distance, slope and aspect",
      "rows": [
-      {
-       "name": "Survey an area",
-       "mean": "Walk it until its topo is steady",
-       "own": "survey"
-      },
       {
        "name": "Scan one feature",
        "mean": "A ditch, pit or mound, for its shape today",
@@ -52,25 +52,39 @@
       {
        "name": "Compare scans",
        "mean": "See what soil was lost or gained",
-       "page": "topo",
-       "path": [
-        "Survey the ground",
-        "Compare scans"
+       "rows": [
+        {
+         "name": "Compare two scans",
+         "mean": "See what soil was lost or gained",
+         "page": "topo",
+         "path": [
+          "Scans and relief maps",
+          "Compare scans",
+          "Compare two scans"
+         ]
+        },
+        {
+         "name": "Same view again",
+         "mean": "An old picture beside a new one",
+         "page": "sameview",
+         "path": []
+        }
        ]
       },
       {
        "name": "Distance",
        "mean": "Between two points",
        "own": "span"
+      },
+      {
+       "name": "Relief maps",
+       "mean": "Height, slope, aspect and curvature",
+       "page": "topo",
+       "path": [
+        "Scans and relief maps",
+        "Relief maps"
+       ]
       }
-     ]
-    },
-    {
-     "name": "Relief maps",
-     "mean": "Height, slope, aspect and curvature",
-     "page": "topo",
-     "path": [
-      "Relief maps"
      ]
     }
    ]
@@ -124,10 +138,23 @@
       {
        "name": "Sheet and rill erosion",
        "mean": "Soil lost from a slope, and into a pond",
-       "page": "land",
-       "path": [
-        "Erosion",
-        "Sheet and rill erosion"
+       "rows": [
+        {
+         "name": "Soil lost here",
+         "mean": "Soil lost from a slope, and into a pond",
+         "page": "land",
+         "path": [
+          "Erosion",
+          "Sheet and rill erosion",
+          "Soil lost here"
+         ]
+        },
+        {
+         "name": "Missing horizons",
+         "mean": "Soil gone above the Bt",
+         "page": "missing",
+         "path": []
+        }
        ]
       },
       {
@@ -318,19 +345,45 @@
       {
        "name": "Color and horizons",
        "mean": "From a picture of soil, a core or a bank",
-       "page": "soil",
-       "path": [
-        "Describe a sample",
-        "Color and horizons"
+       "rows": [
+        {
+         "name": "Color of a sample",
+         "mean": "Munsell color and horizons, from a picture",
+         "page": "soil",
+         "path": [
+          "Describe a sample",
+          "Color and horizons",
+          "Color of a sample"
+         ]
+        },
+        {
+         "name": "Gray share",
+         "mean": "Gray and red patches in a soil face",
+         "page": "grayshare",
+         "path": []
+        }
        ]
       },
       {
        "name": "Texture and consistence",
        "mean": "Hand tests, step by step",
-       "page": "soil",
-       "path": [
-        "Describe a sample",
-        "Texture and consistence"
+       "rows": [
+        {
+         "name": "Texture by hand",
+         "mean": "Feel tests, step by step",
+         "page": "soil",
+         "path": [
+          "Describe a sample",
+          "Texture and consistence",
+          "Texture by hand"
+         ]
+        },
+        {
+         "name": "Structure",
+         "mean": "Size of the pieces, from a picture",
+         "page": "structure",
+         "path": []
+        }
        ]
       },
       {

@@ -49,7 +49,7 @@
   const RATE = () => { const p = P[st.p], L = [['Estimate, typical', p.k[1]], ['Estimate, lowest', p.k[0]], ['Estimate, highest', p.k[2]]]; if (p.field) L.unshift(['Measured', p.field]); /* a measurement comes before an estimate */ return L; };
   function text() {
     const s = $('.s'), k = key(), r = R[st.p][st.w]; let t;
-    if (rates) { const L = RATE(), [nm, v] = L[st.rate % L.length], a = RAIN[st.rain], pass = Math.min(a, v), rest = a - pass; t = [`<b>${f1(a)} mm/h</b> reaches ${P[st.p].slow}. <b>${f1(pass)}</b> can pass. ${rest > 0 ? `So <b>${rest > a - .05 ? 'almost all' : f1(rest)}</b> must be stored or flow sideways.` : 'Nothing is held up.'}`, `<span class="m">${nm === 'Measured' ? 'Measured on a Grenada soil in Mississippi: 0.3 mm a day.' : `Soil survey estimate, ${f1(P[st.p].k[0])} to ${f1(P[st.p].k[2])} mm/h.`} A simple case: saturated soil. It is not a rise of the water table.</span>`]; }
+    if (rates) { const L = RATE(), [nm, v] = L[st.rate % L.length], a = RAIN[st.rain], pass = Math.min(a, v), rest = a - pass; t = [`<b>${f1(a)} mm/h</b> reaches ${P[st.p].slow}. <b>${f1(pass)}</b> can pass. ${rest > 0 ? `So <b>${rest > a - .05 ? 'almost all' : f1(rest)}</b> must be stored or flow sideways.` : 'Nothing is held up.'}`, `<span class="m">${nm === 'Measured' ? 'Measured: 0.3 mm a day, Grenada soil, Mississippi.' : `Soil survey estimate, ${f1(P[st.p].k[0])} to ${f1(P[st.p].k[2])} mm/h.`} Not a rise of the water table.</span>`]; }
     else if (!st.show[k]) t = [`<b>Where does it go?</b> Draw the route on the picture with your finger.`, `<span class="m">Then tap Show routes.</span>`];
     else t = [`<b>${SRC[st.w]}:</b> ${r.x}`, `<b>Look for:</b> ${r.sign}`];
     s.innerHTML = t.map(x => `<p>${x}</p>`).join('');
