@@ -276,11 +276,12 @@ function engine(cam, opt = {}) {
     const at = o => [o.x + mid[0] * Math.cos(o.head) - mid[1] * Math.sin(o.head), o.y + mid[0] * Math.sin(o.head) + mid[1] * Math.cos(o.head)], a = at(g), b = at(q); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3 * Math.hypot(g.sd, q.sd)) return g;
     const va = g.sd ** 2, vb = c.F.sure ? q.sd ** 2 : .09 + S.gap ** 2, u = va / (va + vb), ha = g.headSd ** 2, hb = q.headSd ** 2, hd = g.head + Math.atan2(Math.sin(q.head - g.head), Math.cos(q.head - g.head)) * ha / (ha + hb), m = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
     return { sure: q.sure, head: hd, headSd: Math.sqrt(ha * hb / (ha + hb)), x: m[0] - mid[0] * Math.cos(hd) + mid[1] * Math.sin(hd), y: m[1] - mid[0] * Math.sin(hd) - mid[1] * Math.cos(hd), sd: c.F.sure ? Math.sqrt(va * vb / (va + vb)) : Math.min(g.sd, q.sd) }; }
-  // A place counts as sure only when it is tight and has stayed put over the last three fits, each at least 2.5 m of walk apart. One fit alone chose a wrong place in 5 to 10 of 100 made-up walks.
+  // A place counts as sure only when it is tight and an earlier fit, at least 2.5 m of walk before, put its own last spot within 1 m of where this one does. One fit alone chose a wrong place in 5 to 10 of 100 made-up walks.
+  // The spot is the earlier fit's own: carried on to the student, its small error of direction would look like disagreement when fits are far apart, as on a slow phone.
   function steady(S, F) {
-    const m = S.keys[S.keys.length - 1].m, e = toMap(F, m[0], m[1]), off = q => { const p = toMap(q.F, m[0], m[1]); return Math.hypot(p[0] - e[0], p[1] - e[1]); }, H = S.past ||= [];
-    if (S.held) { S.held = F.sd < 1.8 && off(H[H.length - 1]) < 1; if (!S.held) H.length = 0; } else S.held = F.sd < .8 && H.length > 1 && H.slice(-2).every(q => off(q) < 1);
-    if (!H.length || S.len - H[H.length - 1].len > 2.5) H.push({ F: { ...F }, len: S.len }); else if (S.held) H[H.length - 1] = { F: { ...F }, len: H[H.length - 1].len }; if (H.length > 3) H.shift(); return S.held; }
+    const m = S.keys[S.keys.length - 1].m, H = S.past ||= [], off = q => { const a = toMap(q.F, q.m[0], q.m[1]), b = toMap(F, q.m[0], q.m[1]); return Math.hypot(a[0] - b[0], a[1] - b[1]); }, old = H.filter(q => S.len - q.len > 2.5), q = old[old.length - 1];
+    if (S.held) { S.held = F.sd < 1.8 && off(H[H.length - 1]) < 1; if (!S.held) H.length = 0; } else S.held = F.sd < .8 && !!q && off(q) < 1;
+    if (S.held && H.length && S.len - H[H.length - 1].len <= 2.5) H[H.length - 1] = { F: { ...F }, m: [...m], len: H[H.length - 1].len }; else if (!H.length || S.len - H[H.length - 1].len > 2.5) H.push({ F: { ...F }, m: [...m], len: S.len }); if (H.length > 3) H.shift(); return S.held; }
   function* lay(S) {
     const pts = gps.map(q => { const p = walkAt(S, q.t); return p && [p[0], p[1], q.x, q.y, q.a]; }).filter(Boolean), pl = prior(S, gpsPlace(pts, heading.a, heading.sd * D2R)); if (!pl) return; S.prior = pl;
     const N = new Map(); for (const c of S.cells.values()) { if (c.bad) continue; const id = Math.floor(c.i / 10) * 65536 + Math.floor(c.j / 10); let q = N.get(id); if (!q) N.set(id, q = [0, 0, [], c.k]); q[0] += c.i; q[1] += c.j; q[2].push(c.z); } const nodes = []; for (const q of N.values()) { const n = q[2].length; if (n >= 12) nodes.push([q[0] / n * CELL, q[1] / n * CELL, med(q[2]), q[3].a]); } yield;
