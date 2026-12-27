@@ -126,7 +126,7 @@ function chart() {
 }
 function words() {
   const u = U, S = u.S, y = Math.round(u.t * u.span), M = [0, 1].map(c => { let s = 0; for (let i = S.iA; i <= S.iB; i++) s += dz(c, i, S.j0); return s / (S.iB - S.iA + 1); }), nil = v => Math.abs(v) < 1e-4 ? 0 : v, lo = nil(Math.min(...M)), hi = nil(Math.max(...M));
-  const s = !y ? 'Today' : hi <= 0 ? `${two(-hi, -lo)} lower` : lo >= 0 ? `${two(lo, hi)} higher` : `${thick(lo)} lower to ${thick(hi)} higher`; return [y ? `In ${y} year${y === 1 ? '' : 's'}: ${s}` : s, u.none ? 'No erosion rate here. Only creep and dust move it.' : `${u.part && COVERS[u.cov][0] !== 9 ? 'Part has no erosion rate' : 'Average, A to B'}. Drawn ${u.X === 1 ? 'at true size' : `${u.X}× larger`}.`];
+  const s = !y ? 'Today' : hi <= 0 ? `${two(-hi, -lo)} lower` : lo >= 0 ? `${two(lo, hi)} higher` : `up or down not known, ${thick(lo)} lower to ${thick(hi)} higher`; return [y ? `In ${y} year${y === 1 ? '' : 's'}: ${s}` : s, u.none ? 'No erosion rate here. Only creep and dust move it.' : `${u.part && COVERS[u.cov][0] !== 9 ? 'Part has no erosion rate' : 'Average, A to B'}. Drawn ${u.X === 1 ? 'at true size' : `${u.X}× larger`}.`];
 }
 function text() { const u = U, W = words(); u.q('.kt b').textContent = W[0]; u.q('.kt span').textContent = W[1]; u.q('.kr span').textContent = `${Math.round(u.t * u.span)} years`; u.q('.kr input').value = Math.round(u.t * 100); }
 function sync() {
