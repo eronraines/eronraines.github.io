@@ -1,4 +1,4 @@
-// landform for the app, form 1, number 7
+// landform for the app, form 1, number 10
 /* Landform: finds, outlines and measures the landform a student points at. Plain functions, no page elements. Local meters: x east, y north, z up.
    Cutoffs marked [source] come from published work; those marked [ours] are search settings, tuned on lidar and made-up ground. */
 var landformCore = function () {
@@ -205,6 +205,86 @@ var landformCore = function () {
     const n = G.n; let s = lab.indexOf(id), k = s, d = 0, out = []; const E = [1, n + 1, n, n - 1, -1, -n - 1, -n, 1 - n]; for (let t = 0; t < (most || 6000); t++) { out.push(k); let e = 0; for (; e < 8; e++) { const q = (d + 6 + e) % 8; if (lab[k + E[q]] === id) { d = q; k += E[q]; break; } } if (e === 8 || (k === s && t > 2)) break; }
     return ease(out.filter((_, i) => i % 2 === 0).map(q => [...pos(G, q), G.raw[q]]));
   }
+  // ---- small channels, from ground the camera measured: ditches and rills that 1 m lidar misses ----
+  // banks(X, Z, near): the channel in one cross-section. X: meters along the cut, rising. Z: heights. near: where its floor is expected.
+  // Edge: the point that stands highest over the straight line from the floor to the outer end of the ground seen. The land past it must show and be flatter than the bank.
+  // Answers {left, right, floor, w, d, A} with left, right and floor as places in X, or null when there are not two banks.
+  function banks(X, Z, near, o) {
+    o = o || {}; const n = X.length, wide = o.cell || (X[n - 1] - X[0]) / (n - 1), room = o.room || Math.max(.5, .3 * (X[n - 1] - X[0]) / 2); if (n < 7) return null;
+    if (!o.flat) { const q = Math.max(3, Math.round(n * .15)), a = med(X.slice(0, q)), b = med(X.slice(-q)), za = med(Z.slice(0, q)), t = (med(Z.slice(-q)) - za) / (b - a); Z = Z.map((z, i) => z - za - t * (X[i] - a)); }      // the slope of the land itself is taken out, from both ends of the cut
+    if (near == null) near = (X[0] + X[n - 1]) / 2;
+    let f = -1; for (let k = 1; k < n - 1; k++) if (Math.abs(X[k] - near) <= room && (f < 0 || Z[k] < Z[f])) f = k; if (f < 0) return null;
+    const rim = d => { const e = d > 0 ? n - 1 : 0; if (Math.abs(e - f) < 3) return -1; const ex = X[e] - X[f], ez = Z[e] - Z[f], l = Math.hypot(ex, ez); let h = -1, m = -1; for (let k = f + d; d > 0 ? k <= e : k >= e; k += d) { const q = (ex * (Z[k] - Z[f]) - ez * (X[k] - X[f])) / l * d; if (q > h) { h = q; m = k; } } if (h < .02 || Math.abs(X[e] - X[m]) < Math.max(.14, 2 * wide - .01)) return -1; const bank = (Z[m] - Z[f]) / Math.abs(X[m] - X[f]), land = (Z[e] - Z[m]) / Math.abs(X[e] - X[m]); return bank > 0 && land < bank / 2 ? m : -1; };
+    let l = rim(-1), g = rim(1); const crest = [l, g]; if (l < 0 || g < 0) return null; for (let k = l; k < g; k++) if (X[k + 1] - X[k] > Math.max(.35, 2.1 * wide)) return null;
+    // Soil thrown out beside a ditch is not its edge: where the land past the crest lies clearly lower, the edge is where the bank meets that land.
+    const past = (m, d) => { const e = d > 0 ? n - 1 : 0, a = []; for (let k = e; d > 0 ? k > m : k < m; k -= d) { a.push(Z[k]); if (a.length > 4) break; } if (a.length < 3) return m; const y = med(a), h = Z[m] - y; if (h < Math.max(.03, .12 * (Z[m] - Z[f]))) return m; for (let k = f + d; k !== m; k += d) if (Z[k] >= y) return k; return m; }; l = past(l, -1); g = past(g, 1); if (g - l < 2) return null;
+    // Both banks have a steep part, or it is only a swale.
+    const reach = Math.max(.099, wide - .001), steep = (p, q) => { let m = 0; for (let k = p; k < q; k++) for (let j = k + 1; j <= q; j++) if (X[j] - X[k] >= reach) { m = Math.max(m, Math.abs(Z[j] - Z[k]) / (X[j] - X[k])); break; } return 100 * m; }; const least = o.bank ?? RULE.steepBank; if (steep(l, f) < least || steep(f, g) < least) return null;
+    const w = X[g] - X[l], lid = x => Z[l] + (Z[g] - Z[l]) * (x - X[l]) / w; let d = 0, A = 0, low = f; for (let k = l; k <= g; k++) { const q = lid(X[k]) - Z[k]; if (q > d) { d = q; low = k; } if (k < g) A += (Math.max(0, q) + Math.max(0, lid(X[k + 1]) - Z[k + 1])) / 2 * (X[k + 1] - X[k]); }
+    return { left: X[l], right: X[g], floor: X[low], w, d, A, l, r: g, f: low, crest, off: Z.filter((_, k) => k < crest[0] || k > crest[1]).map((z, i) => { const k = i < crest[0] ? i : i - crest[0] + crest[1] + 1; return Math.abs(z - lid(X[k])); }) };
+  }
+  // crossSection(high, A, B, step): the land cut along a line between two points [x, y], and the channel between them if there is one. X is in meters from A; the cut runs on past both ends by half its length, so the land beside a channel shows.
+  function crossSection(high, A, B, step) {
+    const L = Math.hypot(B[0] - A[0], B[1] - A[1]); if (!(L > 0)) return null; const more = L / 2, n = Math.max(8, Math.min(800, Math.ceil(2 * L / (step || .1)))), X = [], Z = []; for (let i = 0; i <= n; i++) { const x = -more + 2 * L * i / n, z = high(A[0] + (B[0] - A[0]) * x / L, A[1] + (B[1] - A[1]) * x / L); if (isFinite(z)) { X.push(x); Z.push(z); } }
+    if (X.length < 7) return null; return { X, Z, len: L, drop: high(A[0], A[1]) - high(B[0], B[1]), channel: banks(X, Z, L / 2, { room: L / 2 }) };
+  }
+  // ditch(P, o): a small channel in the measured ground around a point. P: [[x, y, height], ...], any even spread of cells. o.at: the point. o.cell: size of the cells. o.sizes: how far around the point to look, small to large, because over a wide look the bend of the land hides a small channel.
+  // The slope of the land is taken out first, so a ditch that runs straight down a slope is still seen as one. It must be followed for at least three cuts, 25 cm apart or two cells.
+  // Answers the same kind of landform as identify, or null.
+  function ditch(P, o) {
+    const S = o.sizes || (o.cell > .15 ? [2, 3, 4.5, 6] : [.8, 1.5, 2.5, 3.75]); for (const half of S) { const r = trough(P, o, half); if (r) return r; }
+    // A low with two banks, neither of them steep: a swale. At least 9 cm deep [ours], since uneven ground is full of lesser ones.
+    if (o.swale) for (const half of S.slice(1)) { const r = trough(P, { ...o, no: null, bank: 0 }, half); if (r && r.R.d >= .09 && r.R.len >= Math.max(1.5, r.R.w)) return { ...r, name: 'Ditch or swale', others: ['Ditch', 'Swale', 'Gully', 'Animal path'], swale: true }; } return null;
+  }      // o.no, when given, collects why each size of circle was turned down, for the log
+  // Not a measurement, only a reason to look further: the ground seen so far holds one bank, or a low whose edges lie outside it. Answers the side that is still missing, or null.
+  // A bank: 9 cm or more, 20% steeper than the land around it, along at least half of the ground seen, with less than 1.5 m seen past its foot. A low: most of the relief runs one way, and the middle lies 7 cm or more under both sides (close to the iPhone app's test).
+  // Lows are looked for only within 1.5 m: over 2.5 m, any gently curved land holds one (tests/ditch/compare.js). Once the land is measured 3.5 m around and still no ditch is found, there is nothing more to sweep for.
+  function hint(P, o) {
+    if (o.half) return hintIn(P, o); let n = 0; for (const p of P) if (Math.hypot(p[0] - o.at[0], p[1] - o.at[1]) <= 3.5) n++; if (n * o.cell * o.cell > .85 * Math.PI * 3.5 * 3.5) return null;
+    // The wider ground tells a bank from a step in the land. A low must show in both circles.
+    const b = hintIn(P, { ...o, half: 2.5 }); return !b || b.why === 'bank' || hintIn(P, { ...o, half: o.cell > .15 ? 2 : 1.5 }) ? b : null;
+  }
+  function hintIn(P, o) {
+    const at = o.at, cell = o.cell, half = o.half, Q = []; for (const p of P) { const x = p[0] - at[0], y = p[1] - at[1]; if (x * x + y * y <= half * half && isFinite(p[2])) Q.push([x, y, p[2]]); } if (Q.length < 60) return null;
+    const n = Q.length, m = [0, 1, 2].map(k => Q.reduce((a, q) => a + q[k], 0) / n); let A = 0, B = 0, D = 0, F = 0, G = 0; for (const q of Q) { const x = q[0] - m[0], y = q[1] - m[1], z = q[2] - m[2]; A += x * x; B += x * y; D += y * y; F += x * z; G += y * z; } const det = A * D - B * B; if (!(det > 1e-6)) return null;
+    const a = (F * D - G * B) / det, b = (G * A - F * B) / det, wide = Math.max(.1, cell), R = Q.map(q => [q[0], q[1], q[2] - m[2] - a * (q[0] - m[0]) - b * (q[1] - m[1])]), all = R.reduce((s, r) => s + r[2] * r[2], 0);
+    const strips = t => { const u = -Math.sin(t), v = Math.cos(t), S = new Map(); for (const r of R) { const k = Math.round((r[0] * u + r[1] * v) / wide), e = S.get(k); e ? e.push(r) : S.set(k, [r]); } return S; }, left = t => { let s = 0; for (const e of strips(t).values()) { const c = e.reduce((q, r) => q + r[2], 0) / e.length; for (const r of e) s += (r[2] - c) ** 2; } return s; };
+    let th = 0, best = 1e99; for (let k = 0; k < 36; k++) { const s = left(k * Math.PI / 36); if (s < best) { best = s; th = k * Math.PI / 36; } } if (!(best < (o.share || .4) * all)) return null;
+    // It must show in both halves along its run, or it is a hollow or a bump.
+    const U = [Math.cos(th), Math.sin(th)], both = (x0, x1) => { const V = [-U[1], U[0]], g = [1, -1].map(h => [x0, x1].map(x => med(R.filter(r => h * (r[0] * U[0] + r[1] * U[1]) > .25 * half && Math.abs(r[0] * V[0] + r[1] * V[1] - x) < Math.max(.2, cell)).map(r => r[2])))); return Math.min(...g.map(q => q[0] - q[1])); };
+    const S = strips(th), v = [-Math.sin(th), Math.cos(th)], few = cell > .15 ? 3 : 6, K = [...S.keys()].filter(k => S.get(k).length >= few).sort((p, q) => p - q); if (K.length < 5) return null; const X = K.map(k => k * wide), Z = K.map(k => med(S.get(k).map(r => r[2]))), e = X.length - 1, spot = x => [at[0] + v[0] * x, at[1] + v[1] * x];
+    let f = -1; for (let k = Math.ceil(e / 5); k <= e - Math.ceil(e / 5); k++) if (f < 0 || Z[k] < Z[f]) f = k; if (f > 0) { const l = Math.max(...Z.slice(0, f)), r = Math.max(...Z.slice(f + 1)), d = Math.min(l, r) - Z[f]; const li = Z.indexOf(l), ri = f + 1 + Z.slice(f + 1).indexOf(r); if (d >= .07 && both(X[li], X[f]) > .6 * d && both(X[ri], X[f]) > .6 * d) {
+      const j = Math.max(1, Math.round(.3 / wide)), wall = (p, q) => { let m = 0; for (let k = p; k + j <= q; k++) m = Math.max(m, Math.abs(Z[k + j] - Z[k]) / (X[k + j] - X[k])); return m; }, wl = wall(0, f), wr = wall(f, e), one = Math.max(wl, wr) > 2.5 * Math.min(wl, wr), side = one ? (wl < wr ? -1 : 1) : l < r ? -1 : 1, past = side < 0 ? X[f] - X[0] : X[e] - X[f];
+      return one && past >= 1.5 ? null : { why: one ? 'bank' : 'low', d, to: spot(X[f] + side * 1.2) };      // one steep side and much even ground on the other: a step in the land, such as a terrace edge
+    } }
+    const land = med(Z.slice(1).map((z, k) => (z - Z[k]) / (X[k + 1] - X[k]))), step = Math.max(1, Math.round(.3 / wide)); let q = null; for (let k = 0; k + step <= e; k++) { const g = (Z[k + step] - Z[k]) / (X[k + step] - X[k]) - land; if (!q || Math.abs(g) > Math.abs(q.g)) q = { k, g }; } if (!q || Math.abs(q.g) < .2) return null;
+    const way = q.g > 0 ? 1 : -1, tilt = (k, j) => (Z[j] - Z[k] - land * (X[j] - X[k])) * way, go = (k, d) => { while (k + d >= 0 && k + d <= e && (tilt(Math.min(k, k + d), Math.max(k, k + d)) / Math.abs(X[k + d] - X[k])) > .07) k += d; return k; }, lo = go(q.k, -1), hi = go(q.k + step, 1), d = tilt(lo, hi), foot = way > 0 ? lo : hi, past = way > 0 ? X[foot] - X[0] : X[e] - X[foot]; if (d < .09 || past >= 1.5 || Math.abs(X[hi] - X[lo]) > 1.3 || !(both(X[way > 0 ? hi : lo], X[foot]) - land * (X[way > 0 ? hi : lo] - X[foot]) > .5 * d)) return null;
+    return { why: 'bank', d, to: spot(X[foot] - way * 1.2) };
+  }
+  function trough(P, o, half) {
+    const no = (say, d, w) => { if (o.no) o.no.push({ say, d: d || 0, w: w || 0 }); return null; }, at = o.at, cell = o.cell, qt = (a, f) => { a = [...a].sort((p, q) => p - q); const i = f * (a.length - 1), k = Math.floor(i); return a[k] + (a[Math.min(a.length - 1, k + 1)] - a[k]) * (i - k); }, Q = []; for (const p of P) { const x = p[0] - at[0], y = p[1] - at[1]; if (x * x + y * y <= half * half && isFinite(p[2])) Q.push([x, y, p[2]]); } if (Q.length < 60) return no('too little ground');
+    let a = 0, b = 0, c = med(Q.map(p => p[2])); for (let t = 0; t < 15; t++) { const m = [0, 0, 0, 0, 0, 0, 0, 0, 0]; for (const [x, y, z] of Q) { const w = 1 / Math.max(.01, Math.abs(z - a * x - b * y - c)); m[0] += w * x * x; m[1] += w * x * y; m[2] += w * x; m[3] += w * y * y; m[4] += w * y; m[5] += w; m[6] += w * x * z; m[7] += w * y * z; m[8] += w * z; }
+      const [A, B, C, D, E, F, G, H, I] = m, d = A * (D * F - E * E) - B * (B * F - C * E) + C * (B * E - C * D); if (!(Math.abs(d) > 1e-9)) return null; a = (G * (D * F - E * E) - B * (H * F - E * I) + C * (H * E - D * I)) / d; b = (A * (H * F - E * I) - G * (B * F - C * E) + C * (B * I - C * H)) / d; c = (A * (D * I - H * E) - B * (B * I - C * H) + G * (B * E - C * D)) / d; }
+    const wide = Math.max(cell, .05), every = Math.max(.25, 2 * cell), R = Q.map(([x, y, z]) => [x, y, z - a * x - b * y - c]);
+    // the way it runs: heights change least along it
+    const spread = t => { const u = -Math.sin(t), v = Math.cos(t), B = new Map(); let s = 0, n = 0; for (const [x, y, z] of R) { const i = Math.round((x * u + y * v) / Math.max(.1, cell)); let e = B.get(i); if (!e) B.set(i, e = [0, 0, 0]); e[0]++; e[1] += z; e[2] += z * z; } for (const e of B.values()) if (e[0] > 3) { s += e[2] - e[1] * e[1] / e[0]; n += e[0]; } return n > 40 ? s / n : 1e9; };
+    let best = 1e9, th = 0; for (let k = 0; k < 36; k++) { const s = spread(k * Math.PI / 36); if (s < best) { best = s; th = k * Math.PI / 36; } } for (let k = -4, t0 = th; k <= 4; k++) { const t = t0 + k * Math.PI / 180, s = spread(t); if (s < best) { best = s; th = t; } }
+    const u = [Math.cos(th), Math.sin(th)], v = [-u[1], u[0]], bins = new Map(); for (const [x, y, z] of R) { const i = Math.floor((x * u[0] + y * u[1]) / every), j = Math.round((x * v[0] + y * v[1]) / wide); let r = bins.get(i); if (!r) bins.set(i, r = new Map()); const l = r.get(j); if (l) l.push(z); else r.set(j, [z]); }
+    const cut = (i, near) => { const r = bins.get(i); if (!r || r.size < 7) return null; const K = [...r.keys()].sort((p, q) => p - q), X = K.map(k => k * wide), z0 = K.map(k => med(r.get(k))), Z = z0.map((z, k) => k && k < K.length - 1 ? med([z0[k - 1], z, z0[k + 1]]) : z), s = banks(X, Z, near, { flat: true, cell: wide, room: Math.max(.5, .3 * half), bank: o.bank }); return s ? { ...s, i, X, Z } : null; };
+    const S = [], stop = []; for (const by of [1, -1]) { let near = by < 0 && S.length ? S[0].floor : 0, miss = 0, i = by > 0 ? 0 : -1; for (; miss < 3 && Math.abs(i * every) <= half + every; i += by) { const s = cut(i, near); if (s) { S.push(s); near = s.floor; miss = 0; } else miss++; } let e = i - by * (miss + 1); while (miss < 3 && miss) { miss = 3; e = i - by; } const g = bins.get(e + by); stop.push(!!g && g.size * wide > 1.2 * half && [...g.keys()].some(k => Math.abs(k * wide - near) < 1.5 * wide)); }
+    S.sort((p, q) => p.i - q.i); if (S.length < 3) return no(`two banks in ${S.length} cuts`, S.length && med(S.map(s => s.d)), S.length && med(S.map(s => s.w))); const keep = k => { const m = med(S.map(s => s[k])), e = Math.max(.1 * m, 1.4826 * med(S.map(s => Math.abs(s[k] - m)))); return s => Math.abs(s[k] - m) < 3 * e; }, kw = keep('w'), kd = keep('d'), T = S.filter(s => kw(s) && kd(s)); if (T.length < Math.max(3, Math.ceil(.5 * Math.min(6, 2 * half / every)))) return no('cuts do not agree', med(S.map(s => s.d)), med(S.map(s => s.w)));
+    const rough = 1.4826 * med(T.flatMap(s => s.off)), d = med(T.map(s => s.d)), w = med(T.map(s => s.w)), A = med(T.map(s => s.A)), len = T.length * every; if (d < Math.max(.04, (w / d > 8 ? 5 : 3.5) * rough)) return no('no deeper than the ground is rough', d, w);
+    if (len <= 1.6 * w && (stop[0] || stop[1])) return no('a pit', d, w);      // it ends inside the ground seen and is about as long as wide: a pit
+    const lift = (s, q, z) => { const m = (s.i + .5) * every, x = m * u[0] + q * v[0], y = m * u[1] + q * v[1]; return [x + at[0], y + at[1], z + a * x + b * y + c]; };
+    // Cells even out the edges, so a cut reads about one cell too wide (tests/ditch/bias.js). The size shown first and the drawn edges are drawn in by that; the ranges already allow for it.
+    const slim = Math.min(.4 * w, 1.1 * cell), draw = (s, q) => q === s.left ? q + slim / 2 : q - slim / 2;
+    const cuts = T.map(s => { const n = Math.round((s.X[s.X.length - 1] - s.X[0]) / wide), Z = [], tip = a * v[0] + b * v[1]; for (let k = 0, j = 0; k <= n; k++) { const x = s.X[0] + k * wide; while (j < s.X.length - 2 && s.X[j + 1] < x) j++; const e = s.X[j + 1] - s.X[j]; Z.push(s.Z[j] + (s.Z[j + 1] - s.Z[j]) * Math.max(0, Math.min(1, (x - s.X[j]) / e)) + tip * x); } const m = (s.i + .5) * every, to = x => Math.round((x - s.X[0]) / wide); return { L: lift(s, draw(s, s.left), s.Z[s.l]), R: lift(s, draw(s, s.right), s.Z[s.r]), F: lift(s, s.floor, s.Z[s.f]), w: Math.max(cell / 2, s.w - slim), d: s.d, a: s.A, Z, ds: wide, l: to(s.left), r: to(s.right), f: to(s.floor), m: 0, x: at[0] + m * u[0] + s.X[0] * v[0], y: at[1] + m * u[1] + s.X[0] * v[1], vx: v[0], vy: v[1] }; });
+    // Ranges: the middle 80% of the cuts, widened by what the cells of the ground even out. These factors come from made-up ditches of known size (tests/ditch.js).
+    const wq = [qt(T.map(s => s.w), .1), qt(T.map(s => s.w), .9)], dq = [qt(T.map(s => s.d), .1), qt(T.map(s => s.d), .9)], Aq = [qt(T.map(s => s.A), .1), qt(T.map(s => s.A), .9)], f = cell / w, on = !(stop[0] && stop[1]);
+    const area = [Aq[0] * .8, Math.max(Aq[1], A * (1 + 2.5 * f)) * 1.15], size = { width: [Math.max(cell, Math.min(wq[0], w - 2.5 * cell) - (w < 9 * cell ? 1.5 * cell : 0)), wq[1] + cell], depth: [Math.max(.01, dq[0] * .9 - .01), Math.max(dq[1], d * (1 + 3 * f)) * 1.03 + .01], section: area, len: [on ? len : Math.max(every, len - 2 * every), on ? null : len + 2 * every], vol: [area[0] * (on ? len : Math.max(every, len - 2 * every)), on ? null : area[1] * (len + 2 * every)] };
+    const L = cuts.map(s => s.L), M = cuts.map(s => s.R).reverse(), mid = cuts[cuts.length >> 1].F, rill = A < RULE.rillArea, near = Math.min(...cuts.map(s => Math.hypot(s.F[0] - at[0], s.F[1] - at[1])));
+    return { x: mid[0], y: mid[1], z: mid[2], err: Math.max(.01, rough), id: 'd' + Math.round(at[0]) + ',' + Math.round(at[1]), kind: 'gully', name: rill ? 'Ditch or rill' : 'Ditch or gully', others: rill ? ['Ditch', 'Rill', 'Animal path'] : ['Ditch', 'Gully', 'Creek', 'Animal path'], outline: ease(L).concat(ease(M)), line: ease(cuts.map(s => s.F)), cut: cuts, R: { id: 'd', T: cuts, len, w: w - slim, d, vol: A * len, edge: on, area: A }, size, open: on, sharp: true, ditch: true, off: near };
+  }
   // ---- where the water comes from: all land that drains into a gully or gullied basin ----
   // Seeds are places on its floor and banks. Where it meets a larger channel the last few cuts are left out, so the land behind that channel is not counted.
   function seeds(G, r) {
@@ -231,7 +311,7 @@ var landformCore = function () {
   }
   // The nearest gully that the student has not measured yet, for the arrow.
   function nearest(G, x, y, skip, shut) { let b = null, d = 1e9; const far = q => { const e = Math.hypot(q[0] - x, q[1] - y); return e; }; for (const R of channels(G)) { if (skip && skip.has(R.id)) continue; for (const s of R.T) { const e = far(s.F); if (e < d && !(shut && shut(s.F[0], s.F[1]))) { d = e; b = { x: s.F[0], y: s.F[1], z: s.F[2], d: e, id: R.id, depth: R.d }; } } } return b; }
-  return { RULE, prepare, height, section, channels, channel, within, basins, hillslope, ring, form, surface, position, identify, nearest, seeds, water, feeds, sizes, at, pos, upstream, med, pct };
+  return { RULE, banks, crossSection, ditch, hint, prepare, height, section, channels, channel, within, basins, hillslope, ring, form, surface, position, identify, nearest, seeds, water, feeds, sizes, at, pos, upstream, med, pct };
 };
 var Landform = landformCore();
 if (typeof module !== 'undefined') module.exports = Landform;
@@ -247,6 +327,7 @@ function setGround(a, x, y, half, step) {
 function tapped(x, y, away) {
   if (!ground) return null;
   var r = Landform.identify(ground, x, y, { tol: Math.max(1, away * .02) }); if (!r) return null;
+  if ((r.kind === 'hillslope' || r.kind === 'level' && !r.water) && away < 60) { var l = lidarDitch(x, y); if (l) return shown(l, 'Lidar is coarse for a ditch this small. Measure it closer with the camera.'); }
   var two = function (v) { return v >= 100 ? String(+v.toPrecision(2)) : v >= 10 ? String(Math.round(v)) : v.toFixed(v < .5 ? 2 : 1); };
   var span = function (q, u) { var a = two(q[0]), b = two(q[1]); return (a === b ? a : a + ' to ' + b) + ' ' + u; };
   var way = function (b) { return ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round((((b % 360) + 360) % 360) / 45) % 8]; };
@@ -267,4 +348,28 @@ function tapped(x, y, away) {
   else rows = [['Slope', Math.round(r.pct) + '%', '']].concat(r.pos === r.name || r.name === 'Short slope' ? [['Position', r.pos, '']] : []);
   var P = function (a) { return (a || []).map(function (p) { return [p[0], p[1]]; }); };
   return { kind: r.kind, name: r.name, outline: P(r.outline), line: P(r.kind === 'hillslope' ? r.line : null), parts: r.slope ? r.slope.parts.map(function (p) { return [p.name, p.a, p.b]; }) : [], rows: rows };
+}
+
+// Small ditches and rills, which are not deep enough to count as a gully in the lidar.
+function lidarDitch(x, y) {
+  var P = [], i0 = Math.round(x), j0 = Math.round(y), i, j, q; for (j = -15; j <= 15; j++) for (i = -15; i <= 15; i++) if (i * i + j * j <= 225) P.push([i0 + i, j0 + j, ground.h(i0 + i, j0 + j)]);
+  q = Landform.ditch(P, { at: [x, y], cell: 1, sizes: [8, 12, 15] }); return q && q.off < q.R.w / 2 + .5 && q.R.d >= .2 && q.R.len >= Math.max(6, 1.2 * q.R.w) ? q : null;
+}
+function shown(q, note) {
+  var two = function (v) { return v >= 10 ? String(Math.round(v)) : v.toFixed(v < 1 ? 2 : 1); }, span = function (a, u) { return a[1] == null ? 'over ' + two(a[0]) + ' ' + u : two(a[0]) + ' to ' + two(a[1]) + ' ' + u; }, z = q.size, P = function (a) { return a.map(function (p) { return [p[0], p[1]]; }); };
+  return { kind: 'gully', name: q.name, small: true, others: q.others, outline: P(q.outline), line: [], parts: [], cuts: q.cut.map(function (s) { return { left: s.L, right: s.R, low: s.F, width: s.w, depth: s.d, area: s.a }; }),
+    width: z.width, depth: z.depth, area: z.section, length: z.len, volume: z.vol, best: { width: q.R.w, depth: q.R.d, area: q.R.area },
+    rows: [['Width', span(z.width, 'm'), 'Edge to edge.'], ['Depth', span(z.depth, 'm'), 'From a line across the edges to the floor.'], ['Length', span(z.len, 'm'), note || (q.open ? 'It runs on past the ground that was measured.' : '')], ['Cut volume', span(z.vol, 'm\u00b3'), 'Soil lost if water cut it, soil dug out if people did.']] };
+}
+// ditch(cells, x, y, size): the same for ground the camera measured. cells: one flat list x, y, height, x, y, height, ... in meters, all measured cells within 3.75 m of the middle x, y. size: side of a cell.
+// Answers null when no channel with two banks runs through.
+function ditch(cells, x, y, size) {
+  var P = [], i; for (i = 0; i + 2 < cells.length; i += 3) P.push([cells[i], cells[i + 1], cells[i + 2]]);
+  var q = Landform.ditch(P, { at: [x, y], cell: size, swale: true }); return q && q.off < q.R.w / 2 + .4 ? shown(q) : null;
+}
+// hint(cells, x, y, size): when ditch() answers null, is there a reason to sweep further? Answers null, or { why: 'low' or 'bank', depth, to: [x, y], title, say }. to is where the phone should point next, or null when both sides are missing.
+function hint(cells, x, y, size) {
+  var P = [], i; for (i = 0; i + 2 < cells.length; i += 3) P.push([cells[i], cells[i + 1], cells[i + 2]]);
+  var q = Landform.hint(P, { at: [x, y], cell: size }); if (!q) return null;
+  return q.why === 'bank' ? { why: q.why, depth: q.d, to: q.to, title: 'One bank in view', say: 'Sweep over the low side, past the other bank.' } : { why: q.why, depth: q.d, to: null, title: 'Low spot. Its banks are not seen yet', say: 'Sweep the phone past both banks.' };
 }

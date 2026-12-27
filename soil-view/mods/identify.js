@@ -1,11 +1,12 @@
 /* Terrafirmalog: name a plant from a leaf or bark, and read signs of digging. The pictures are read on the phone itself and are never sent or stored. */
 (function () {
   'use strict';
-  const DIR = 'mods/identify/', KEEP = 'identify-6bbaef0b', SIZE = 224, now = () => performance.now();
-  let app, info = null, net = null, getting = null, got = 0, P = null, kind = 'plant', shots = [], seen = [], raf = 0, sq = null, sel = 0, tally = {}, last = null, who = '', every = false;
+  const DIR = 'mods/identify/', KEEP = 'identify-41a34655', SIZE = 224, now = () => performance.now();
+  let app, info = null, net = null, getting = null, got = 0, P = null, kind = 'plant', shots = [], seen = [], raf = 0, sq = null, sel = 0, tally = {}, last = null, who = '', every = false, opt = {}, treeAsk = '';
   const $ = q => P.el.querySelector(q), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const CSS = `body.idfon #gl,body.idfon #ov{visibility:hidden}.idf{font:16px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif}.idf button,.idf label{font:inherit;color:#fff;-webkit-tap-highlight-color:transparent}.idf .x{position:absolute;right:12px;top:calc(10px + var(--sat));width:44px;height:44px;border-radius:12px;background:rgba(16,16,16,.8);font-size:26px;line-height:1}.idf .i{position:absolute;right:62px;top:calc(10px + var(--sat));width:44px;height:44px;border-radius:12px;font:italic 600 18px Georgia,serif}
 .idf .say{position:absolute;left:12px;right:64px;top:calc(10px + var(--sat));background:rgba(16,16,16,.8);border-radius:12px;padding:9px 14px;pointer-events:none}.idf .say b{display:block;font-size:18px;line-height:1.25}.idf .say span{display:block;font-size:15px;color:#d6d6d6;margin-top:2px}.idf .say span:empty{display:none}
+.idf .tk{position:absolute;inset:0;background:#101010;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:1}.idf .x{z-index:2}.idf .tk canvas{width:220px;height:220px;border-radius:14px}.idf .tk div{text-align:center;min-height:48px}.idf .tk b{display:block;font-size:19px}.idf .tk span{color:#a3a3a3}
 .idf .sq{position:absolute;pointer-events:none;border-radius:18px;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px rgba(0,0,0,.45)}.idf .sq.dim{box-shadow:0 0 0 2.5px #f0a030,0 0 0 4.5px rgba(0,0,0,.45)}
 .idf .bot{position:absolute;left:12px;right:12px;bottom:calc(16px + var(--sab));display:flex;gap:8px}.idf .bot>*{flex:1;height:54px;border-radius:14px;background:rgba(16,16,16,.8);font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;cursor:pointer}.idf .bot .go{flex:1.7;background:#f5f5f5;color:#111;font-weight:600;font-size:17px}.idf .bot input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .idf.res{background:#101010}.idf.res .bot>*:not(.go){background:#2a2a2a}.idf .page{position:absolute;left:16px;right:16px;top:calc(12px + var(--sat));bottom:calc(84px + var(--sab));display:flex;flex-direction:column;gap:12px}
@@ -23,7 +24,7 @@
       if (part) got = 1; try { if (box) await box.put(f, new Response(b.slice(0))); } catch (e) {} return bin ? b : JSON.parse(new TextDecoder().decode(b));
     } catch (e) { if (k >= 2) throw e; await new Promise(z => setTimeout(z, 900 * (k + 1))); }
   }
-  const BYTES = 0 + 7557740, tag = f => DIR + f + '?v=6bbaef0b';
+  const BYTES = 0 + 7557740, tag = f => DIR + f + '?v=41a34655';
   function ready() {
     return getting || (getting = (async () => {
       const t = now(), url = (f, type) => grab(tag(f), true).then(b => URL.createObjectURL(new Blob([b], { type }))), js = self.picNet ? 0 : url('picnet.js', 'text/javascript').then(u => new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => { e.remove(); no(new Error('picnet')); }; document.head.append(e); }));
@@ -45,49 +46,57 @@
     [[0, 448], [48, 352]].forEach(([o, s], k) => { const d = shrink(c, o, o, s); for (let i = 0; i < N; i++) { const r = (i / SIZE) | 0, mir = r * SIZE + SIZE - 1 - (i - r * SIZE); for (let q = 0; q < 3; q++) { const v = (d[4 * i + q] / 255 - M[q]) / D[q]; x[(2 * k * N + i) * 3 + q] = v; x[((2 * k + 1) * N + mir) * 3 + q] = v; } } });
     const h = (await net.run(x, SIZE, n))[kind === 'plant' ? 0 : 1], m = h.length / n, z = new Float32Array(m); for (let k = 0; k < n; k++) for (let i = 0; i < m; i++) z[i] += h[k * m + i] / n; return z;
   }
-  const lists = () => info[kind];
+  const lists = () => info[kind], leafTime = () => { const m = new Date().getMonth(); return m > 2 && m < 10; };      // April to October: green leaves
   function judge() {      // pictures of the same thing are read together
-    const L = lists(), z = new Float32Array(L.c.length); for (const s of shots) for (let i = 0; i < z.length; i++) z[i] += s.z[i] / Math.pow(shots.length, .5); const p = soft(z, L.T), o = p.map((v, i) => i).sort((a, b) => p[b] - p[a]), top = o[0], g = {}; if (kind === 'plant') p.forEach((v, i) => { const q = L.c[i].g; if (q) g[q] = (g[q] || 0) + v; });
-    const gen = Object.entries(g).sort((a, b) => b[1] - a[1])[0]; return { p, o, none: !!L.c[top].no && p[top] >= .4, level: p[top] >= L.hi ? 2 : p[top] >= L.lo ? 1 : 0, gen: gen && gen[1] >= L.hi ? gen[0] : null };
+    const L = lists(), z = new Float32Array(L.c.length), tr = opt.tree, T = tr ? L.tT : L.T; for (const s of shots) for (let i = 0; i < z.length; i++) z[i] += s.z[i] / Math.pow(shots.length, .5); const all = tr ? soft(z, L.T) : null; if (tr) L.c.forEach((c, i) => { if (!c.w3 && !c.no) z[i] = -1e9; }); const barkOnly = tr && shots.every(s => s.part === 'bark'), lo = barkOnly ? L.hi : L.lo, p = soft(z, T), o = p.map((v, i) => i).sort((a, b) => p[b] - p[a]), top = o[0], g = {}; if (kind === 'plant') p.forEach((v, i) => { const q = L.c[i].g; if (q) g[q] = (g[q] || 0) + v; });
+    const gen = Object.entries(g).sort((a, b) => b[1] - a[1])[0]; return { p, o, none: !!L.c[top].no && p[top] >= .4, level: p[top] >= L.hi ? 2 : p[top] >= lo ? 1 : 0, lo, barkOnly, gen: gen && gen[1] >= L.hi ? gen[0] : null, ivy: all && L.c.find((c, i) => c.w && all[i] >= L.ivy) };
   }
 
   // ---------- step 1: fill the square ----------
   const WORDS = { plant: { t: 'Fill the square with one leaf, or bark', s: 'A fallen leaf works too.', b: 'Name this plant' }, digs: { t: 'Put the digging in the middle', s: 'Stand over it and point down.', b: 'Identify the animal' } };
-  function open(k) {
-    app = this.app; kind = k; if (!document.getElementById('idfcss')) { const s = document.createElement('style'); s.id = 'idfcss'; s.textContent = CSS; document.head.append(s); }
-    shots = []; P = app.full(k === 'plant' ? 'plant' : 'digging signs', () => { cancelAnimationFrame(raf); document.body.classList.remove('idfon'); P = null; for (const s of shots) if (s.u) URL.revokeObjectURL(s.u); shots = []; }); P.el.classList.add('idf'); document.body.classList.add('idfon'); aim(); ready().catch(() => {});
+  function open(k, o) {
+    app = this.app; kind = k; opt = k === 'plant' && o || {}; treeAsk = ''; busy = false; if (!document.getElementById('idfcss')) { const s = document.createElement('style'); s.id = 'idfcss'; s.textContent = CSS; document.head.append(s); }
+    shots = []; P = app.full(k === 'plant' ? 'plant' : 'digging signs', () => { cancelAnimationFrame(raf); document.body.classList.remove('idfon'); P = null; for (const s of shots) if (s.u) URL.revokeObjectURL(s.u); shots = []; }); P.el.classList.add('idf'); document.body.classList.add('idfon'); aim(); ready().catch(() => {}); if (opt.tree && opt.bark) trunk(opt.bark);
+  }
+  async function trunk(b) {      // the trunk picture the tree tool took while it measured: read at once, so the student starts at a first answer
+    if (busy) return; const w = b.width, s = Math.min(w, b.height); if (!(s >= 160)) return; const c = cut(b, w, b.height, (w - s) / 2, (b.height - s) / 2, s), q = sharp(c); if (q.light < 22 || q.edge < 3.2) return app.note('trunk picture not used: ' + (q.light < 22 ? 'dark' : 'blurred'));
+    busy = true; const g = document.createElement('div'); g.className = 'tk'; g.innerHTML = '<div><b>Reading the bark</b><span></span></div>'; g.prepend(c); P.el.append(g); const me = P, t = setInterval(() => { if (!net) g.querySelector('span').textContent = `Loading ${Math.round(got * 100)}%`; else g.querySelector('span').textContent = ''; }, 200);
+    try { await add(c, null, 'bark'); if (P === me && last && last.none) aim(); } catch (e) { g.remove(); if (P === me) fail(e); } clearInterval(t); if (P === me) busy = false;
   }
   const file = t => `<label tabindex="0">${t}<input type="file" accept="image/*"></label>`, live = () => { const v = app.video(); return app.camOn && v && v.videoWidth > 0; };
   function aim(more) {
-    const w = WORDS[kind], W = app.W, H = app.H, on = live(); P.el.classList.toggle('res', !on); P.el.innerHTML = `<div class="say" role="status"><b></b><span></span></div><button class="x" aria-label="Close">×</button><div class="sq"></div><div class="bot">${on ? `${file('Use a photo')}<button class="go">${w.b}</button>` : `${file('Take or pick a picture').replace('<label', '<label class="go"')}`}</div>`;
-    const T = more || (on ? w.t : kind === 'plant' ? 'Take a picture of one leaf, or of bark' : 'Take a picture of the digging'); $('.say b').textContent = T; $('.x').onclick = () => more && shots.length ? result() : P.close();
+    if (opt.tree) { treeAsk = ASK[more] ? more : next(); more = ''; } const w = WORDS[kind], W = app.W, H = app.H, on = live(); P.el.classList.toggle('res', !on); P.el.innerHTML = `<div class="say" role="status"><b></b><span></span></div><button class="x" aria-label="Close">×</button><div class="sq"></div><div class="bot">${on ? `${file('Use a photo')}<button class="go">${w.b}</button>` : `${file('Take or pick a picture').replace('<label', '<label class="go"')}`}</div>`;
+    const T = more || (opt.tree ? (on ? 'Fill the square with ' : 'Take a picture of ') + ASK[treeAsk] : on ? w.t : kind === 'plant' ? 'Take a picture of one leaf, or of bark' : 'Take a picture of the digging'); const sub = opt.tree ? (treeAsk === 'fallen' ? 'Leaves blow in from other trees. Pick the kind that lies thickest here.' : '') : on ? w.s : ''; $('.say b').textContent = T; $('.say span').textContent = sub || (kind === 'digs' ? w.s : ''); if (on) $('button.go').textContent = goName(); $('.x').onclick = () => (more || opt.tree) && shots.length ? result() : P.close();
     const top = $('.say').getBoundingClientRect().bottom + 14, bot = $('.bot').getBoundingClientRect().top - 14, s = Math.floor(Math.min(W - 36, bot - top)); sq = { x: (W - s) / 2, y: top + (bot - top - s) / 2, s }; Object.assign($('.sq').style, { left: sq.x + 'px', top: sq.y + 'px', width: s + 'px', height: s + 'px', display: on ? '' : 'none' });
     if ($('button.go')) $('button.go').onclick = shoot; $('input').onchange = e => { const f = e.target.files[0]; if (f) picked(f); }; let t0 = 0; cancelAnimationFrame(raf);
-    const tick = () => { if (!P || !$('.say span')) return; raf = requestAnimationFrame(tick); if (now() - t0 < 250) return; t0 = now(); const a = $('.say span'), c = across(), s = kind === 'digs' && c ? `The square is about ${c.t} across.` : on ? w.s : ''; if (!busy && a.textContent !== s) a.textContent = s; }; raf = requestAnimationFrame(tick);
+    const tick = () => { if (!P || !$('.say span')) return; raf = requestAnimationFrame(tick); if (now() - t0 < 250) return; t0 = now(); const a = $('.say span'), c = across(), s = kind === 'digs' && c ? `The square is about ${c.t} across.` : sub; if (!busy && a.textContent !== s) a.textContent = s; }; raf = requestAnimationFrame(tick);
   }
+  // for one tree: a second fallen leaf helps more than bark (tests/identify/README.md), so a leaf is always asked for first
+  const next = () => leafTime() ? 'leaf' : 'fallen', ASK = { bark: 'bark from the trunk', leaf: 'one leaf of this tree', fallen: 'a fallen leaf or needles' }, addIt = k => k === 'bark' ? 'Add bark' : `Add a${shots.some(s => s.part === k) ? 'nother' : ''} ${k === 'leaf' ? 'leaf' : 'fallen leaf'}`;
+  const goName = () => opt.tree ? 'Name this tree' : WORDS[kind].b;
   let busy = false;
   function across() {      // how wide the square is on the ground: the sight lines through its left and right middle, met with the app's ground
     if (!sq || !live() || !app.motion || app.V.f[2] > -.35) return null; const y = sq.y + sq.s / 2, a = app.hit(sq.x, y), b = app.hit(sq.x + sq.s, y); if (!a || !b) return null; const m = Math.hypot(a.x - b.x, a.y - b.y); if (!(m > .05 && m < 6)) return null; const c = m * 100; return { cm: c, t: c < 100 ? `${Math.round(c / 5) * 5} cm` : `${m.toFixed(1)} m` };
   }
   const tell = t => { if (P && $('.say span')) $('.say span').textContent = t; };
   async function shoot() {
-    if (busy) return; const v = app.video(); if (!live()) return tell('Waiting for the camera.'); busy = true; const b = $('button.go'); b.textContent = 'Hold still…';
+    if (busy) return; const me = P, v = app.video(); if (!live()) return tell('Waiting for the camera.'); busy = true; const b = $('button.go'); b.textContent = 'Hold still…';
     try {
       const k = Math.max(app.W / v.videoWidth, app.H / v.videoHeight), s = sq.s / k, x = (v.videoWidth - app.W / k) / 2 + sq.x / k, y = (v.videoHeight - app.H / k) / 2 + sq.y / k, size = kind === 'digs' ? across() : null; let best = null;
       for (let i = 0; i < 4; i++) { const c = cut(v, 0, 0, x, y, s), q = sharp(c); if (!best || q.edge > best.q.edge) best = { c, q }; if (i < 3) await new Promise(z => setTimeout(z, 110)); }
-      if (best.q.light < 22) { busy = false; b.textContent = WORDS[kind].b; return hold('Too dark. Find more light.'); } if (best.q.edge < 3.2) { busy = false; b.textContent = WORDS[kind].b; return hold('That was blurred. Hold still, and move back until it looks sharp.'); }
+      if (best.q.light < 22) { busy = false; b.textContent = goName(); return hold('Too dark. Find more light.'); } if (best.q.edge < 3.2) { busy = false; b.textContent = goName(); return hold('That was blurred. Hold still, and move back until it looks sharp.'); }
       await add(best.c, size);
-    } catch (e) { fail(e); } busy = false;
+    } catch (e) { if (P === me) fail(e); } if (P === me) busy = false;
   }
   function hold(t) { busy = true; tell(t); setTimeout(() => { busy = false; }, 3500); }
-  function fail(e) { busy = false; app.note('ERROR identify: ' + e.message); if (!P) return; if ($('.say b')) { $('.say b').textContent = net ? 'That did not work. Try again.' : 'It did not load. Check your signal and try again.'; tell(''); if ($('button.go')) $('button.go').textContent = WORDS[kind].b; } }
+  function fail(e) { busy = false; app.note('ERROR identify: ' + e.message); if (!P) return; if ($('.say b')) { $('.say b').textContent = net ? 'That did not work. Try again.' : 'It did not load. Check your signal and try again.'; tell(''); if ($('button.go')) $('button.go').textContent = goName(); } }
   async function picked(f) {
-    if (busy) return; busy = true; try { const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h); const c = cut(im, w, h, (w - s) / 2, (h - s) / 2, s); URL.revokeObjectURL(u); await add(c, null); } catch (e) { fail(e); } busy = false;
+    if (busy) return; busy = true; const me = P; try { const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); const w = im.naturalWidth, h = im.naturalHeight, s = Math.min(w, h); const c = cut(im, w, h, (w - s) / 2, (h - s) / 2, s); URL.revokeObjectURL(u); await add(c, null); } catch (e) { if (P === me) fail(e); } if (P === me) busy = false;
   }
-  async function add(c, size) {
+  async function add(c, size, part) {
     const me = P, b = $('.go'), wait = setInterval(() => { if (!net && b.isConnected && b.tagName === 'BUTTON') b.textContent = `Loading ${Math.round(got * 100)}%`; else if (!net) tell(`Loading ${Math.round(got * 100)}%`); }, 200); if (b.tagName === 'BUTTON') b.textContent = 'Reading…';
     try { await ready(); } finally { clearInterval(wait); } if (P !== me) return; if (b.tagName === 'BUTTON') b.textContent = 'Reading…'; await new Promise(z => setTimeout(z, 30)); const t = now(), z = await read(c); if (P !== me) return;
-    shots.push({ z, c, size }); if (shots.length > 4) shots.shift(); const r = judge(); app.note(`${kind} read in ${Math.round(now() - t)} ms, picture ${shots.length}, ${r.none ? 'none' : ['not sure', 'likely', 'very likely'][r.level]}`); sel = 0; who = ''; every = false; result();
+    shots.push({ z, c, size, part: part || treeAsk }); if (shots.length > 4) shots.shift(); const r = judge(); app.note(`${kind} read in ${Math.round(now() - t)} ms, picture ${shots.length}, ${r.none ? 'none' : ['not sure', 'likely', 'very likely'][r.level]}`); sel = 0; who = ''; every = false; result();
   }
 
   // ---------- step 2: the answer ----------
@@ -102,14 +111,14 @@
   }
   const DOT = ['#f0a030', '#d9d36a', '#8fd18a'], SAY = ['Not sure', 'Likely', 'Very likely'];
   function result() {
-    cancelAnimationFrame(raf); const L = lists(), J = judge(), pic = shots[shots.length - 1].c.toDataURL('image/jpeg', .8), many = shots.length > 1 ? `${shots.length} pictures read together` : ''; P.el.classList.add('res');
+    cancelAnimationFrame(raf); const L = lists(), J = judge(), pic = shots[shots.length - 1].c.toDataURL('image/jpeg', .8); last = J; P.el.classList.add('res');
     const head = (h, i, lv, w) => `<div class="hd"><img src="${pic}" alt="Your picture"><div><h2>${h}</h2>${i ? `<i>${i}</i>` : ''}${lv != null ? `<div class="sure"><u style="background:${DOT[lv]}"></u>${w || SAY[lv]}</div>` : ''}</div></div>`, X = '<button class="i" aria-label="How this works">i</button><button class="x" aria-label="Close">×</button>';
     const plant = kind === 'plant'; let three = J.o.filter(i => !L.c[i].no), page, bot; if (plant) three = three.slice(0, 3);
-    if (J.none) { page = head(plant ? 'No plant the app knows' : 'No digging found', '', 0, 'It may still be one'); page += `<div class="txt">${plant ? `The app knows ${L.c.filter(c => !c.no).length} plants that are common near Memphis. Fill the square with one leaf, or with bark from a trunk.` : 'Fill the square with the hole or the pile of soil. Look straight down at it.'}</div>`; bot = `<button class="go" data-a="more">Try another picture</button>`; }
+    if (J.none) { page = head(opt.tree ? 'No tree the app knows' : plant ? 'No plant the app knows' : 'No digging found', '', 0, 'It may still be one'); page += `<div class="txt">${plant ? 'Fill the square with one leaf, or with bark from a trunk.' : 'Fill the square with the hole or the pile of soil. Look straight down at it.'}</div>`; bot = `<button class="go" data-a="more">Try another picture</button>`; }
     else if (!plant && !who && !(sel > 0) && (J.level === 0 || every)) {
       three = J.o.filter(i => !L.c[i].no); page = head(every ? 'Which looks most like it?' : 'Not sure yet', '', every ? null : 0, 'Pick the closest one') + `<div class="rows">${three.map((i, n) => `<button data-s="${n + 1}"><img src="${ref(L.c[i], 0)}" alt=""><div><b>${esc(L.c[i].n)}</b></div></button>`).join('')}</div>`; bot = `<button class="go" data-a="more">Add another picture</button>`;
     } else if (J.level === 0 && !(sel > 0)) {
-      page = head(J.gen && plant ? `A kind of ${info.genus[J.gen] || J.gen}` : 'Not sure yet', '', J.gen ? 1 : 0, J.gen ? 'Exact kind not sure' : 'One of these?'); page += `<div class="rows">${three.map((i, n) => `<button data-s="${n + 1}"><img src="${ref(L.c[i], shotPart(L.c[i]))}" alt=""><div><b>${esc(L.c[i].n)}</b><span>${pct(J.p[i])}</span></div></button>`).join('')}</div>`; const care = plant && three.map(i => L.c[i]).find(c => c.w); if (care) page += `<div class="txt" style="color:#f0b95a"><b>This could be ${esc(care.n.toLowerCase())}. ${esc(care.w.split('. ')[0])}.</b></div>`; bot = `<button class="go" data-a="more">${plant ? 'Add a picture of ' + (shots.length % 2 ? 'the bark or another leaf' : 'another leaf') : 'Add another picture'}</button>`;
+      page = head(J.gen && plant ? `A kind of ${info.genus[J.gen] || J.gen}` : 'Not sure yet', '', J.gen ? 1 : 0, J.gen ? 'Exact kind not sure' : J.barkOnly ? 'One of these? From bark alone' : 'One of these?'); page += `<div class="rows">${three.map((i, n) => `<button data-s="${n + 1}"><img src="${ref(L.c[i], shotPart(L.c[i]))}" alt=""><div><b>${esc(L.c[i].n)}</b>${J.barkOnly ? '' : `<span>${pct(J.p[i])}</span>`}</div></button>`).join('')}</div>`; const care = plant && !opt.tree && three.map(i => L.c[i]).find(c => c.w); if (care) page += `<div class="txt" style="color:#f0b95a"><b>This could be ${esc(care.n.toLowerCase())}. ${esc(care.w.split('. ')[0])}.</b></div>`; bot = opt.tree ? `<button data-a="ask" data-k="bark">Add bark</button><button class="go" data-a="more">${addIt(next())}</button>` : `<button class="go" data-a="more">${plant ? 'Add a picture of ' + (shots.length % 2 ? 'the bark or another leaf' : 'another leaf') : 'Add another picture'}</button>`;
     } else if (!plant && !who) {
       const c = L.c[sel > 0 ? three[sel - 1] : three[0]], s = shots.map(q => q.size && { cm: q.size.cm, c: q.c }).filter(Boolean).pop(), lv = sel > 0 ? 1 : J.level; page = head(esc(c.n), '', sel > 0 ? null : lv);
       const ring = c.z && s && c.w.every(id => s.cm > L.k[id].w * 2.54 * 1.1) ? id => rings(s, L.k[id].w, Math.max(...c.w.map(q => L.k[q].w))) : null;
@@ -118,23 +127,24 @@
       const k = L.k[who]; page = head(esc(k.n), esc(k.s || '')); page += k.r ? `<div class="pair">${k.r.map(r => `<figure><img src="${DIR}ref/${r[0]}.jpg" alt=""><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>` : `<div class="pair"><div class="dr big">${DRAW[who] || ''}</div></div>`;
       page += `<div class="txt"><b>Check:</b> ${esc(k.c)}</div><div class="txt"><b>Soil moved:</b> ${esc(k.m)}</div>${k.a ? `<div class="txt" style="color:#f0b95a">${esc(k.a)}</div>` : ''}`; bot = `<button data-a="back">Back</button><button class="go" data-a="yes">Yes, count it</button>`;
     } else {
-      const at = sel > 0 ? three[sel - 1] : three[0], c = L.c[at], lv = J.p[at] >= L.hi ? 2 : J.p[at] >= L.lo ? 1 : 0; page = head(esc(c.n), esc(c.s || ''), lv, `${SAY[lv]}, ${pct(J.p[at])}`);
+      const at = sel > 0 ? three[sel - 1] : three[0], c = L.c[at], lv = J.p[at] >= L.hi ? 2 : J.p[at] >= J.lo ? 1 : 0; page = head(esc(c.n), esc(c.s || ''), lv, J.barkOnly && lv < 2 ? 'Not sure from bark alone' : `${SAY[lv]}, ${pct(J.p[at])}`);
       page += `<div class="pair">${(c.r || []).map((r, i) => `<figure><img src="${ref(c, i)}" alt=""><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`;
       if (c.w) page += `<div class="txt" style="color:#f0b95a"><b>${esc(c.w)}</b></div>`;
-      page += `<div class="alt" role="group" aria-label="Compare with">${three.map((i, n) => `<button data-s="${n + 1}" aria-pressed="${i === at}">${esc(L.c[i].n)}</button>`).join('')}</div>`; bot = `<button data-a="more">Add a picture</button><button class="go" data-a="yes" data-c="${at}">Yes, it matches</button>`;
+      page += `<div class="alt" role="group" aria-label="Compare with">${three.map((i, n) => `<button data-s="${n + 1}" aria-pressed="${i === at}">${esc(L.c[i].n)}</button>`).join('')}</div>`; bot = `<button data-a="more">${opt.tree ? addIt(next()) : 'Add a picture'}</button><button class="go" data-a="yes" data-c="${at}">Yes, it matches</button>`;
     }
+    if (J.ivy && !J.none) page += `<div class="txt" style="color:#f0b95a"><b>${esc(J.ivy.n)} may be growing here. Do not touch.</b></div>`;
     P.el.innerHTML = `<div class="page">${page}</div>${X}<div class="bot">${bot}</div>`; $('.x').onclick = () => P.close(); $('.i').onclick = about; P.el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sel = +b.dataset.s; every = false; result(); }); P.el.querySelectorAll('img').forEach(m => m.onerror = () => { m.style.visibility = 'hidden'; });
-    P.el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { who = b.dataset.w; result(); }); const act = { more: () => aim(J.none ? '' : plant ? 'Same plant: now a leaf or the bark' : 'Same digging, from another side'), back: () => { who = ''; result(); }, else: () => { who = ''; every = true; result(); }, yes: b => yes(+b.dataset.c) };
+    P.el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { who = b.dataset.w; result(); }); const act = { ask: b => aim(b.dataset.k), more: () => aim(J.none || opt.tree ? '' : plant ? 'Same plant: now a leaf or the bark' : 'Same digging, from another side'), back: () => { who = ''; result(); }, else: () => { who = ''; every = true; result(); }, yes: b => yes(+b.dataset.c) };
     P.el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act[b.dataset.a](b)); last = J; if (J.none) shots = [];
   }
-  const pct = p => p > .99 ? 'over 99%' : p < .01 ? 'under 1%' : Math.round(p * 100) + '%', shotPart = () => 0;
+  const pct = p => p > .99 ? 'over 99%' : p < .01 ? 'under 1%' : Math.round(p * 100) + '%', shotPart = c => opt.tree && last && last.barkOnly && c.r[1] && /bark/i.test(c.r[1][1]) ? 1 : 0;
   function yes(i) {
     const c = lists().c[i]; app.note(`${kind} confirmed, ${kind === 'plant' ? 'choice ' + (sel || 1) : who}`);
-    if (kind === 'plant') { P.close(); if (app.plantFound) return app.plantFound({ name: c.n, latin: c.s, tree: c.t || null }); return app.say(`${c.n}.`, 5000); }
+    if (kind === 'plant') { const q = { name: c.n, latin: c.s, tree: c.t || null }, then = opt.then; P.close(); if (then) return then(q); if (app.plantFound) return app.plantFound(q); return app.say(`${c.n}.`, 5000); }
     const k = lists().k[who]; tally[who] = (tally[who] || 0) + 1; const n = tally[who]; P.close(); if (app.digFound) return app.digFound({ id: who, name: k.n, count: n }); app.say(`Counted: ${n} ${n > 1 ? k.pl : k.n.toLowerCase()}.`, 5000);
   }
   function about() {
-    const L = lists(), c = who ? L.k[who] : last.none ? {} : L.c[last.o.filter(i => !L.c[i].no)[Math.max(0, sel - 1)]]; const back = document.createElement('div'); back.className = 'page'; back.style.cssText = 'background:#101010;z-index:2;left:0;right:0;top:0;bottom:0;padding:calc(12px + var(--sat)) 16px 16px;gap:0'; back.innerHTML = `<h2 style="margin:4px 56px 16px 0;font-size:20px">How this works</h2><div class="txt" style="font-size:14.5px">${L.about}${c.src ? `<p style="margin:8px 0 0">Sources for ${esc(c.n.toLowerCase())}: ${c.src}</p>` : ''}${c.r ? `<p style="margin:8px 0 0;color:#a3a3a3">Example pictures: ${c.r.map(r => esc(r[2])).join('; ')}.</p>` : ''}</div>`; const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Back'); x.style.zIndex = 3; x.onclick = () => { back.remove(); x.remove(); }; P.el.append(back, x);
+    const L = lists(), c = who ? L.k[who] : last.none ? {} : L.c[last.o.filter(i => !L.c[i].no)[Math.max(0, sel - 1)]]; const back = document.createElement('div'); back.className = 'page'; back.style.cssText = 'background:#101010;z-index:2;left:0;right:0;top:0;bottom:0;padding:calc(12px + var(--sat)) 16px 16px;gap:0'; back.innerHTML = `<h2 style="margin:4px 56px 16px 0;font-size:20px">How this works</h2><div class="txt" style="font-size:14.5px">${opt.tree && L.aboutT || L.about}${c.src ? `<p style="margin:8px 0 0">Sources for ${esc(c.n.toLowerCase())}: ${c.src}</p>` : ''}${c.r ? `<p style="margin:8px 0 0;color:#a3a3a3">Example pictures: ${c.r.map(r => esc(r[2])).join('; ')}.</p>` : ''}</div>`; const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Back'); x.style.zIndex = 3; x.onclick = () => { back.remove(); x.remove(); }; P.el.append(back, x);
   }
-  const make = k => a => ({ app: a, open() { open.call(this, k); } }); const M = self.soilMods = self.soilMods || {}; M.plant = make('plant'); M.digs = make('digs');
+  const make = k => a => ({ app: a, open(o) { open.call(this, k, o); } }); const M = self.soilMods = self.soilMods || {}; M.plant = make('plant'); M.digs = make('digs');
 })();

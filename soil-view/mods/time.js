@@ -87,7 +87,7 @@ function makeRun(g, R, cover, hi, cs) {
   }
   const CAP = 121.92, LSof = (k, ain) => { const s = slope[k], sn = s / Math.sqrt(1 + s * s), be = (sn / .0896) / (3 * Math.pow(sn, .8) + .56), m = be / (1 + be), L = (Math.pow(ain + area, m + 1) - Math.pow(ain, m + 1)) / (Math.pow(d, m + 2) * Math.pow(asp[k], m) * Math.pow(22.13, m)), Sf = s < .09 ? 10.8 * sn + .03 : 16.8 * sn - .5; return [L * Sf, s]; };
   out.step = dt => {
-    if (!ord || out.t % 50 === 0) route(); Q.fill(0); const first = out.t < 100, w10 = dt / 100; if (!out.E) { out.E = new Float64Array(M); out.S = new Float64Array(M); out.creep = new Float64Array(M); out.G = new Float64Array(M); } const { E, S, G } = out, start = !out.t, dz = new Float64Array(M);
+    if (!ord || out.t % 50 === 0) route(); Q.fill(0); const first = out.t < 100, w10 = dt / 100; if (!out.E) { out.E = new Float64Array(M); out.S = new Float64Array(M); out.creep = new Float64Array(M); out.G = new Float64Array(M); out.F = new Float64Array(M).fill(1); } const { E, S, G } = out, start = !out.t, dz = new Float64Array(M);
     for (let i = M - 1; i >= 0; i--) {          // high to low
       const k = ord[i]; if (!inside(k)) { out.lost += Q[k]; if (tag) tag.off += tag.T[k]; continue; } if (tag && cs.sink[k]) { tag.got += tag.T[k]; tag.all += Q[k]; continue; }
       const cv = cover3(k), CK = cs.cell ? cv ? cv.c[hi] : 0 : C, KTK = cs.cell ? cv ? cv.k : 0 : KT, rk = g.K[k] && !cs.only && (!cs.cell || cv) ? R * (g.K[k] + KP) * .22417 : 0, inn = Q[k]; let go = inn, e = 0, s = 0;   // t/ha -> kg/m2
@@ -95,7 +95,7 @@ function makeRun(g, R, cover, hi, cs) {
         let low = 0, high = 1e9; for (let q = 0; q < 8; q++) { const u = z[k + off[q]] - z[k]; if (u < low) low = u; if (u > 0 && u < high) high = u; }
         const ain = A[k] - area, [ls] = LSof(k, Math.min(ain, Math.max(0, CAP * d - area))), [lt, sl] = LSof(k, ain), T = Math.max(0, KTK * rk * (lt - 4.12 * Math.pow(sl, .8))) * d * asp[k] * dt;   // kg over the step
         e = Math.min(Math.min(rk * ls * CK, MOST / 10) * area * dt, -low * .5 * g.rho[k] * 1000 * area); const have = inn + e;
-        if (have > T && high < 1e9) s = Math.min(have - T, high * .5 * g.rho[k] * 1000 * area); go = have - s; dz[k] = (s - e) / (g.rho[k] * 1000 * area);
+        if (have > T && high < 1e9) s = Math.min(have - T, high * .5 * g.rho[k] * 1000 * area); go = have - s; if (start && have > 0) out.F[k] = go / have; dz[k] = (s - e) / (g.rho[k] * 1000 * area);
       }
       if (start) G[k] = rk ? rk * LSof(k, Math.min(A[k] - area, Math.max(0, CAP * d - area)))[0] * 10 : 0; if (first) { const net = Math.min(e, s); E[k] += (e - net) / dt / area * 10 * w10; S[k] += (s - net) / dt / area * 10 * w10; }
       let tg = 0; if (tag) { const own = cs.from[k] ? e : 0, had = tag.T[k] + own; tg = inn + e > 0 ? had * go / (inn + e) : 0; tag.made += own; tag[cs.from[k] ? 'back' : 'way'] += had - tg; }
@@ -130,11 +130,20 @@ function grid(ctx) {                            // 20 m cells from the app's 5 m
   return g;
 }
 const BL = 160;                                 // half width of the block, m
+// The slow and the fast case, start to end. Runs in a worker, so the screen never waits for it
+function sim({ g, R, cover, cs, i0, j0, w }, tell) {
+  const n = g.n, dz = [[], []], run = []; for (const hi of [1, 0]) { const r = makeRun(g, R || 0, cover, hi, cs); for (const f of FRAMES) { while (r.t < f) { r.step(10); if (tell && r.t % 50 === 0) tell(((hi ? 0 : END) + r.t) / 2 / END); } const a = new Float32Array(w * w); for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) { const k = (j0 + j) * n + i0 + i; a[j * w + i] = g.K[k] && R != null ? r.z[k] - g.z[k] : 0; } dz[hi].push(a); } run[hi] = { E: r.E, S: r.S, creep: r.creep }; } return { dz, run };
+}
+// Heavy sums for this file, flux.js and section.js. far(file, name, args, tell) gives a promise. Without a worker it runs here
+const HOME = typeof document === 'undefined' ? '' : (document.currentScript && document.currentScript.src) || new URL('mods/time.js', document.baseURI).href; let W = null, jobs = new Map(), jobN = 0;
+const find = name => name.split('.').reduce((a, k) => a[k], root), here2 = (name, args, tell) => new Promise((ok, no) => setTimeout(() => { try { ok(find(name)(...args, tell)); } catch (e) { no(e); } }, 30));
+function far(file, name, args, tell) {
+  if (W === null) try { W = new Worker(HOME); W.onmessage = ({ data: m }) => { const j = jobs.get(m.id); if (!j) return; if (m.p != null) return j.tell && j.tell(m.p); jobs.delete(m.id); m.err ? j.no(new Error(m.err)) : j.ok(m.r); }; W.onerror = e => { if (e.preventDefault) e.preventDefault(); const L = [...jobs.values()]; jobs.clear(); try { W.terminate(); } catch {} W = false; L.forEach(j => here2(j.name, j.args, j.tell).then(j.ok, j.no)); }; } catch { W = false; }
+  if (!W) return here2(name, args, tell); return new Promise((ok, no) => { const id = ++jobN, at = Array.from(document.scripts).find(q => q.src.split('?')[0].endsWith('/mods/' + file)); jobs.set(id, { ok, no, tell, name, args }); W.postMessage({ id, file: at ? at.src : new URL('mods/' + file, document.baseURI).href, name, args }); });
+}
 function need(cover) {                          // run the slow and the fast case for one cover, a little at a time
   const u = U, cs = IFS[cover][u.cs], key = cover + 10 * u.cs; if (u.sim[key]) return u.sim[key]; const g = u.g, n = g.n, ci = clamp(Math.round((u.ctx.eye.x + u.ctx.half) / g.d), 10, n - 11), cj = clamp(Math.round((u.ctx.eye.y + u.ctx.half) / g.d), 10, n - 11), w = 19, sim = u.sim[key] = { done: 0, dz: [[], []], i0: ci - 9, j0: cj - 9, w, run: [] };
-  const snap = (r, hi) => { const a = new Float32Array(w * w); for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) { const k = (sim.j0 + j) * n + sim.i0 + i; a[j * w + i] = g.K[k] && u.ctx.R != null ? r.z[k] - g.z[k] : 0; } sim.dz[hi].push(a); };
-  let hi = 1, r = makeRun(g, u.ctx.R || 0, cover, 1, cs), f = 1; snap(r, 1); const go = () => { if (U !== u) return; const t0 = Date.now(); while (Date.now() - t0 < 24) { r.step(10); if (r.t === FRAMES[f]) { snap(r, hi); f++; } sim.done = ((hi ? 0 : END) + r.t) / 2 / END; if (r.t >= END) { sim.run[hi] = r; if (!hi) { sim.done = 1; sim.ready = true; u.scale = null; text(); return; } hi = 0; r = makeRun(g, u.ctx.R || 0, cover, 0, cs); f = 1; snap(r, 0); } } const p = Math.round(sim.done * 100); if (p !== sim.said) { sim.said = p; text(); } setTimeout(go, 4); };
-  setTimeout(go, 0); return sim;
+  far('time.js', 'SoilTime.sim', [{ g, R: u.ctx.R, cover, cs: { c: cs.c, x: cs.x, kt: cs.kt, k: cs.k, only: cs.only }, i0: sim.i0, j0: sim.j0, w }], v => { sim.done = v; if (U === u) text(); }).then(o => { sim.dz = o.dz; sim.run = o.run; sim.done = 1; sim.ready = true; if (U !== u) return; u.scale = null; u.moved = true; text(); }, e => { if (U === u) u.note('changes over time fault: ' + String(e && e.message || e).slice(0, 80)); }); return sim;
 }
 function dzAt(sim, hi, x, y, t) {               // meters, smooth in space and time
   const F = sim.dz[hi], u = U; let f = 0; while (f < FRAMES.length - 2 && FRAMES[f + 1] <= t) f++; const a = F[f], b = F[f + 1], q = clamp((t - FRAMES[f]) / (FRAMES[f + 1] - FRAMES[f]), 0, 1), w = sim.w, X = clamp((x + u.ctx.half) / u.g.d - sim.i0, 0, w - 1.001), Y = clamp((y + u.ctx.half) / u.g.d - sim.j0, 0, w - 1.001), i = Math.floor(X), j = Math.floor(Y), fx = X - i, fy = Y - j, v = s => (s[j * w + i] * (1 - fx) + s[j * w + i + 1] * fx) * (1 - fy) + (s[(j + 1) * w + i] * (1 - fx) + s[(j + 1) * w + i + 1] * fx) * fy;
@@ -145,7 +154,7 @@ const here = (sim, t) => { const e = U.ctx.eye, a = dzAt(sim, 0, e.x, e.y, t), b
 const cm = v => { const a = Math.abs(v) * 100; return a >= 100 ? `${f2(a / 100)} m` : a < 1 ? `${f2(Math.max(a, .1))} cm` : `${f2(a)} cm`; };
 function change([a, b]) { if (Math.max(Math.abs(a), Math.abs(b)) < .001) return 'no change you could see'; const two = (p, q) => { const m = Math.max(Math.abs(p), Math.abs(q)) >= 1, k = m ? 1 : 100, s = [Math.abs(p) * k, Math.abs(q) * k].sort((x, y) => x - y).map(v => f2(v < .1 ? 0 : v)); return `${s[0] === s[1] ? s[0] : s.join(' to ')} ${m ? 'm' : 'cm'}`; }; return b <= 0 ? `loses ${two(a, b)}` : a >= 0 ? `gains ${two(a, b)}` : `about no change, within ${cm(Math.max(-a, b))}`; }
 
-const YEARS = [['land', 'Land'], ['gully', 'Gully'], ['life', 'Bioturbation'], ['pond', 'Pond floor'], ['hills', 'Hills, measured']];      // gully, life and pond are in grow.js, hills in hills.js
+const YEARS = [['land', 'Land'], ['gully', 'Gully'], ['life', 'Bioturbation'], ['pond', 'Pond floor'], ['hills', 'Hills, measured'], ['section', 'Cross section']];      // gully, life and pond are in grow.js, hills in hills.js
 function open(ctx) {
   close(true); if (!document.getElementById('soiltime-css')) { const s = document.createElement('style'); s.id = 'soiltime-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'soiltime'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Projected soil change');
@@ -250,21 +259,33 @@ function base() {
   const u = U, n = NB + 1, b = u.base = { z: new Float32Array(n * n), x: [], y: [], lim: 1200 - BL }, L = u.ctx.half - BL; b.cx = clamp(u.ctx.eye.x, -L, L); b.cy = clamp(u.ctx.eye.y, -L, L); let lo = 1e9, hi = -1e9;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const v = height(b.cx - BL + i / NB * 2 * BL, b.cy - BL + j / NB * 2 * BL); b.z[j * n + i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v); } b.lo = lo; b.hi = hi; return b;
 }
+// one flat triangle into the pixels; a, b, c are places in P, R is pixels per screen unit
+function tri(ink, W, H, R, P, a, b, c, col) {
+  const X = [P[a] * R, P[b] * R, P[c] * R], Y = [P[a + 1] * R, P[b + 1] * R, P[c + 1] * R], y0 = Math.max(0, Math.ceil(Math.min(Y[0], Y[1], Y[2]) - .5)), y1 = Math.min(H - 1, Math.ceil(Math.max(Y[0], Y[1], Y[2]) - .5) - 1);
+  for (let y = y0; y <= y1; y++) { const q = y + .5; let lo = 1e9, hi = -1e9; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; if (Y[i] <= q !== Y[j] <= q) { const x = X[i] + (X[j] - X[i]) * (q - Y[i]) / (Y[j] - Y[i]); if (x < lo) lo = x; if (x > hi) hi = x; } } const x0 = Math.max(0, Math.ceil(lo - .5)), x1 = Math.min(W, Math.ceil(hi - .5)); if (x1 > x0) ink.fill(col, y * W + x0, y * W + x1); }
+}
 function land(g, w, h, dt) {
   const u = U, b = u.base || base(), n = NB + 1, sim = need(u.cover), t = when(), go = sim.ready;
   // The middle of the slow and the fast case is drawn, so every choice can be compared. Its height is stretched until it can be seen, but never past a quarter of the drawn hills.
   if (!u.scale && go) { const a = []; for (let j = 0; j < n; j += 2) for (let i = 0; i < n; i += 2) a.push(Math.abs(midAt(sim, b.cx - BL + i / NB * 2 * BL, b.cy - BL + j / NB * 2 * BL, SPAN()))); a.sort((p, q) => p - q); const top = Math.max(.002, a[Math.floor(a.length * .95)]), hx = clamp(56 / Math.max(1, b.hi - b.lo), 1, 8), most = clamp((b.hi - b.lo) * hx / 4, 5, 14); u.scale = { h: +f2(hx), c: Math.max(hx, +(most / top).toPrecision(2)), top }; text(); }
   const hx = u.scale ? u.scale.h : clamp(56 / Math.max(1, b.hi - b.lo), 1, 8), cx = u.scale ? u.scale.c : 0, ca = Math.cos(u.az), sa = Math.sin(u.az), si = Math.sin(u.tilt), co = Math.cos(u.tilt), S = Math.min(w / (2 * BL * 1.46), (h - 70) / (2 * BL * 1.42 * si + 130 * co)), ox = w / 2, oy = h / 2 + 24, mid = (b.lo + b.hi) / 2, P = (X, Y, z) => { const a = X * ca - Y * sa, d = X * sa + Y * ca; return [ox + a * S, oy - d * S * si - z * S * co]; };
   const D = u.D || (u.D = new Float32Array(n * n)), Zs = u.Z || (u.Z = new Float32Array(n * n)), px = u.px || (u.px = new Float32Array(n * n * 2)), at = i => -BL + i / NB * 2 * BL, lim = u.scale ? u.scale.top * 1.5 : 1;
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, v = go ? midAt(sim, b.cx + at(i), b.cy + at(j), t) : 0; D[k] = v; Zs[k] = (b.z[k] - mid) * hx + clamp(v, -lim, lim) * cx; const q = P(at(i), at(j), Zs[k]); px[2 * k] = q[0]; px[2 * k + 1] = q[1]; }
-  const floor = (b.lo - mid) * hx - 48, depth = (i, j) => at(i) * sa + at(j) * ca;
-  // the block's near sides, with the old surface as a dashed line
-  const side = (get, X, Y) => { g.beginPath(); for (let i = 0; i <= NB; i++) { const k = get(i); i ? g.lineTo(px[2 * k], px[2 * k + 1]) : g.moveTo(px[2 * k], px[2 * k + 1]); } const e = P(X[1], Y[1], floor), s = P(X[0], Y[0], floor); g.lineTo(e[0], e[1]); g.lineTo(s[0], s[1]); g.closePath(); g.fill(); g.stroke(); };
+const floor = (b.lo - mid) * hx - 48, depth = (i, j) => at(i) * sa + at(j) * ca;
   const near = [[0, -1, i => i, [-BL, BL], [-BL, -BL]], [0, 1, i => NB * n + i, [-BL, BL], [BL, BL]], [-1, 0, i => i * n, [-BL, -BL], [-BL, BL]], [1, 0, i => i * n + NB, [BL, BL], [-BL, BL]]].filter(s => s[0] * sa + s[1] * ca < -1e-6);
+  // The land is filled straight into the picture's pixels, 12 times a second while the years run and at once when it is turned: painting 1,600 squares one by one was too slow for a phone. The grains move over it in every frame
+  const look = [u.az, u.tilt, u.cover, go, hx, cx, w, h, b.cx, b.cy].join(), now = performance.now(), W = g.canvas.width, H = g.canvas.height;
+  if (!u.skin || u.skin.width !== W || u.skin.height !== H) { u.skin = g.createImageData(W, H); u.look = ''; }
+  if (look !== u.look || t !== u.lookT && now - u.lookAt > 80) {
+    u.look = look; u.lookT = t; u.lookAt = now; const ink = new Uint32Array(u.skin.data.buffer), R = u.box.k; ink.fill(0);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, v = go ? midAt(sim, b.cx + at(i), b.cy + at(j), t) : 0; D[k] = v; Zs[k] = (b.z[k] - mid) * hx + clamp(v, -lim, lim) * cx; const q = P(at(i), at(j), Zs[k]); px[2 * k] = q[0]; px[2 * k + 1] = q[1]; }
   const i0 = sa > 0 ? NB - 1 : 0, di = sa > 0 ? -1 : 1, j0 = ca > 0 ? NB - 1 : 0, dj = ca > 0 ? -1 : 1, row = (j, i) => {
     const k = j * n + i, a = 2 * k, c = 2 * (k + 1), d = 2 * (k + n + 1), e = 2 * (k + n), v = (D[k] + D[k + 1] + D[k + n] + D[k + n + 1]) / 4, m = Math.abs(v) < .0005 ? 0 : clamp(Math.pow(Math.abs(v), .3), 0, 1), T = v < 0 ? LOSS : GAIN, sh = clamp(1 + (Zs[k + 1] - Zs[k] - (Zs[k + n] - Zs[k])) * .045, .55, 1.35);
-    g.fillStyle = `rgb(${[126, 128, 112].map((q, z) => Math.round(clamp((q + (T[z] - q) * m) * sh, 0, 255))).join()})`; g.strokeStyle = g.fillStyle; g.lineWidth = .7; g.beginPath(); g.moveTo(px[a], px[a + 1]); g.lineTo(px[c], px[c + 1]); g.lineTo(px[d], px[d + 1]); g.lineTo(px[e], px[e + 1]); g.closePath(); g.fill(); g.stroke(); };
+    const c3 = [126, 128, 112].map((q, z) => Math.round(clamp((q + (T[z] - q) * m) * sh, 0, 255))), paint = (255 << 24 | c3[2] << 16 | c3[1] << 8 | c3[0]) >>> 0; tri(ink, W, H, R, px, a, c, d, paint); tri(ink, W, H, R, px, a, d, e, paint); };
   if (Math.abs(ca) > Math.abs(sa)) for (let j = j0; j >= 0 && j < NB; j += dj) for (let i = i0; i >= 0 && i < NB; i += di) row(j, i); else for (let i = i0; i >= 0 && i < NB; i += di) for (let j = j0; j >= 0 && j < NB; j += dj) row(j, i);
+  }
+  g.putImageData(u.skin, 0, 0);
+  // the block's near sides, with the old surface as a dashed line
+  const side = (get, X, Y) => { g.beginPath(); for (let i = 0; i <= NB; i++) { const k = get(i); i ? g.lineTo(px[2 * k], px[2 * k + 1]) : g.moveTo(px[2 * k], px[2 * k + 1]); } const e = P(X[1], Y[1], floor), s = P(X[0], Y[0], floor); g.lineTo(e[0], e[1]); g.lineTo(s[0], s[1]); g.closePath(); g.fill(); g.stroke(); };
   near.forEach((s, q) => { g.fillStyle = q ? '#6d5c48' : '#7d6a52'; g.strokeStyle = '#2b241c'; g.lineWidth = 1; side(s[2], s[3], s[4]); });
   if (t > 0) near.forEach(s => { g.beginPath(); g.setLineDash([4, 4]); g.strokeStyle = '#fff'; g.lineWidth = 1.4; for (let i = 0; i <= NB; i++) { const k = s[2](i), q = P(at(k % n), at((k - k % n) / n), (b.z[k] - mid) * hx); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]); });
   // moving grains
@@ -363,7 +384,7 @@ function context(app) {                         // what the pages need to know a
   return { m, c, pmcOf: pmc, hasLayers: has(c), z: S.z, N: app.N, step: app.STEP, half: app.HALF, eye: { x: eye.x, y: eye.y }, R: ru ? ru.R : null, cover: cov >= 1 && cov <= 3 ? cov : 1, soil: m && (m.short || m.name), series: first(c), shared: null, pmc: m && m.pmc, loess: app.loessAt(eye.x, eye.y),
     far: km > 160,                              // 160 km: the farthest study used here is at Lexington, Tennessee
     shelby: /^TN157/.test((m && m.area) || ''), borrow: alt ? `${first(c)} soil, ${alt.d} m away` : '',
-    layers: (c.hz || []).map(h => ({ name: h[0], top: h[1], bottom: h[2] == null ? 200 : h[2], clay: h[4] })), el: ((app.EX && app.EX.el) || {})[first(own)], note: t => app.note(t), go: k => k === 'hills' ? app.tool('hills') : app.tool('grow', k),
+    layers: (c.hz || []).map(h => ({ name: h[0], top: h[1], bottom: h[2] == null ? 200 : h[2], clay: h[4] })), el: ((app.EX && app.EX.el) || {})[first(own)], note: t => app.note(t), go: k => k === 'hills' || k === 'section' ? app.tool(k) : app.tool('grow', k),
     ground: (x, y) => { const u = app.muAt(x, y); if (!u) return null; let v = of.get(u); if (!v) { const k = u.comps[0] || {}; of.set(u, v = { kw: k.kw || (/^Gullied/.test(u.pmc || '') ? nearK() : 0), db: k.db, wet: /(frequently|occasionally) flooded/i.test(u.name), water: u.pmc === 'Water', flood: u.pmc === 'Stream alluvium' && /(frequently|occasionally) flooded/i.test(u.name) }); } return v; } };
 }
 (root.soilMods = root.soilMods || {}).time = app => ({ open() {
@@ -372,5 +393,6 @@ function context(app) {                         // what the pages need to know a
   const share = () => { if (root.GroundCut && m && ctx.hasLayers) ctx.shared = root.GroundCut.profile(c, pmc); }; share(); open(ctx);
   if (!root.GroundCut) { const e = document.createElement('script'); e.src = 'mods/ground.js'; e.onload = () => { share(); if (U && U.ctx === ctx && ctx.shared) { relayer(); sync(); } }; document.head.append(e); }
 } });
-root.SoilTime = { open, close, IFS, makeRun, grid, context, COVER, MOST, LAB: ELAB, budget: k => budget(k), state: () => U, FRAMES, SRC, set: p => { U.p = p; U.play = false; button(); text(); } };
+root.SoilTime = { far, sim, open, close, IFS, makeRun, grid, context, COVER, MOST, CREEP, DUST, ROCK, LAB: ELAB, budget: k => budget(k), state: () => U, FRAMES, SRC, set: p => { U.p = p; U.play = false; button(); text(); } };
+if (typeof document === 'undefined' && root.importScripts) { const got = new Set([String(root.location)]); root.onmessage = ({ data: m }) => { try { if (!got.has(m.file)) { importScripts(m.file); got.add(m.file); } root.postMessage({ id: m.id, r: find(m.name)(...m.args, p => root.postMessage({ id: m.id, p })) }); } catch (e) { root.postMessage({ id: m.id, err: String(e && e.message || e) }); } }; }
 })(typeof self !== 'undefined' ? self : globalThis);
