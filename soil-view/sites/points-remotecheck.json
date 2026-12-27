@@ -1,0 +1,3734 @@
+[
+ {
+  "id": "rc-soil-line-1",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Halle Park lake slope",
+  "at": [
+   35.05746,
+   -89.70009
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The map says creek flood soil (Falaya). The land is a 5% slope that looks like upland.",
+  "yes": "Thin layers of sand and silt mean creek soil, so the map holds.",
+  "no": "Even silt that turns to clay means upland loess, so the line should move. Mixed lumps mean fill.",
+  "go": "Halle Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 2,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-54"
+ },
+ {
+  "id": "rc-soil-line-2",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Germanshire Park lawn",
+  "at": [
+   35.04176,
+   -89.82634
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The map says creek flood soil (Falaya). The land is a 2.1% slope that looks like upland.",
+  "yes": "Thin layers of sand and silt mean creek soil, so the map holds.",
+  "no": "Even silt that turns to clay means upland loess, so the line should move. Mixed lumps mean fill.",
+  "go": "Germanshire Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 3,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-158"
+ },
+ {
+  "id": "rc-soil-line-3",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Mike Rose pond lawn",
+  "at": [
+   35.02345,
+   -89.76753
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The map says creek flood soil (Falaya). The land is a 3.5% slope that looks like upland.",
+  "yes": "Thin layers of sand and silt mean creek soil, so the map holds.",
+  "no": "Even silt that turns to clay means upland loess, so the line should move. Mixed lumps mean fill.",
+  "go": "Mike Rose Soccer Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the county park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 2,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-298"
+ },
+ {
+  "id": "rc-soil-line-4",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Cox Park wooded edge",
+  "at": [
+   35.06528,
+   -89.67327
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The map says creek flood soil (Falaya). The land is a 4.3% slope that looks like upland.",
+  "yes": "Thin layers of sand and silt mean creek soil, so the map holds.",
+  "no": "Even silt that turns to clay means upland loess, so the line should move. Mixed lumps mean fill.",
+  "go": "H. W. Cox, Jr. Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 8,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-53"
+ },
+ {
+  "id": "rc-soil-line-5",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Shelby Farms lake slope",
+  "at": [
+   35.13892,
+   -89.83365
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The map says creek flood soil (Falaya). The land is a 7% slope that looks like upland.",
+  "yes": "Thin layers of sand and silt mean creek soil, so the map holds.",
+  "no": "Even silt that turns to clay means upland loess, so the line should move. Mixed lumps mean fill.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 7,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-soil-line-6",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Weaver Park creek flat",
+  "at": [
+   35.05795,
+   -90.0887
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase (MeD2)",
+  "say": "The map says upland loess soil. The land is flat and lies beside a creek.",
+  "yes": "Even silt that turns to clay means upland soil, so the map holds.",
+  "no": "Thin layers of sand and silt mean creek soil, so the line should move.",
+  "go": "Weaver Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 88,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-232"
+ },
+ {
+  "id": "rc-soil-line-7",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Raines Road wooded flat",
+  "at": [
+   35.03328,
+   -89.87043
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes, eroded (GaD2)",
+  "say": "The map says upland loess soil. The land is flat and lies beside a creek.",
+  "yes": "Even silt that turns to clay means upland soil, so the map holds.",
+  "no": "Thin layers of sand and silt mean creek soil, so the line should move.",
+  "go": "Raines Road, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 89,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-258"
+ },
+ {
+  "id": "rc-soil-line-8",
+  "k": "soil map line",
+  "kind": "soil-line",
+  "n": "Shelby Farms wooded flat",
+  "at": [
+   35.13879,
+   -89.82436
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes, moderately eroded (GaB2)",
+  "say": "The map says upland loess soil. The land is flat and lies beside a creek.",
+  "yes": "Even silt that turns to clay means upland soil, so the map holds.",
+  "no": "Thin layers of sand and silt mean creek soil, so the line should move.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "p",
+    "t": "Chance of creek soil, from land shape",
+    "u": "%",
+    "v": 86,
+    "on": "2026-12",
+    "by": "Project model",
+    "src": "Project test of soil against land shape: course-dev/remote-checks/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you standing?",
+    "u": "",
+    "how": "",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ]
+   },
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-slope-class-1",
+  "k": "slope on the soil map",
+  "kind": "slope-class",
+  "n": "Shelby Farms terraced hill",
+  "at": [
+   35.1479,
+   -89.84041
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "The soil map gives this ground a slope of 12-20%. The 2017 lidar gives about 3.4%.",
+  "yes": "If your slope fits the map, the lidar smoothed a short steep bank. Mark where it is.",
+  "no": "If the ground is flat, the map drew too large an area, or people graded it. Look for cuts and fill.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope from lidar, middle of the patch",
+    "u": "%",
+    "v": 3.4,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fits",
+    "tool": "pick",
+    "t": "Does the slope fit the soil map?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ]
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Do you see cut or filled ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-slope-class-2",
+  "k": "slope on the soil map",
+  "kind": "slope-class",
+  "n": "Nesbit Park wooded rise",
+  "at": [
+   35.2234,
+   -89.87384
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "The soil map gives this ground a slope of 12-20%. The 2017 lidar gives about 4.6%.",
+  "yes": "If your slope fits the map, the lidar smoothed a short steep bank. Mark where it is.",
+  "no": "If the ground is flat, the map drew too large an area, or people graded it. Look for cuts and fill.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope from lidar, middle of the patch",
+    "u": "%",
+    "v": 4.6,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fits",
+    "tool": "pick",
+    "t": "Does the slope fit the soil map?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ]
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Do you see cut or filled ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-slope-class-3",
+  "k": "slope on the soil map",
+  "kind": "slope-class",
+  "n": "Bartlett Municipal Park lawn",
+  "at": [
+   35.20642,
+   -89.8502
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes, eroded (GaD2)",
+  "say": "The soil map gives this ground a slope of 8-12%. The 2017 lidar gives about 2.9%.",
+  "yes": "If your slope fits the map, the lidar smoothed a short steep bank. Mark where it is.",
+  "no": "If the ground is flat, the map drew too large an area, or people graded it. Look for cuts and fill.",
+  "go": "Municipal Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope from lidar, middle of the patch",
+    "u": "%",
+    "v": 2.9,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fits",
+    "tool": "pick",
+    "t": "Does the slope fit the soil map?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ]
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Do you see cut or filled ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-31"
+ },
+ {
+  "id": "rc-slope-class-4",
+  "k": "slope on the soil map",
+  "kind": "slope-class",
+  "n": "Winridge Park lawn",
+  "at": [
+   35.05307,
+   -89.85461
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes, eroded (GaD2)",
+  "say": "The soil map gives this ground a slope of 8-12%. The 2017 lidar gives about 3.1%.",
+  "yes": "If your slope fits the map, the lidar smoothed a short steep bank. Mark where it is.",
+  "no": "If the ground is flat, the map drew too large an area, or people graded it. Look for cuts and fill.",
+  "go": "Winridge Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope from lidar, middle of the patch",
+    "u": "%",
+    "v": 3.1,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fits",
+    "tool": "pick",
+    "t": "Does the slope fit the soil map?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ]
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Do you see cut or filled ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-242"
+ },
+ {
+  "id": "rc-slope-class-5",
+  "k": "slope on the soil map",
+  "kind": "slope-class",
+  "n": "Dalstrom Park playground",
+  "at": [
+   35.01944,
+   -90.09803
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "The soil map gives this ground a slope of 12-20%. The 2017 lidar gives about 4.5%.",
+  "yes": "If your slope fits the map, the lidar smoothed a short steep bank. Mark where it is.",
+  "no": "If the ground is flat, the map drew too large an area, or people graded it. Look for cuts and fill.",
+  "go": "Dalstrom Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope from lidar, middle of the patch",
+    "u": "%",
+    "v": 4.5,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fits",
+    "tool": "pick",
+    "t": "Does the slope fit the soil map?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ]
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Do you see cut or filled ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-136"
+ },
+ {
+  "id": "rc-made-ground-1",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "O L Cash Park field",
+  "at": [
+   35.04958,
+   -90.08159
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The ground is about 2.2 m higher than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "Mixed lumps, rubble or sand piled along the river mean fill. The map needs a new unit.",
+  "no": "Soil layers in order mean the old map height was wrong here.",
+  "go": "O L Cash Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "up_m",
+    "t": "Higher than on the 1960s map",
+    "u": "m",
+    "v": 2.2,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 0.4,
+    "hi": 4.0
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-201"
+ },
+ {
+  "id": "rc-made-ground-2",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Wolf River bank at Shelby Farms",
+  "at": [
+   35.12174,
+   -89.83509
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Waverly silt loam, 0 to 2 percent slopes, occasionally flooded, long (Wv)",
+  "say": "The ground is about 3.3 m higher than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "Mixed lumps, rubble or sand piled along the river mean fill. The map needs a new unit.",
+  "no": "Soil layers in order mean the old map height was wrong here.",
+  "go": "Shelby Farms, Lucius Burch State Natural Area, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. State natural area: look and measure only. Taking soil needs a state permit.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "up_m",
+    "t": "Higher than on the 1960s map",
+    "u": "m",
+    "v": 3.3,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 1.1,
+    "hi": 5.5
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300b"
+ },
+ {
+  "id": "rc-made-ground-3",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Cox Park courts",
+  "at": [
+   35.06232,
+   -89.67484
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The ground is about 2.6 m higher than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "Mixed lumps, rubble or sand piled along the river mean fill. The map needs a new unit.",
+  "no": "Soil layers in order mean the old map height was wrong here.",
+  "go": "H. W. Cox, Jr. Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "up_m",
+    "t": "Higher than on the 1960s map",
+    "u": "m",
+    "v": 2.6,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 0.8,
+    "hi": 4.4
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-53"
+ },
+ {
+  "id": "rc-made-ground-4",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Arthur Byrd Park",
+  "at": [
+   35.219,
+   -89.81161
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The ground is about 2.5 m higher than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "Mixed lumps, rubble or sand piled along the river mean fill. The map needs a new unit.",
+  "no": "Soil layers in order mean the old map height was wrong here.",
+  "go": "Arthur Byrd Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "up_m",
+    "t": "Higher than on the 1960s map",
+    "u": "m",
+    "v": 2.5,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 0.6,
+    "hi": 4.4
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-15"
+ },
+ {
+  "id": "rc-made-ground-5",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Kennedy Park river path",
+  "at": [
+   35.1884,
+   -89.9082
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The ground is about 2.4 m higher than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "Mixed lumps, rubble or sand piled along the river mean fill. The map needs a new unit.",
+  "no": "Soil layers in order mean the old map height was wrong here.",
+  "go": "John F Kennedy Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "up_m",
+    "t": "Higher than on the 1960s map",
+    "u": "m",
+    "v": 2.4,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 0.6,
+    "hi": 4.2
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-176"
+ },
+ {
+  "id": "rc-made-ground-6",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Bert Ferguson Park lawn",
+  "at": [
+   35.1404,
+   -89.78123
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Loring silt loam, 2 to 5 percent slopes (LoB)",
+  "say": "The ground is about 4.7 m lower than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "A hard, clayey or pale surface with no dark top layer means the soil was cut away.",
+  "no": "A full dark top layer over silt means the old map height was wrong here.",
+  "go": "Bert Ferguson Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "down_m",
+    "t": "Lower than on the 1960s map",
+    "u": "m",
+    "v": 4.7,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 2.8,
+    "hi": 6.6
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-115"
+ },
+ {
+  "id": "rc-made-ground-7",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Hickory Hill Park basin",
+  "at": [
+   35.04543,
+   -89.84918
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Loring silt loam, 2 to 5 percent slopes (LoB)",
+  "say": "The ground is about 4.3 m lower than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "A hard, clayey or pale surface with no dark top layer means the soil was cut away.",
+  "no": "A full dark top layer over silt means the old map height was wrong here.",
+  "go": "Hickory Hill Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "down_m",
+    "t": "Lower than on the 1960s map",
+    "u": "m",
+    "v": 4.3,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 0.7,
+    "hi": 7.9
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-169"
+ },
+ {
+  "id": "rc-made-ground-8",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Mike Rose soccer path",
+  "at": [
+   35.02302,
+   -89.76269
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Loring silt loam, 2 to 5 percent slopes (LoB)",
+  "say": "The ground is about 3.5 m lower than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "A hard, clayey or pale surface with no dark top layer means the soil was cut away.",
+  "no": "A full dark top layer over silt means the old map height was wrong here.",
+  "go": "Mike Rose Soccer Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the county park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "down_m",
+    "t": "Lower than on the 1960s map",
+    "u": "m",
+    "v": 3.5,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 1.6,
+    "hi": 5.4
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-298"
+ },
+ {
+  "id": "rc-made-ground-9",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Shelby Farms cut hilltop",
+  "at": [
+   35.13716,
+   -89.82264
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 5 to 8 percent slopes, moderately eroded, northern phase (MeC2)",
+  "say": "The ground is about 3.6 m lower than on the 1960s map. The soil map still gives it a natural soil.",
+  "yes": "A hard, clayey or pale surface with no dark top layer means the soil was cut away.",
+  "no": "A full dark top layer over silt means the old map height was wrong here.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "down_m",
+    "t": "Lower than on the 1960s map",
+    "u": "m",
+    "v": 3.6,
+    "on": "2017-03",
+    "by": "Lidar minus old map",
+    "src": "Project map of land change since the 1960s: course-dev/topo-change-since-soil-survey/README.md",
+    "lo": 1.3,
+    "hi": 5.9
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-natural-under-1",
+  "k": "mapped as graded or filled",
+  "kind": "natural-under",
+  "n": "Sea Isle Park grove",
+  "at": [
+   35.09582,
+   -89.88536
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty) (Gr)",
+  "say": "The soil map says graded land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain.",
+  "yes": "Layers in natural order mean a real soil survives, and the map can name it.",
+  "no": "Mixed lumps or rubble mean the map holds.",
+  "go": "Sea Isle Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural layers in order",
+     "mixed lumps or rubble",
+     "not augered"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-217"
+ },
+ {
+  "id": "rc-natural-under-2",
+  "k": "mapped as graded or filled",
+  "kind": "natural-under",
+  "n": "Oakhaven Park trees",
+  "at": [
+   35.04267,
+   -89.96212
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Filled land, silty (Udorthent, silty) (Fs)",
+  "say": "The soil map says filled land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain.",
+  "yes": "Layers in natural order mean a real soil survives, and the map can name it.",
+  "no": "Mixed lumps or rubble mean the map holds.",
+  "go": "Oakhaven Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural layers in order",
+     "mixed lumps or rubble",
+     "not augered"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-202"
+ },
+ {
+  "id": "rc-natural-under-3",
+  "k": "mapped as graded or filled",
+  "kind": "natural-under",
+  "n": "Marquette Park lawn",
+  "at": [
+   35.10584,
+   -89.89677
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Filled land, silty (Udorthent, silty) (Fs)",
+  "say": "The soil map says filled land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain.",
+  "yes": "Layers in natural order mean a real soil survives, and the map can name it.",
+  "no": "Mixed lumps or rubble mean the map holds.",
+  "go": "Marquette Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural layers in order",
+     "mixed lumps or rubble",
+     "not augered"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-188"
+ },
+ {
+  "id": "rc-natural-under-4",
+  "k": "mapped as graded or filled",
+  "kind": "natural-under",
+  "n": "Gaisman Park field",
+  "at": [
+   35.16064,
+   -89.9201
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Filled land, silty (Udorthent, silty) (Fs)",
+  "say": "The soil map says filled land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain.",
+  "yes": "Layers in natural order mean a real soil survives, and the map can name it.",
+  "no": "Mixed lumps or rubble mean the map holds.",
+  "go": "Gaisman Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "layers",
+    "tool": "pick",
+    "t": "What does the auger bring up?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural layers in order",
+     "mixed lumps or rubble",
+     "not augered"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-154"
+ },
+ {
+  "id": "rc-plow-history-1",
+  "k": "old woods or old field",
+  "kind": "plow-history",
+  "n": "Nesbit Park old woods",
+  "at": [
+   35.22848,
+   -89.86861
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "This was woods on the 1965 map. Compare it with the old field 260 m north, on the same soil (Memphis silt loam).",
+  "yes": "A dark layer that fades slowly, with no ridges, fits woods that were never plowed.",
+  "no": "A sharp, level line means it was plowed before 1963.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Woods on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "sharp",
+    "tool": "seen",
+    "t": "Does the dark top layer end in a sharp, level line?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "ridges",
+    "tool": "seen",
+    "t": "Do you see plow ridges, terraces or fence wire?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "dark_cm",
+    "tool": "number",
+    "t": "Thickness of the dark top layer",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-plow-history-2",
+  "k": "old woods or old field",
+  "kind": "plow-history",
+  "n": "Nesbit Park old field",
+  "at": [
+   35.23066,
+   -89.86957
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "This was open ground on the 1965 map and is woods now. Compare it with the old woods 260 m south, on the same soil.",
+  "yes": "A sharp, level line under the dark layer fits old plowing.",
+  "no": "No line means it was pasture, or roots and worms have blurred it.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Open ground on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "sharp",
+    "tool": "seen",
+    "t": "Does the dark top layer end in a sharp, level line?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "ridges",
+    "tool": "seen",
+    "t": "Do you see plow ridges, terraces or fence wire?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "dark_cm",
+    "tool": "number",
+    "t": "Thickness of the dark top layer",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-plow-history-3",
+  "k": "old woods or old field",
+  "kind": "plow-history",
+  "n": "Johnson Road Park woods",
+  "at": [
+   35.06972,
+   -89.74957
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes (GaB)",
+  "say": "These woods stand on the 1943 and 1965 maps. The lidar shows straight ditches in them.",
+  "yes": "A dark layer that fades slowly fits long-standing woods.",
+  "no": "A sharp line or old ditches mean it was farmed before 1943.",
+  "go": "Johnson Road Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w43",
+    "t": "Woods on the 1943 and 1965 maps",
+    "u": "",
+    "v": 1,
+    "on": "1943",
+    "by": "USGS 1:62,500 and 1:24,000 maps",
+    "src": "USGS topographic maps, 1:24,000, Collierville sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "sharp",
+    "tool": "seen",
+    "t": "Does the dark top layer end in a sharp, level line?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "ridges",
+    "tool": "seen",
+    "t": "Do you see plow ridges, terraces or fence wire?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "dark_cm",
+    "tool": "number",
+    "t": "Thickness of the dark top layer",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-84"
+ },
+ {
+  "id": "rc-plow-history-4",
+  "k": "old woods or old field",
+  "kind": "plow-history",
+  "n": "I.H. Managerial Park regrown hill",
+  "at": [
+   35.24862,
+   -89.75027
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "This hill was open on the 1965 map and is woods now. The lidar shows faint lines across the slope.",
+  "yes": "A sharp, level line under a thin dark layer fits old plowing and soil loss.",
+  "no": "No line means it was pasture, or the line has blurred.",
+  "go": "Ih Managerial Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Open ground on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "sharp",
+    "tool": "seen",
+    "t": "Does the dark top layer end in a sharp, level line?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "ridges",
+    "tool": "seen",
+    "t": "Do you see plow ridges, terraces or fence wire?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "dark_cm",
+    "tool": "number",
+    "t": "Thickness of the dark top layer",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-97"
+ },
+ {
+  "id": "rc-farm-terrace-1",
+  "k": "old farm terrace",
+  "kind": "farm-terrace",
+  "n": "Terraces in the Shelby Farms woods",
+  "at": [
+   35.14643,
+   -89.82743
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase (MeD2)",
+  "say": "Lidar shows low banks that curve along this wooded slope. The 1965 map already shows woods here, so farming ended before 1963.",
+  "yes": "A low bank along the slope, with thicker dark soil above it, is an old farm terrace that caught soil.",
+  "no": "No bank, or a bank that runs straight downhill, points to a road, trail or ditch.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "bank",
+    "tool": "seen",
+    "t": "Do you see a low bank that follows the slope?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the bank",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "soil",
+    "tool": "pick",
+    "t": "Where is the dark top layer thicker?",
+    "u": "",
+    "how": "",
+    "of": [
+     "above the bank",
+     "below the bank",
+     "same"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-farm-terrace-2",
+  "k": "old farm terrace",
+  "kind": "farm-terrace",
+  "n": "Terraces on the Shelby Farms north hill",
+  "at": [
+   35.14925,
+   -89.84
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes,  moderately eroded, northern phase (MeB2)",
+  "say": "Lidar shows a set of low banks that curve around this grassy hill.",
+  "yes": "A low bank along the slope, with thicker dark soil above it, is an old farm terrace that caught soil.",
+  "no": "No bank, or a bank that runs straight downhill, points to a road, trail or ditch.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "bank",
+    "tool": "seen",
+    "t": "Do you see a low bank that follows the slope?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the bank",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "soil",
+    "tool": "pick",
+    "t": "Where is the dark top layer thicker?",
+    "u": "",
+    "how": "",
+    "of": [
+     "above the bank",
+     "below the bank",
+     "same"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-farm-terrace-3",
+  "k": "old farm terrace",
+  "kind": "farm-terrace",
+  "n": "Terraces east of the Shelby Farms pond",
+  "at": [
+   35.13845,
+   -89.8215
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "Lidar shows low banks that curve along this slope.",
+  "yes": "A low bank along the slope, with thicker dark soil above it, is an old farm terrace that caught soil.",
+  "no": "No bank, or a bank that runs straight downhill, points to a road, trail or ditch.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "bank",
+    "tool": "seen",
+    "t": "Do you see a low bank that follows the slope?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the bank",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "soil",
+    "tool": "pick",
+    "t": "Where is the dark top layer thicker?",
+    "u": "",
+    "how": "",
+    "of": [
+     "above the bank",
+     "below the bank",
+     "same"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-gravel-below-1",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "I.H. Managerial Park slope",
+  "at": [
+   35.24545,
+   -89.75209
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 5 to 12 percent slopes, severely eroded, northern phase (MeD3)",
+  "say": "Drill logs suggest only about 1 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m.",
+  "yes": "Rounded gravel or sand on the slope or in the creek bed means the loess is thin or gone.",
+  "no": "Only silt means the loess is thicker than the logs suggest.",
+  "go": "Ih Managerial Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess thickness, estimated",
+    "u": "m",
+    "v": 1.0,
+    "on": "2026-12",
+    "by": "Fitted to drill logs",
+    "src": "course-dev/parent-material-exposure/README.md",
+    "lo": 0,
+    "hi": 7.0
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-97"
+ },
+ {
+  "id": "rc-gravel-below-2",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "Cool Springs Park slope",
+  "at": [
+   35.24424,
+   -89.73524
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "Drill logs suggest only about 1.1 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m.",
+  "yes": "Rounded gravel or sand on the slope or in the creek bed means the loess is thin or gone.",
+  "no": "Only silt means the loess is thicker than the logs suggest.",
+  "go": "Cool Springs Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess thickness, estimated",
+    "u": "m",
+    "v": 1.1,
+    "on": "2026-12",
+    "by": "Fitted to drill logs",
+    "src": "course-dev/parent-material-exposure/README.md",
+    "lo": 0,
+    "hi": 7.1
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-96"
+ },
+ {
+  "id": "rc-gravel-below-3",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "Riverdale Park slope",
+  "at": [
+   35.10267,
+   -89.81719
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada complex, 5 to 12 percent slopes, severely eroded (GgD3)",
+  "say": "Drill logs suggest only about 2.4 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m.",
+  "yes": "Rounded gravel or sand on the slope or in the creek bed means the loess is thin or gone.",
+  "no": "Only silt means the loess is thicker than the logs suggest.",
+  "go": "Riverdale Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess thickness, estimated",
+    "u": "m",
+    "v": 2.4,
+    "on": "2026-12",
+    "by": "Fitted to drill logs",
+    "src": "course-dev/parent-material-exposure/README.md",
+    "lo": 0,
+    "hi": 8.4
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-91"
+ },
+ {
+  "id": "rc-gravel-below-4",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "Shelby Farms hill by the lake",
+  "at": [
+   35.1397,
+   -89.84037
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes (GaB)",
+  "say": "Drill logs suggest only about 1.4 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m.",
+  "yes": "Rounded gravel or sand on the slope or in the creek bed means the loess is thin or gone.",
+  "no": "Only silt means the loess is thicker than the logs suggest.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess thickness, estimated",
+    "u": "m",
+    "v": 1.4,
+    "on": "2026-12",
+    "by": "Fitted to drill logs",
+    "src": "course-dev/parent-material-exposure/README.md",
+    "lo": 0,
+    "hi": 7.4
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-gravel-below-5",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "Shelby Farms old pits",
+  "at": [
+   35.13536,
+   -89.80421
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Mines and Gravel Pits (MP)",
+  "say": "The soil map calls this \"mines and gravel pits\". It is woods now, with steep hollows in the lidar.",
+  "yes": "Rounded gravel in the hollow walls means a gravel pit that cut through the loess.",
+  "no": "Only silt means it was a dirt pit, or the gravel is buried.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-gravel-below-6",
+  "k": "gravel or sand under the loess",
+  "kind": "gravel-below",
+  "n": "Freeman Smith Park pit edge",
+  "at": [
+   35.25232,
+   -89.77211
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Mines and Gravel Pits (MP)",
+  "say": "The soil map calls this \"mines and gravel pits\". It is woods now, with steep hollows in the lidar.",
+  "yes": "Rounded gravel in the hollow walls means a gravel pit that cut through the loess.",
+  "no": "Only silt means it was a dirt pit, or the gravel is buried.",
+  "go": "Freeman Smith Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What lies in the creek bed, trail or slope?",
+    "u": "",
+    "how": "",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ]
+   },
+   {
+    "k": "depth_cm",
+    "tool": "number",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-29"
+ },
+ {
+  "id": "rc-old-pond-1",
+  "k": "old pond, now land",
+  "kind": "old-pond",
+  "n": "Shelby Farms drained arm",
+  "at": [
+   35.14314,
+   -89.83922
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Water (W)",
+  "say": "The 1965 map and the soil map show water here. It is woods and grass now.",
+  "yes": "A hollow with gray, sticky soil means pond mud is still there.",
+  "no": "Brown soil at the same level as the land around means the pond was filled.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Water on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "hollow",
+    "tool": "seen",
+    "t": "Is the ground lower than around it?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 50 cm?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing here?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-old-pond-2",
+  "k": "old pond, now land",
+  "kind": "old-pond",
+  "n": "Old Wolf River channel, Germantown",
+  "at": [
+   35.10826,
+   -89.78448
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The 1965 map shows water here. It is woods now.",
+  "yes": "A hollow with gray, sticky soil means pond mud is still there.",
+  "no": "Brown soil at the same level as the land around means the pond was filled.",
+  "go": "Germantown Greenway, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Water on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Germantown sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "hollow",
+    "tool": "seen",
+    "t": "Is the ground lower than around it?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 50 cm?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing here?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-93"
+ },
+ {
+  "id": "rc-old-pond-3",
+  "k": "old pond, now land",
+  "kind": "old-pond",
+  "n": "Windward Slopes Park hollow",
+  "at": [
+   35.22768,
+   -89.73583
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Water (W)",
+  "say": "The 1965 map and the soil map show a pond here. It is a grassy hollow now.",
+  "yes": "A hollow with gray, sticky soil means pond mud is still there.",
+  "no": "Brown soil at the same level as the land around means the pond was filled.",
+  "go": "Windward Slopes Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "w65",
+    "t": "Water on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1963",
+    "by": "Air photos of 1963",
+    "src": "USGS topographic maps, 1:24,000, Eads sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "hollow",
+    "tool": "seen",
+    "t": "Is the ground lower than around it?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 50 cm?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing here?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-100"
+ },
+ {
+  "id": "rc-bank-layers-1",
+  "k": "soil layers in a natural bank",
+  "kind": "bank-layers",
+  "n": "Fletcher Creek Park bank",
+  "at": [
+   35.17605,
+   -89.77409
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Adler silt loam, 0 to 2 percent slopes, occasionally flooded (Ad)",
+  "say": "Lidar shows a steep bank up to about 6.2 m high near the path. If it is bare, you can see soil layers without digging. Look from the path. Stay 3 m back from the edge and never stand below it.",
+  "yes": "Bare layers let you draw the soil. A dark band below lighter soil is an old land surface buried by newer mud.",
+  "no": "Plants, rock or concrete mean it cannot be used. Report that too.",
+  "go": "Fletcher Creek Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "high_m",
+    "t": "Tallest step within 7 m",
+    "u": "m",
+    "v": 6.2,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "face",
+    "tool": "pick",
+    "t": "What shows in the bank?",
+    "u": "",
+    "how": "",
+    "of": [
+     "bare soil layers",
+     "plants cover it",
+     "rock or concrete"
+    ]
+   },
+   {
+    "k": "n",
+    "tool": "number",
+    "t": "Number of layers you can see",
+    "u": "layers",
+    "how": ""
+   },
+   {
+    "k": "dark",
+    "tool": "seen",
+    "t": "Is there a dark band below lighter soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-148"
+ },
+ {
+  "id": "rc-bank-layers-2",
+  "k": "soil layers in a natural bank",
+  "kind": "bank-layers",
+  "n": "Johnson Park creek bank",
+  "at": [
+   35.08604,
+   -89.68042
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "Lidar shows a steep bank up to about 4.3 m high near the path. If it is bare, you can see soil layers without digging. Look from the path. Stay 3 m back from the edge and never stand below it.",
+  "yes": "Bare layers let you draw the soil. A dark band below lighter soil is an old land surface buried by newer mud.",
+  "no": "Plants, rock or concrete mean it cannot be used. Report that too.",
+  "go": "W.C. Johnson Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "high_m",
+    "t": "Tallest step within 7 m",
+    "u": "m",
+    "v": 4.3,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "face",
+    "tool": "pick",
+    "t": "What shows in the bank?",
+    "u": "",
+    "how": "",
+    "of": [
+     "bare soil layers",
+     "plants cover it",
+     "rock or concrete"
+    ]
+   },
+   {
+    "k": "n",
+    "tool": "number",
+    "t": "Number of layers you can see",
+    "u": "layers",
+    "how": ""
+   },
+   {
+    "k": "dark",
+    "tool": "seen",
+    "t": "Is there a dark band below lighter soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-65"
+ },
+ {
+  "id": "rc-bank-layers-3",
+  "k": "soil layers in a natural bank",
+  "kind": "bank-layers",
+  "n": "Fletcher Creek Greenway bank",
+  "at": [
+   35.20984,
+   -89.8165
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "Lidar shows a steep bank up to about 6.6 m high near the path. If it is bare, you can see soil layers without digging. Look from the path. Stay 3 m back from the edge and never stand below it.",
+  "yes": "Bare layers let you draw the soil. A dark band below lighter soil is an old land surface buried by newer mud.",
+  "no": "Plants, rock or concrete mean it cannot be used. Report that too.",
+  "go": "Fletcher Creek Greenway, Phase 1, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "high_m",
+    "t": "Tallest step within 7 m",
+    "u": "m",
+    "v": 6.6,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "face",
+    "tool": "pick",
+    "t": "What shows in the bank?",
+    "u": "",
+    "how": "",
+    "of": [
+     "bare soil layers",
+     "plants cover it",
+     "rock or concrete"
+    ]
+   },
+   {
+    "k": "n",
+    "tool": "number",
+    "t": "Number of layers you can see",
+    "u": "layers",
+    "how": ""
+   },
+   {
+    "k": "dark",
+    "tool": "seen",
+    "t": "Is there a dark band below lighter soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-46"
+ },
+ {
+  "id": "rc-bank-layers-4",
+  "k": "soil layers in a natural bank",
+  "kind": "bank-layers",
+  "n": "Nesbit Park gully wall",
+  "at": [
+   35.23101,
+   -89.87264
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "Lidar shows a steep bank up to about 4.1 m high near the path. If it is bare, you can see soil layers without digging. Look from the path. Stay 3 m back from the edge and never stand below it.",
+  "yes": "Bare layers let you draw the soil. A dark band below lighter soil is an old land surface buried by newer mud.",
+  "no": "Plants, rock or concrete mean it cannot be used. Report that too.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "high_m",
+    "t": "Tallest step within 7 m",
+    "u": "m",
+    "v": 4.1,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "face",
+    "tool": "pick",
+    "t": "What shows in the bank?",
+    "u": "",
+    "how": "",
+    "of": [
+     "bare soil layers",
+     "plants cover it",
+     "rock or concrete"
+    ]
+   },
+   {
+    "k": "n",
+    "tool": "number",
+    "t": "Number of layers you can see",
+    "u": "layers",
+    "how": ""
+   },
+   {
+    "k": "dark",
+    "tool": "seen",
+    "t": "Is there a dark band below lighter soil?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-unmeasured-soil-1",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Bonn soil, Shelby Farms field",
+  "at": [
+   35.13689,
+   -89.83859
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Bonn silt loam (Bo)",
+  "say": "The map says Bonn, a rare soil with sodium in its subsoil. No pit or sample from it was found in the county.",
+  "yes": "A pH above 7 at 40 to 60 cm fits Bonn.",
+  "no": "A pH below 5.6 there fits Henry or Calloway, so the name should change. Between 5.6 and 7 the test cannot decide.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "esp",
+    "t": "Sodium share of the soil charge below 41 cm, Bonn",
+    "u": "%",
+    "v": null,
+    "on": "2019-03",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/B/BONN.html",
+    "lo": 15,
+    "hi": 50
+   }
+  ],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-unmeasured-soil-2",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Bonn soil, Shelby Farms lakeside",
+  "at": [
+   35.13728,
+   -89.83084
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Bonn silt loam (Bo)",
+  "say": "The map says Bonn, a rare soil with sodium in its subsoil. The lakeside was landscaped, so it may be gone.",
+  "yes": "A pH above 7 at 40 to 60 cm fits Bonn.",
+  "no": "A pH below 5.6 there fits Henry or Calloway, so the name should change. Between 5.6 and 7 the test cannot decide.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "esp",
+    "t": "Sodium share of the soil charge below 41 cm, Bonn",
+    "u": "%",
+    "v": null,
+    "on": "2019-03",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/B/BONN.html",
+    "lo": 15,
+    "hi": 50
+   }
+  ],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-unmeasured-soil-3",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Henry soil, Johnson Park",
+  "at": [
+   35.08763,
+   -89.67943
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Henry silt loam (He)",
+  "say": "The map says Henry. We found no pit or sample of it with a location in Shelby County.",
+  "yes": "Gray soil from about 23 cm down, with a pH below 5.6, fits Henry.",
+  "no": "Anything else means the map name should be checked.",
+  "go": "W.C. Johnson Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-65"
+ },
+ {
+  "id": "rc-unmeasured-soil-4",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Henry soil, Freeman Park",
+  "at": [
+   35.19674,
+   -89.87139
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Henry silt loam (He)",
+  "say": "The map says Henry. We found no pit or sample of it with a location in Shelby County.",
+  "yes": "Gray soil from about 23 cm down, with a pH below 5.6, fits Henry.",
+  "no": "Anything else means the map name should be checked.",
+  "go": "W.J. Freeman Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-42"
+ },
+ {
+  "id": "rc-unmeasured-soil-5",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Adler soil, Nonconnah Trail Head",
+  "at": [
+   35.0321,
+   -89.7619
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Adler silt loam, 0 to 2 percent slopes, occasionally flooded (Ad)",
+  "say": "The map says Adler. We found no pit or sample of it with a location in Shelby County.",
+  "yes": "Brown silt with thin layers, and gray spots from about 40 cm, fits Adler.",
+  "no": "Anything else means the map name should be checked.",
+  "go": "Nonconnah Trail Head, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the county park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-299"
+ },
+ {
+  "id": "rc-unmeasured-soil-6",
+  "k": "soil nobody has measured here",
+  "kind": "unmeasured-soil",
+  "n": "Gullied land, Nesbit Park",
+  "at": [
+   35.2224,
+   -89.86544
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Gullied land, silty (Udorthent, silty) (Gs)",
+  "say": "The map says gullied land. We found no pit or sample of it with a location in Shelby County.",
+  "yes": "Clayey or pale soil at the surface, with no dark top layer, fits gullied land.",
+  "no": "Anything else means the map name should be checked.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "match",
+    "tool": "pick",
+    "t": "Does the auger soil fit the map name?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "ph_top",
+    "tool": "number",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "ph_low",
+    "tool": "number",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "how": ""
+   },
+   {
+    "k": "grey_cm",
+    "tool": "number",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-wet-plant-1",
+  "k": "wet-soil plant on soil mapped dry",
+  "kind": "wet-plant",
+  "n": "Sensitive fern in the Old Forest",
+  "at": [
+   35.14428,
+   -89.98951
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "Sensitive fern was recorded here in 2021. The soil map says well-drained Memphis soil.",
+  "yes": "Fern on wet or gray soil means a wet patch the map is too coarse to show.",
+  "no": "Dry brown soil means the fern grows here without wet soil.",
+  "go": "Old Forest Designated State Natural Area, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. State natural area: look and measure only. Taking soil needs a state permit.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Fern recorded, place good to 9 m",
+    "u": "",
+    "v": 1,
+    "on": "2021-04-29",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/82959344"
+   }
+  ],
+  "ask": [
+   {
+    "k": "plant",
+    "tool": "seen",
+    "t": "Is the plant here?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is the soil wet or spongy?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-345"
+ },
+ {
+  "id": "rc-wet-plant-2",
+  "k": "wet-soil plant on soil mapped dry",
+  "kind": "wet-plant",
+  "n": "Buttonbush at Shelby Farms",
+  "at": [
+   35.14367,
+   -89.82984
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase (MeD2)",
+  "say": "Buttonbush was recorded here in September 2026. The soil map says well-drained Memphis soil.",
+  "yes": "Buttonbush on wet or gray soil means a wet patch the map is too coarse to show.",
+  "no": "If it was planted, or stands on a pond edge, the map can hold.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask Shelby Farms Park, 901-767-7275, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Buttonbush recorded, place good to 3 m",
+    "u": "",
+    "v": 1,
+    "on": "2026-09-30",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/404824516"
+   }
+  ],
+  "ask": [
+   {
+    "k": "plant",
+    "tool": "seen",
+    "t": "Is the plant here?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is the soil wet or spongy?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-soil-animal-1",
+  "k": "animals that move soil",
+  "kind": "soil-animal",
+  "n": "Moles in the Old Forest",
+  "at": [
+   35.14673,
+   -89.98891
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "Moles were recorded here in 2020, 2023 and 2025. Their tunnels loosen and mix the top soil.",
+  "yes": "Ridges or mounds show where moles mix the soil. Count them.",
+  "no": "None in the square is a result too.",
+  "go": "Old Forest Designated State Natural Area, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. State natural area: look and measure only. Taking soil needs a state permit.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Mole recorded, place good to 27 m",
+    "u": "",
+    "v": 1,
+    "on": "2025-12-19",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/332374803"
+   }
+  ],
+  "ask": [
+   {
+    "k": "what",
+    "tool": "pick",
+    "t": "What do you see?",
+    "u": "",
+    "how": "",
+    "of": [
+     "mounds or tunnels",
+     "loose grainy casts",
+     "nothing"
+    ]
+   },
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Mounds in a 10 m by 10 m square",
+    "u": "mounds",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the tallest mound",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-345"
+ },
+ {
+  "id": "rc-soil-animal-2",
+  "k": "animals that move soil",
+  "kind": "soil-animal",
+  "n": "Fire ants on the Shelby Farms hill",
+  "at": [
+   35.1373,
+   -89.82288
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 5 to 8 percent slopes, moderately eroded, northern phase (MeC2)",
+  "say": "Black imported fire ants were recorded here in 2019. Their mounds bring lower soil to the top. Do not touch the mounds: these ants sting.",
+  "yes": "Mounds show soil moved up from below. Count and measure from a step away.",
+  "no": "None in the square is a result too.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Fire ant recorded, place good to 15 m",
+    "u": "",
+    "v": 1,
+    "on": "2019-02-24",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/20843501"
+   }
+  ],
+  "ask": [
+   {
+    "k": "what",
+    "tool": "pick",
+    "t": "What do you see?",
+    "u": "",
+    "how": "",
+    "of": [
+     "mounds or tunnels",
+     "loose grainy casts",
+     "nothing"
+    ]
+   },
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Mounds in a 10 m by 10 m square",
+    "u": "mounds",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the tallest mound",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-soil-animal-3",
+  "k": "animals that move soil",
+  "kind": "soil-animal",
+  "n": "Asian jumping worm at Shelby Farms",
+  "at": [
+   35.13964,
+   -89.84665
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "An Asian earthworm (Perichaeta hupeiensis) was recorded here in April 2025. Worms of this group can turn the top soil into loose grains.",
+  "yes": "Loose grains like coffee grounds under the leaves fit jumping worms.",
+  "no": "Normal crumbs mean they have not changed the soil here.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Worm recorded, place good to 27 m",
+    "u": "",
+    "v": 1,
+    "on": "2025-04-06",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/269548961"
+   }
+  ],
+  "ask": [
+   {
+    "k": "what",
+    "tool": "pick",
+    "t": "What do you see?",
+    "u": "",
+    "how": "",
+    "of": [
+     "mounds or tunnels",
+     "loose grainy casts",
+     "nothing"
+    ]
+   },
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Mounds in a 10 m by 10 m square",
+    "u": "mounds",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the tallest mound",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-soil-animal-4",
+  "k": "animals that move soil",
+  "kind": "soil-animal",
+  "n": "Fungus-growing ants in Overton Park",
+  "at": [
+   35.1473,
+   -89.99419
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty) (Gr)",
+  "say": "A fungus-growing ant was recorded here in May 2025. In Florida sand this ant moves about 800 kg of soil to the surface per hectare each year. Nobody has measured it on loess.",
+  "yes": "Small half-moon piles of fresh soil are its nests. Count them in spring.",
+  "no": "None in the square is a result too.",
+  "go": "Overton Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "seen",
+    "t": "Ant recorded, place good to 1 m",
+    "u": "",
+    "v": 1,
+    "on": "2025-05-14",
+    "by": "iNaturalist",
+    "src": "https://www.inaturalist.org/observations/281151611"
+   }
+  ],
+  "ask": [
+   {
+    "k": "what",
+    "tool": "pick",
+    "t": "What do you see?",
+    "u": "",
+    "how": "",
+    "of": [
+     "mounds or tunnels",
+     "loose grainy casts",
+     "nothing"
+    ]
+   },
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Mounds in a 10 m by 10 m square",
+    "u": "mounds",
+    "how": ""
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of the tallest mound",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-207"
+ },
+ {
+  "id": "rc-trail-wear-1",
+  "k": "trail wear on a steep slope",
+  "kind": "trail-wear",
+  "n": "I.H. Managerial Park steep trail",
+  "at": [
+   35.24962,
+   -89.7492
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 12 to 30 percent slopes, severely eroded, northern phase (MeF3)",
+  "say": "This trail climbs at about 10%. Steep trails lose more soil. Lidar is too coarse to measure it.",
+  "yes": "A trail sunk below its edges, with bare roots, shows soil lost since it opened.",
+  "no": "A level trail means the soil here holds, or the trail was repaired.",
+  "go": "Ih Managerial Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "grade_pct",
+    "t": "Slope along the trail",
+    "u": "%",
+    "v": 10,
+    "on": "2017-03",
+    "by": "Airborne lidar and mapped trail",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth of the trail below its edges",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope along the trail",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare on the trail?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-97"
+ },
+ {
+  "id": "rc-trail-wear-2",
+  "k": "trail wear on a steep slope",
+  "kind": "trail-wear",
+  "n": "Shelby Farms steep trail",
+  "at": [
+   35.13526,
+   -89.80389
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Mines and Gravel Pits (MP)",
+  "say": "This trail climbs at about 10%. Steep trails lose more soil. Lidar is too coarse to measure it.",
+  "yes": "A trail sunk below its edges, with bare roots, shows soil lost since it opened.",
+  "no": "A level trail means the soil here holds, or the trail was repaired.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "grade_pct",
+    "t": "Slope along the trail",
+    "u": "%",
+    "v": 10,
+    "on": "2017-03",
+    "by": "Airborne lidar and mapped trail",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth of the trail below its edges",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope along the trail",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare on the trail?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-trail-wear-3",
+  "k": "trail wear on a steep slope",
+  "kind": "trail-wear",
+  "n": "Shelby Farms lakeside trail",
+  "at": [
+   35.14606,
+   -89.83222
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 12 to 20 percent slopes, northern phase (MeE)",
+  "say": "This trail climbs at about 11%. Steep trails lose more soil. Lidar is too coarse to measure it.",
+  "yes": "A trail sunk below its edges, with bare roots, shows soil lost since it opened.",
+  "no": "A level trail means the soil here holds, or the trail was repaired.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "grade_pct",
+    "t": "Slope along the trail",
+    "u": "%",
+    "v": 11,
+    "on": "2017-03",
+    "by": "Airborne lidar and mapped trail",
+    "src": "USGS lidar of Shelby County, March 2017, 1 m heights, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth of the trail below its edges",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope along the trail",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare on the trail?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-old-house-1",
+  "k": "old house site",
+  "kind": "old-house",
+  "n": "Nesbit Park house",
+  "at": [
+   35.22711,
+   -89.86791
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Loring silt loam, 2 to 5 percent slopes (LoB)",
+  "say": "The 1965 map marks a building here. It is gone. Old mortar can raise soil pH, and old paint can leave lead. Look only, and wash your hands.",
+  "yes": "Brick, nails or garden plants confirm the house, so the soil here is made ground.",
+  "no": "Nothing means the site was cleared or the mark is off.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "b65",
+    "t": "Building on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1965",
+    "by": "USGS map",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "brick",
+    "tool": "seen",
+    "t": "Brick, mortar, glass or nails on the ground?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "plants",
+    "tool": "seen",
+    "t": "Garden plants, such as daffodils or old cedars in a row?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-old-house-2",
+  "k": "old house site",
+  "kind": "old-house",
+  "n": "Two buildings, Shelby Farms",
+  "at": [
+   35.13543,
+   -89.80606
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase (MeD2)",
+  "say": "The 1965 map marks a building here. It is gone. Old mortar can raise soil pH, and old paint can leave lead. Look only, and wash your hands.",
+  "yes": "Brick, nails or garden plants confirm the house, so the soil here is made ground.",
+  "no": "Nothing means the site was cleared or the mark is off.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "b65",
+    "t": "Building on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1965",
+    "by": "USGS map",
+    "src": "USGS topographic maps, 1:24,000, Ellendale sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "brick",
+    "tool": "seen",
+    "t": "Brick, mortar, glass or nails on the ground?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "plants",
+    "tool": "seen",
+    "t": "Garden plants, such as daffodils or old cedars in a row?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-old-house-3",
+  "k": "old house site",
+  "kind": "old-house",
+  "n": "Two buildings, Frayser Park",
+  "at": [
+   35.2064,
+   -90.00595
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "The 1965 map marks a building here. It is gone. Old mortar can raise soil pH, and old paint can leave lead. Look only, and wash your hands.",
+  "yes": "Brick, nails or garden plants confirm the house, so the soil here is made ground.",
+  "no": "Nothing means the site was cleared or the mark is off.",
+  "go": "Frayser Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "b65",
+    "t": "Building on the 1965 map",
+    "u": "",
+    "v": 1,
+    "on": "1965",
+    "by": "USGS map",
+    "src": "USGS topographic maps, 1:24,000, Northwest Memphis sheet, dated 1965, https://ngmdb.usgs.gov/topoview/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "brick",
+    "tool": "seen",
+    "t": "Brick, mortar, glass or nails on the ground?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "plants",
+    "tool": "seen",
+    "t": "Garden plants, such as daffodils or old cedars in a row?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-152"
+ },
+ {
+  "id": "rc-slope-foot-1",
+  "k": "soil collected at the foot of a slope",
+  "kind": "slope-foot",
+  "n": "Nesbit Park gully foot",
+  "at": [
+   35.22165,
+   -89.87778
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes, eroded (GaD2)",
+  "say": "The slope ends here in a hollow. Soil washed or crept from above should collect. Measure up the slope, then here.",
+  "yes": "A thicker dark layer at the foot shows soil has moved down.",
+  "no": "Equal layers mean little has moved, or the creek carries it off.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "dark_top_cm",
+    "tool": "number",
+    "t": "Dark top layer, up on the slope",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "dark_foot_cm",
+    "tool": "number",
+    "t": "Dark top layer, at the foot",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "buried",
+    "tool": "seen",
+    "t": "Is there a second dark layer below?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-slope-foot-2",
+  "k": "soil collected at the foot of a slope",
+  "kind": "slope-foot",
+  "n": "Nesbit Park slope foot",
+  "at": [
+   35.22837,
+   -89.87158
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "The slope ends here in a hollow. Soil washed or crept from above should collect. Measure up the slope, then here.",
+  "yes": "A thicker dark layer at the foot shows soil has moved down.",
+  "no": "Equal layers mean little has moved, or the creek carries it off.",
+  "go": "Nesbit Park (Formerly Bartlett Park), a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "dark_top_cm",
+    "tool": "number",
+    "t": "Dark top layer, up on the slope",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "dark_foot_cm",
+    "tool": "number",
+    "t": "Dark top layer, at the foot",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "buried",
+    "tool": "seen",
+    "t": "Is there a second dark layer below?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-32"
+ },
+ {
+  "id": "rc-odd-lumps-1",
+  "k": "lumpy ground",
+  "kind": "odd-lumps",
+  "n": "Lumpy ground at Shelby Farms",
+  "at": [
+   35.13772,
+   -89.82585
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "Lidar shows dozens of lumps and pits, a few meters wide, in these woods. We could not tell what made them.",
+  "yes": "A pit beside each lump fits fallen trees.",
+  "no": "Lumps in rows, or of mixed soil, fit dumped loads.",
+  "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
+  "dig": "none",
+  "look_only": false,
+  "m": [],
+  "ask": [
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What are the lumps?",
+    "u": "",
+    "how": "",
+    "of": [
+     "fallen tree roots",
+     "dumped soil",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "high_cm",
+    "tool": "number",
+    "t": "Height of a middle-sized lump",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "across_m",
+    "tool": "number",
+    "t": "Width of a middle-sized lump",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "rc-wet-spot-1",
+  "k": "wet spot drawn by the soil surveyors",
+  "kind": "wet-spot",
+  "n": "A.E. Beaty Park wet spot",
+  "at": [
+   35.23295,
+   -89.79967
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes (GaB)",
+  "say": "The soil survey marks a wet spot at the edge of this park. Houses now stand beside it. Stay inside the park.",
+  "yes": "Wet or gray soil means the spot is still there.",
+  "no": "Dry, brown or filled ground means the drains or houses removed it.",
+  "go": "A.E. Beaty Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Before you use an auger, ask the city park office, and call 811 at least three working days ahead.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "sym",
+    "t": "Wet spot mark, 35 m from the park strip",
+    "u": "",
+    "v": 1,
+    "on": "2026-08-28",
+    "by": "USDA soil survey",
+    "src": "USDA soil survey of Shelby County (SSURGO, saved Aug 28, 2026), https://sdmdataaccess.sc.egov.usda.gov"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is the ground wet two days or more after rain?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "What is the ground now?",
+    "u": "",
+    "how": "",
+    "of": [
+     "low and natural",
+     "drained or filled",
+     "built over"
+    ]
+   }
+  ],
+  "safe": "pad-14"
+ }
+]
