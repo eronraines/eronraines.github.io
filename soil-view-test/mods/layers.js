@@ -23,7 +23,7 @@
   const fitter = () => app.landReady();      // the app loads the topo work once for everyone
 
   // ---- the survey: the largest soil of each map unit ----
-  const COLS = ['claytotal', 'sandtotal', 'silttotal', 'sandvf', 'dbthirdbar', 'lep', 'pi', 'om', 'ph1to1h2o', 'cec7', 'ksat', 'awc'];
+  const COLS = ['claytotal', 'sandtotal', 'silttotal', 'sandvf', 'dbthirdbar', 'lep', 'pi', 'om', 'ph1to1h2o', 'cec7', 'ecec', 'ksat', 'awc'];
   async function sda(q) { const r = await fetch('https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest', { method: 'POST', body: JSON.stringify({ format: 'JSON+COLUMNNAME', query: q }) }); if (!r.ok) throw new Error('The USDA soil survey did not answer. Try again.'); const t = (await r.json()).Table || []; return t.slice(1).map(x => Object.fromEntries(t[0].map((k, i) => [k, x[i]]))); }
   async function survey() {                 // stored for the teaching sites; elsewhere asked by map unit symbol, never by position
     const S = app.S, need = S.mus.filter(m => m.area && m.sym && !soils[m.area + '|' + m.sym]); if (!need.length) return;
@@ -75,7 +75,7 @@
       if (r) { const C = r.coarse, cellOf = i => { const [a, b] = C.at((i % G) * 5 - 1197.5, Math.floor(i / G) * 5 - 1197.5); return Math.round(b) * C.w + Math.round(a); }; return numeric(l, only(r.v, C.val, cellOf), i => range(l, C.lo[cellOf(i)], C.hi[cellOf(i)])); }
       if (!l.sv) throw missing('This map is stored for the Memphis area only.'); l = { ...l, ty: 'surv', id: l.sv, swap: 1 };
     }
-    if (l.ty === 'surv') { await survey(); const cm = DEPTHS[d][2], at = S.mus.map(m => surveyAt(m, l.id, cm)), o = numeric(l, perUnit(m => { const r = surveyAt(m, l.id, cm); return r ? r[0] : NaN; }), i => { const r = at[S.polys[S.id[i] - 1][0]]; return r ? range(l, r[1], r[2]) : ''; }); o.swap = l.swap; return o; }
+    if (l.ty === 'surv') { await survey(); const cm = DEPTHS[d][2], at = S.mus.map(m => surveyAt(m, l.id, cm)), o = numeric(l, perUnit(m => { const r = surveyAt(m, l.id, cm); return r ? r[0] : NaN; }), i => { const r = at[S.polys[S.id[i] - 1][0]]; return r ? range(l, r[1], r[2]) : ''; }); o.swap = l.swap; if (l.id === 'cec7') { const was = o.at, eff = S.mus.map(m => surveyAt(m, 'ecec', cm)); o.at = i => { const p = S.id[i], k = p && S.polys[p - 1][0], r = p && eff[k]; return r && r[0] === r[0] && !(at[k] && at[k][0] === at[k][0]) ? `Effective CEC ${r[0].toFixed(1)} meq/100 g${range(l, r[1], r[2])}` : was(i); }; } return o; }
     if (l.ty === 'sunit') { await survey(); return numeric(l, perUnit(m => { const o = soilOf(m); return o ? num(o.u[l.id]) : NaN; })); }
     if (l.ty === 'sclass') {
       await survey(); const val = m => { const o = soilOf(m); return o && (l.id in o.u ? o.u[l.id] : o.c && o.c[l.id]) || ''; }, ORD = ['None', 'Negligible', 'Very rare', 'Rare', 'Very low', 'Low', 'Occasional', 'Moderate', 'Medium', 'Frequent', 'High', 'Very high', 'Very frequent'], names = [...new Set(S.mus.map(val).filter(Boolean))].sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b) || a.localeCompare(b)), tax = l.id === 'taxsubgrp';

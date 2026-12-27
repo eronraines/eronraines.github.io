@@ -77,7 +77,7 @@ function skyOf(P, low = 1) {
   return out;
 }
 // The crown of the marked tree in the joined picture. t: { el0 foot, lean: angle right for each degree up }. Works on small cells, so that a bare crown counts as one body.
-const DIP = [.03, .1];
+const DIP = [.03, .1], PAIR = [4.79, 1, 10.71, -5.77];
 function crownOf(P, S, foot, trunk) {
   const { w, h, st } = P, cs = Math.max(2, Math.round(.6 / st)), cw = Math.floor(w / cs), ch = Math.floor(h / cs), D = new Float32Array(cw * ch).fill(-1);
   for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let n = 0, t = 0; for (let y = 0; y < cs; y++) for (let x = 0; x < cs; x++) { const v = S[(j * cs + y) * w + i * cs + x]; if (v) { n++; t += v === 2; } } if (n > cs * cs * .5) D[j * cw + i] = t / n; }
@@ -99,19 +99,26 @@ function crownOf(P, S, foot, trunk) {
   const dip = (s, end) => { let pk = 0, lo = 0, li = i0, b = 0, at = i0; for (let i = i0; any(i) && (end - i) * s >= 0; i += s) { const m = mass[i]; if (Math.min(pk, m) - lo > b) { b = Math.min(pk, m) - lo; at = li; } if (m > pk) { pk = m; lo = m; li = i; } else if (m < lo) { lo = m; li = i; } } return { deep: pk ? b / pk : 0, at }; };
   const walk = s => { let M = H[hi], low = M, li = hi, i = hi, stop = 0; for (i = hi + s; any(i); i += s) { const t = H[i]; if (t > M && low > .75 * M) { M = t; low = t; li = i; continue; } if (t < low) { low = t; li = i; } if (low < .72 * M && t > low + .16 * M && t > 1.25 * low) { stop = 1; break; } }
     let end = stop ? li : i - s, touch = false; const th = thin(s); if (th != null && (end - th) * s > 0) { end = th; stop = 1; touch = H[th] > .4 * M; }
-    const tail = []; for (let k = 0; k < Math.max(3, Math.round(wide * 2)); k++) { const q = end - s * k; if ((q - hi) * s > 0) tail.push(H[q]); } tail.sort((a, b) => a - b); const back = tail.length ? tail[tail.length >> 1] : low, bk8 = tail.length ? tail[Math.floor(tail.length * .85)] : low;
-    let e = end; const lim = stop ? (low < .4 * M ? low + .08 * M : 0) : back < .4 * M ? Math.max(bk8 + .05 * M, back + .08 * M) : 0; while ((e - hi) * s > 0 && H[e] < lim) e -= s;
+    const tail = []; for (let k = 0, m = Math.max(3, Math.round(wide * 2)); (end - s * k - hi) * s > 0 && tail.length < m && k < 4 * m; k++) if (H[end - s * k] > 0) tail.push(H[end - s * k]);      // a column where only sky was photographed says nothing about how high the trees behind stand
+    tail.sort((a, b) => a - b); const flat = tail.filter(v => v < .4 * M), far = flat.length > 2 ? flat : tail, back = far.length ? far[far.length >> 1] : low, bk8 = far.length ? far[Math.floor(far.length * .85)] : low;      // columns of the crown itself do not count as the trees behind
+    let e = end; const lim = stop ? (low < .4 * M ? low + .08 * M : 0) : back < .4 * M ? Math.max(bk8 + .05 * M, back + .08 * M) : 0; { let far = hi; for (let i = hi, g = 0; (e - i) * s >= 0 && g <= wide; i += s) { if (H[i] >= lim) { far = i; g = 0; } else g++; } e = far; }      // outward from the crown to the first wide gap: a tree behind that just tops the line is not part of it
     const two = dip(s, e); if (two.deep > DIP[1]) return { i: two.at, lim: 0, back: back / M, stop: 1, touch: true, cut: false }; if (two.deep > DIP[0]) touch = true;
     return { i: e, lim, back: back / M, stop, touch, cut: !stop && back >= .4 * M }; };
   const L = walk(-1), R = walk(1); let ap = L.i; for (let i = L.i; i <= R.i; i++) if (top[i] > top[ap]) ap = i;
   // branches that reach the edge of what was seen, in 3 rows or more, go on outside the picture
   for (const [q, s] of [[L, -1], [R, 1]]) { if (q.stop || q.cut) continue; const low = Math.max(foot.e + 6, Math.atan(q.lim + Math.tan(foot.e * RAD)) / RAD); let n = 0; for (let j = cy(top[ap]); j < ch && el(j) > low; j++) { let i = s < 0 ? 0 : cw - 1; while (i !== hi && D[j * cw + i] < 0) i -= s; for (let k = 0; k < 2; k++) if (B[j * cw + i - s * k] && D[j * cw + i - s * k] > .25) { n++; break; } } if (n >= 3) q.cut = true; }
   // the exact top, from the picture itself: the highest place where a twig shows in its joined cell
-  let te = top[ap]; { let y1 = 1e9; for (let i = Math.max(L.i, ap - 3); i <= Math.min(R.i, ap + 3); i++) for (let j = 0; j < ch; j++) if (B[j * cw + i]) { for (let y = j * cs; y < (j + 1) * cs; y++) { let n = 0; for (let x = i * cs; x < (i + 1) * cs; x++) n += S[y * w + x] === 2; if (n > 0) { y1 = Math.min(y1, y); break; } } break; } if (y1 < 1e9) te = P.el(y1); }
+  let te = top[ap]; { let y1 = 1e9; for (let i = Math.max(L.stop ? L.i : 0, ap - 3); i <= Math.min(R.stop ? R.i : cw - 1, ap + 3); i++) for (let j = 0; j < ch; j++) if (B[j * cw + i]) { for (let y = j * cs; y < (j + 1) * cs; y++) { let n = 0; for (let x = i * cs; x < (i + 1) * cs; x++) n += S[y * w + x] === 2; if (n > 0) { y1 = Math.min(y1, y); break; } } break; } if (y1 < 1e9) te = P.el(y1); }
   let sky = 0, n = 0; for (let i = Math.max(0, ap - 6); i <= Math.min(cw - 1, ap + 6); i++) { n++; const j = cy(te) - 3; if (j >= 0 && at(i, j) >= 0) sky++; }
   // the exact sides too: the outermost leaf or twig in the outermost column that holds a joined cell. The smoothed skyline runs up to two columns past it
   const side = ({ i, lim }, s) => { while (i !== ap && !(top[i] > -90 && up(top[i]) >= lim)) i -= s; let b = null; const low = Math.atan(lim + Math.tan(foot.e * RAD)) / RAD; for (let j = cy(te); j < ch && el(j) > low; j++) if (B[j * cw + i]) for (let y = j * cs; y < (j + 1) * cs; y++) for (let x = i * cs; x < (i + 1) * cs; x++) if (S[y * w + x] === 2 && (b == null || (x - b) * s > 0)) b = x; return b == null ? az(i) + s * cs * st / 2 : P.az(b + (s > 0 ? 1 : 0)); };
-  return { L, R, ap, te, tops: n && sky / n > .5, l: side(L, -1), r: side(R, 1), ta: az(ap), D, B, cw, ch, cs, top, sm, cx, cy, az, el, seen };
+  // A neighbour whose crown hides the join: its own trunk shows below, or one side reaches much further than the other, or very far for the height. The weights were fitted on 136 scanned trees, alone and with a second one beside them (tests/tree/crown/fit.py); above 0 the wider side is not clear.
+  const l = side(L, -1), r = side(R, 1), tall = up(te), cell = cs * st * RAD / tall, row = f => cy(Math.atan(f * tall + Math.tan(foot.e * RAD)) / RAD), on = (i, j) => at(i, j) > ON, post = (s, end) => {
+    const y0 = row(.32), y1 = row(.18), n = y1 - y0 + 1, g = Math.max(3, Math.round(.05 / cell)); let best = 0; for (let i = i0 + s * Math.round(.06 / cell); i >= 0 && i < cw && (end - i) * s >= 0; i += s) {
+      let f = 0, c = 0; for (let j = y0; j <= y1; j++) { f += on(i - 1, j) || on(i, j) || on(i + 1, j); let a = 0, b = 0; for (let k = 2; k <= g + 1; k++) { a += !on(i + k, j); b += !on(i - k, j); } c += Math.min(a, b) / g; } if (f / n > .75) best = Math.max(best, f / n * Math.min(1, c / n)); } return best; };
+  const wl = Math.abs(Math.sin(l * RAD)), wr = Math.abs(Math.sin(r * RAD)), pl = post(-1, L.i), pr = post(1, R.i), pair = PAIR[0] * Math.max(pl, pr) + PAIR[1] * Math.log(Math.min(9, Math.max(wl / Math.max(.01, wr), wr / Math.max(.01, wl)))) + PAIR[2] * Math.max(wl, wr) / tall + PAIR[3];
+  if (pair > 0 && !L.touch && !R.touch) (Math.abs(pl - pr) > .2 ? pl > pr : wl > wr) ? L.touch = true : R.touch = true;
+  return { L, R, ap, te, tops: n && sky / n > .5, l, r, pair, ta: az(ap), D, B, cw, ch, cs, top, sm, cx, cy, az, el, seen };
 }
 const grayOf = P => { const g = new Float32Array(P.w * P.h); for (let i = 0; i < g.length; i++) g[i] = P.d[4 * i + 3] ? P.d[4 * i] * .3 + P.d[4 * i + 1] * .59 + P.d[4 * i + 2] * .11 : NaN; return g; };
 const look = q => [Math.atan2(q.F[0], q.F[1]) / RAD, Math.asin(clamp(q.F[2], -1, 1)) / RAD];
