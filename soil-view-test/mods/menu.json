@@ -6,26 +6,21 @@
    "icon": "line.3.horizontal.decrease",
    "rows": [
     {
-     "name": "Survey an area",
-     "mean": "Walk it until its topo is steady",
-     "own": "survey"
-    },
-    {
-     "name": "Topographic lines",
-     "mean": "How far they show, and how fast they fade",
-     "own": "lines"
-    },
-    {
-     "name": "Fit to the ground",
-     "mean": "Set the lines on the land you see",
+     "name": "Lines on the land",
+     "mean": "Show them, and fit them to the ground",
      "rows": [
+      {
+       "name": "Topographic lines",
+       "mean": "How far they show, and how fast they fade",
+       "own": "lines"
+      },
       {
        "name": "Walk to line up",
        "mean": "The camera fits the lines as you walk",
        "own": "line"
       },
       {
-       "name": "Set by hand",
+       "name": "Move by hand",
        "mean": "Move and turn the lines with your fingers",
        "own": "hand"
       },
@@ -41,13 +36,23 @@
      ]
     },
     {
-     "name": "Scans and relief maps",
-     "mean": "One feature, a distance, slope and aspect",
+     "name": "Measure the ground",
+     "mean": "Survey, scan, distance, compare",
      "rows": [
+      {
+       "name": "Survey an area",
+       "mean": "Walk it until its topo is steady",
+       "own": "survey"
+      },
       {
        "name": "Scan one feature",
        "mean": "A ditch, pit or mound, for its shape today",
        "own": "scan"
+      },
+      {
+       "name": "Distance",
+       "mean": "Between two points",
+       "own": "span"
       },
       {
        "name": "Compare scans",
@@ -57,21 +62,43 @@
         "Scans and relief maps",
         "Compare scans"
        ]
-      },
-      {
-       "name": "Distance",
-       "mean": "Between two points",
-       "own": "span"
-      },
-      {
-       "name": "Relief maps",
-       "mean": "Height, slope, aspect and curvature",
-       "page": "topo",
-       "path": [
-        "Scans and relief maps",
-        "Relief maps"
-       ]
       }
+     ]
+    },
+    {
+     "name": "Cross section",
+     "mean": "See between two points",
+     "rows": [
+      {
+       "name": "Cross section",
+       "mean": "Pick two points, and see between them",
+       "page": "land",
+       "path": [
+        "Landforms",
+        "Cross section"
+       ]
+      },
+      {
+       "name": "Slope transect",
+       "mean": "Walk down a slope and mark the soils",
+       "page": "transect",
+       "path": []
+      },
+      {
+       "name": "Slope budget",
+       "mean": "Loss, gain or only a move",
+       "page": "slopebudget",
+       "path": []
+      }
+     ]
+    },
+    {
+     "name": "Relief maps",
+     "mean": "Height, slope, aspect and curvature",
+     "page": "topo",
+     "path": [
+      "Scans and relief maps",
+      "Relief maps"
      ]
     }
    ]
@@ -80,6 +107,15 @@
    "name": "Geomorphology",
    "icon": "mountain.2",
    "rows": [
+    {
+     "name": "Source and sink",
+     "mean": "Where soil leaves, and where it settles",
+     "page": "land",
+     "path": [
+      "Erosion",
+      "Source and sink"
+     ]
+    },
     {
      "name": "Landforms",
      "mean": "Hillslopes, gullies, ditches and mounds",
@@ -99,15 +135,6 @@
        "own": "gully"
       },
       {
-       "name": "Cross section",
-       "mean": "Pick two points, and see between them",
-       "page": "land",
-       "path": [
-        "Landforms",
-        "Cross section"
-       ]
-      },
-      {
        "name": "Name a feature",
        "mean": "Check what you see, step by step",
        "page": "land",
@@ -115,12 +142,18 @@
         "Landforms",
         "Name a feature"
        ]
+      },
+      {
+       "name": "Flood layers",
+       "mean": "Laid down, then changed",
+       "page": "floodlayers",
+       "path": []
       }
      ]
     },
     {
      "name": "Erosion",
-     "mean": "Where soil is lost, and where it goes",
+     "mean": "Soil lost from slopes and gullies",
      "rows": [
       {
        "name": "Sheet and rill erosion",
@@ -129,15 +162,6 @@
        "path": [
         "Erosion",
         "Sheet and rill erosion"
-       ]
-      },
-      {
-       "name": "Source and sink",
-       "mean": "Where soil leaves, and where it settles",
-       "page": "land",
-       "path": [
-        "Erosion",
-        "Source and sink"
        ]
       },
       {
@@ -156,6 +180,15 @@
        "path": [
         "Erosion",
         "Slow a gully"
+       ]
+      },
+      {
+       "name": "Erosion and land use maps",
+       "mean": "Erosion, creep, land cover and crops",
+       "page": "land",
+       "path": [
+        "Change over time",
+        "Erosion and land use maps"
        ]
       }
      ]
@@ -192,42 +225,10 @@
        ]
       },
       {
-       "name": "Erosion and land use maps",
-       "mean": "Erosion, creep, land cover and crops",
-       "page": "land",
-       "path": [
-        "Change over time",
-        "Erosion and land use maps"
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Tree throw",
-     "mean": "Fallen trees, and the soil they move",
-     "rows": [
-      {
-       "name": "Will this tree tip?",
-       "mean": "Measure a tree, then see the gust that would tip it",
-       "own": "tree"
-      },
-      {
-       "name": "A tree that fell",
-       "mean": "The wind that did it, and the soil it moved",
-       "page": "land",
-       "path": [
-        "Tree throw",
-        "A tree that fell"
-       ]
-      },
-      {
-       "name": "Pit and mound",
-       "mean": "How they wear down in 25 years",
-       "page": "land",
-       "path": [
-        "Tree throw",
-        "Pit and mound"
-       ]
+       "name": "Switch the cover",
+       "mean": "Two land covers, same year",
+       "page": "covers",
+       "path": []
       }
      ]
     }
@@ -238,8 +239,17 @@
    "icon": "square.3.layers.3d",
    "rows": [
     {
+     "name": "Soil slice",
+     "mean": "Cut the ground open: horizons, parent material",
+     "page": "soil",
+     "path": [
+      "Soil profile",
+      "Profile here"
+     ]
+    },
+    {
      "name": "Soil here",
-     "mean": "Its horizons, its name and how wet it gets",
+     "mean": "Its name, before and after you auger",
      "rows": [
       {
        "name": "Mapped soil",
@@ -269,52 +279,18 @@
        ]
       },
       {
-       "name": "Soil wetness",
-       "mean": "After rain, as it dries, and in floods",
+       "name": "Soil maps",
+       "mean": "Texture, chemistry, water and parent material",
        "page": "soil",
        "path": [
-        "Soil here",
-        "Soil wetness"
+        "Soil maps"
        ]
-      }
-     ]
-    },
-    {
-     "name": "Soil profile",
-     "mean": "Horizons, parent material and drill holes",
-     "rows": [
-      {
-       "name": "Profile here",
-       "mean": "Horizons, parent material and drill holes",
-       "page": "soil",
-       "path": [
-        "Soil profile",
-        "Profile here"
-       ]
-      },
-      {
-       "name": "Compare two profiles",
-       "mean": "Two soils side by side",
-       "page": "compare",
-       "path": []
-      },
-      {
-       "name": "Through the year",
-       "mean": "Water, air and heat by month",
-       "page": "yearsoil",
-       "path": []
-      },
-      {
-       "name": "How it formed",
-       "mean": "Change one factor, see the soil",
-       "page": "formed",
-       "path": []
       }
      ]
     },
     {
      "name": "Describe a sample",
-     "mean": "Color, horizons, texture and consistence",
+     "mean": "Color, texture, depth, water",
      "rows": [
       {
        "name": "Color and horizons",
@@ -352,11 +328,36 @@
      ]
     },
     {
-     "name": "Soil maps",
-     "mean": "Texture, chemistry, water and parent material",
-     "page": "soil",
-     "path": [
-      "Soil maps"
+     "name": "Water and time",
+     "mean": "How wet it gets, and how it formed",
+     "rows": [
+      {
+       "name": "Soil wetness",
+       "mean": "After rain, as it dries, and in floods",
+       "page": "soil",
+       "path": [
+        "Soil here",
+        "Soil wetness"
+       ]
+      },
+      {
+       "name": "Where the water goes",
+       "mean": "Draw it, then compare",
+       "page": "waterways",
+       "path": []
+      },
+      {
+       "name": "Through the year",
+       "mean": "Water, air and heat by month",
+       "page": "yearsoil",
+       "path": []
+      },
+      {
+       "name": "How it formed",
+       "mean": "Change one factor, see the soil",
+       "page": "formed",
+       "path": []
+      }
      ]
     }
    ]
@@ -366,13 +367,42 @@
    "icon": "leaf",
    "rows": [
     {
-     "name": "Tree",
-     "mean": "Height, trunk, crown and lean, by camera",
-     "own": "tree"
+     "name": "Trees and tree throw",
+     "mean": "Measure one, tip it, or read a fallen one",
+     "rows": [
+      {
+       "name": "Measure a tree",
+       "mean": "Height, trunk, crown and lean, by camera",
+       "own": "tree"
+      },
+      {
+       "name": "Will this tree tip?",
+       "mean": "Measure it, then see the gust that would tip it",
+       "own": "tree"
+      },
+      {
+       "name": "A tree that fell",
+       "mean": "The wind that did it, and the soil it moved",
+       "page": "land",
+       "path": [
+        "Tree throw",
+        "A tree that fell"
+       ]
+      },
+      {
+       "name": "Pit and mound",
+       "mean": "Depth and height from the old ground level",
+       "page": "land",
+       "path": [
+        "Tree throw",
+        "Pit and mound"
+       ]
+      }
+     ]
     },
     {
-     "name": "Plants",
-     "mean": "Name one, and see its roots and water use",
+     "name": "Plants and sunlight",
+     "mean": "Names, roots, water use and light",
      "rows": [
       {
        "name": "Name a plant",
@@ -393,6 +423,15 @@
        ]
       },
       {
+       "name": "Sunlight and soil life",
+       "mean": "Light, drying and activity, by month",
+       "page": "eco",
+       "path": [
+        "Litter and sunlight",
+        "Sunlight and soil life"
+       ]
+      },
+      {
        "name": "Vegetation maps",
        "mean": "Forest, canopy, greenness and heat",
        "page": "eco",
@@ -404,8 +443,8 @@
      ]
     },
     {
-     "name": "Litter and sunlight",
-     "mean": "Leaf litter, light, drying and soil life",
+     "name": "Leaf litter",
+     "mean": "On the ground, in piles, and from a lawn",
      "rows": [
       {
        "name": "Litter on the ground",
@@ -435,19 +474,16 @@
        ]
       },
       {
-       "name": "Sunlight and soil life",
-       "mean": "Light, drying and activity, by month",
-       "page": "eco",
-       "path": [
-        "Litter and sunlight",
-        "Sunlight and soil life"
-       ]
+       "name": "Forest and lawn",
+       "mean": "Litter, A horizon and mixing",
+       "page": "forestlawn",
+       "path": []
       }
      ]
     },
     {
-     "name": "Bioturbation",
-     "mean": "Animals that dig, and the soil they move",
+     "name": "Digging animals",
+     "mean": "Who dug it, and the soil they move",
      "rows": [
       {
        "name": "Identify the animal",
@@ -475,12 +511,6 @@
         "Bioturbation",
         "Bioturbation over time"
        ]
-      },
-      {
-       "name": "Forest and lawn",
-       "mean": "Litter, A horizon and mixing",
-       "page": "forestlawn",
-       "path": []
       }
      ]
     }
@@ -519,6 +549,36 @@
    ]
   },
   {
+   "name": "Practice",
+   "mean": "Predict first, then look",
+   "rows": [
+    {
+     "name": "Predict and test",
+     "mean": "Write it down first, then look",
+     "page": "predict",
+     "path": []
+    },
+    {
+     "name": "Practice samples",
+     "mean": "Describe a sample on the screen",
+     "page": "practice",
+     "path": []
+    },
+    {
+     "name": "Compare in the field",
+     "mean": "Two spots, your notes side by side",
+     "page": "fieldcompare",
+     "path": []
+    },
+    {
+     "name": "Compare two profiles",
+     "mean": "Two soils side by side",
+     "page": "compare",
+     "path": []
+    }
+   ]
+  },
+  {
    "name": "Save or restart",
    "mean": "A picture, no signal, or a problem",
    "rows": [
@@ -545,14 +605,20 @@
    ]
   },
   {
-   "name": "What the lines show",
-   "mean": "Their colors, and where the heights come from",
-   "own": "about"
-  },
-  {
    "name": "Settings",
-   "mean": "Personal link and soil page",
-   "own": "more"
+   "mean": "Personal link, soil page, what the lines show",
+   "rows": [
+    {
+     "name": "What the lines show",
+     "mean": "Their colors, and where the heights come from",
+     "own": "about"
+    },
+    {
+     "name": "Settings",
+     "mean": "Personal link and soil page",
+     "own": "more"
+    }
+   ]
   }
  ]
 }
