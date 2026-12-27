@@ -1437,13 +1437,23 @@
   "sd": 10,
   "sure": "check",
   "soil": "Filled land, silty (Udorthent, silty) (Fs)",
-  "say": "The soil map says filled land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain.",
+  "say": "The soil map says filled land. The ground height has not changed by more than about 2 m since the 1960s map, so some natural soil may remain. A USGS geologic map also shows fill here.",
   "yes": "Layers in natural order mean a real soil survives, and the map can name it.",
   "no": "Mixed lumps or rubble mean the map holds.",
   "go": "Gaisman Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Use an auger only when your instructor says so.",
   "dig": "auger",
   "look_only": false,
-  "m": [],
+  "m": [
+   {
+    "k": "geol",
+    "t": "Mapped as fill",
+    "u": "",
+    "v": null,
+    "on": "2004",
+    "by": "Field and air photo mapping; lines are good to 50 to 200 m",
+    "src": "USGS surficial geologic map of the Northeast Memphis quadrangle, SIM 2839, https://pubs.usgs.gov/sim/2004/2839/"
+   }
+  ],
   "ask": [
    {
     "k": "layers",
@@ -2004,7 +2014,7 @@
   "sd": 10,
   "sure": "check",
   "soil": "Grenada silt loam, 2 to 5 percent slopes (GaB)",
-  "say": "Drill logs suggest only about 1.4 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m.",
+  "say": "Drill logs suggest only about 1.4 m of loess here, with gravel or sand below. The estimate is typically off by about 3 m. A USGS geologic map shows an old river terrace here: sand under a cap of loess.",
   "yes": "Rounded gravel or sand on the slope or in the creek bed means the loess is thin or gone.",
   "no": "Only silt means the loess is thicker than the logs suggest.",
   "go": "Shelby Farms, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Do not dig.",
@@ -2021,6 +2031,15 @@
     "src": "course-dev/parent-material-exposure/README.md",
     "lo": 0,
     "hi": 7.4
+   },
+   {
+    "k": "geol",
+    "t": "Mapped as river terrace",
+    "u": "",
+    "v": null,
+    "on": "2004",
+    "by": "Field and air photo mapping; lines are good to 50 to 200 m",
+    "src": "USGS surficial geologic map of the Ellendale quadrangle, SIM 2836, https://pubs.usgs.gov/sim/2004/2836/"
    }
   ],
   "ask": [
@@ -3730,5 +3749,127 @@
    }
   ],
   "safe": "pad-14"
+ },
+ {
+  "id": "rc-made-ground-10",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Yale Road Park lawn",
+  "at": [
+   35.21708,
+   -89.85701
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "A USGS geologic map shows fill here. The soil map shows natural soil. The two maps cannot both be right.",
+  "yes": "Mixed lumps, rubble or gravel in the top 1 to 2 m mean fill. The soil map needs a new unit.",
+  "no": "Soil layers in natural order mean the geologic map is wrong here.",
+  "go": "Yale Rd Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "fill_m",
+    "t": "Usual thickness of fill on this map",
+    "u": "m",
+    "v": null,
+    "lo": 1,
+    "hi": 2,
+    "on": "2004",
+    "by": "Field and air photo mapping; lines are good to 50 to 200 m",
+    "src": "USGS surficial geologic map of the Ellendale quadrangle, SIM 2836, https://pubs.usgs.gov/sim/2004/2836/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-43"
+ },
+ {
+  "id": "rc-made-ground-11",
+  "k": "ground people raised or lowered",
+  "kind": "made-ground",
+  "n": "Lowrance Road Park lawn",
+  "at": [
+   35.03917,
+   -89.8047
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes (GaB)",
+  "say": "A USGS geologic map shows fill here. The soil map shows natural soil. The two maps cannot both be right.",
+  "yes": "Mixed lumps, rubble or gravel in the top 1 to 2 m mean fill. The soil map needs a new unit.",
+  "no": "Soil layers in natural order mean the geologic map is wrong here.",
+  "go": "Lowrance Road Park, a public park. This point is within 30 m of a mapped path. Nobody has walked it yet. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "fill_m",
+    "t": "Usual thickness of fill on this map",
+    "u": "m",
+    "v": null,
+    "lo": 1,
+    "hi": 2,
+    "on": "2004",
+    "by": "Field and air photo mapping; lines are good to 50 to 200 m",
+    "src": "USGS surficial geologic map of the Germantown quadrangle, SIM 2837, https://pubs.usgs.gov/sim/2004/2837/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "made",
+    "tool": "pick",
+    "t": "What does the ground look like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ]
+   },
+   {
+    "k": "rubble",
+    "tool": "seen",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mix_cm",
+    "tool": "number",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "pad-297"
  }
 ]

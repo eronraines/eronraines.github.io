@@ -1,0 +1,2133 @@
+[
+ {
+  "id": "rr-flood-trees-1",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "Mineral Slough boardwalk",
+  "at": [
+   35.02819,
+   -89.27318
+  ],
+  "sd": 25,
+  "sure": "likely",
+  "soil": "Rosebloom swamp (Sw), beside a Grenada silt loam slope (GbC3)",
+  "say": "The boardwalk runs along the foot of a low hill, beside a swamp. In 1991 the USGS dated buried tree roots at Yager Drive, upstream, and found about 1.8 mm of new mud a year. The 2025 flood stood roughly 2 m deep on the low side and did not reach the higher ground.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "Ghost River State Natural Area. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Daylight only. Hunted in season: check the dates first. In March 2025 a group sought money to repair the east end of the boardwalk. We do not know its state now.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "mud_mm",
+    "t": "Mud build-up on the Wolf River flood plain at Yager Drive, average of 212 trees",
+    "u": "mm per year",
+    "v": 1.8,
+    "on": "1991",
+    "by": "Depth of buried roots divided by tree age",
+    "src": "USGS report 91-4106 (Bazemore, Hupp and Diehl 1991), https://pubs.usgs.gov/wri/wrir91-4106/pdf/wrir_91-4106_a.pdf"
+   },
+   {
+    "k": "flood_m",
+    "t": "Depth of the highest 2025 flood, on the low side, if the river were level from the gauge 2.5 km upstream",
+    "u": "m",
+    "v": 2.0,
+    "on": "2025",
+    "by": "River gauge and lidar",
+    "src": "USGS river gauge 07030392, https://waterservices.usgs.gov; USGS lidar, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-6"
+ },
+ {
+  "id": "rr-flood-trees-2",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "William B. Clark boardwalk",
+  "at": [
+   35.05654,
+   -89.53781
+  ],
+  "sd": 25,
+  "sure": "likely",
+  "soil": "Swamp (Rosebloom, ponded) (Sw)",
+  "say": "The boardwalk crosses a swamp beside the Wolf River. A river gauge stands at the bridge 400 m away, so you can compare stains on trees with measured floods.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "William B. Clark State Natural Area. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "flood_m",
+    "t": "Depth of the highest 2025 flood on the flood plain north of the bridge",
+    "u": "m",
+    "v": null,
+    "on": "2025",
+    "by": "River gauge and lidar; the two height systems differ slightly",
+    "src": "USGS river gauge 07030500, https://waterservices.usgs.gov; USGS lidar, https://www.usgs.gov/3d-elevation-program",
+    "lo": 1.6,
+    "hi": 2.5
+   }
+  ],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-12"
+ },
+ {
+  "id": "rr-flood-trees-3",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "Shelby Forest bluff foot",
+  "at": [
+   35.34009,
+   -90.0564
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Adler silt loam, 0 to 2 percent slopes, occasionally flooded (Ad)",
+  "say": "The trail follows the flat at the foot of the bluff. Water and soil come here from the river and from the slope.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "Meeman-Shelby Forest State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Hunters use it on Monday, Wednesday and Saturday in season: go on another day.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-9"
+ },
+ {
+  "id": "rr-flood-trees-4",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "T.O. Fuller bottomland trail",
+  "at": [
+   35.06654,
+   -90.12581
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Convent silt loam (Cs)",
+  "say": "The trail crosses low river soil (Convent) below the bluff. Nobody has measured how much mud has built up.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "T.O. Fuller State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-10"
+ },
+ {
+  "id": "rr-flood-trees-5",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "Pinson nature trail flat",
+  "at": [
+   35.49044,
+   -88.68239
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Waverly silt loam, 0 to 2 percent slopes, frequently flooded, very long (Wa)",
+  "say": "The trail crosses the flat where a branching gully ends. Mud here comes from the gully and from the river.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "Pinson Mounds State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open 8 AM to 5 PM in winter, to 7 PM in summer.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-7"
+ },
+ {
+  "id": "rr-flood-trees-6",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "Germantown old channel woods",
+  "at": [
+   35.10826,
+   -89.78448
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief (Fm)",
+  "say": "These woods grow in an old Wolf River channel that was still water on the 1965 map. A river gauge stands about 2 km downstream.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "Germantown Greenway. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-93"
+ },
+ {
+  "id": "rr-flood-trees-7",
+  "k": "mud and flood marks on trees",
+  "kind": "flood-trees",
+  "n": "Fort Pillow valley floor",
+  "at": [
+   35.6389,
+   -89.84235
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Adler silt loam, 0 to 2 percent slopes, occasionally flooded (Ad)",
+  "say": "Steep gullies in thick loess drain onto this narrow valley floor. Mud may have buried the trees.",
+  "yes": "A straight trunk, with a stain high on the bark, means mud has built up and floods are deep.",
+  "no": "Roots that spread out at ground level mean little mud has built up since the tree sprouted.",
+  "go": "Fort Pillow State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open 8 AM to 5 PM in winter, to 7 PM in summer.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "flare",
+    "tool": "pick",
+    "t": "How does the trunk meet the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ]
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "girth_cm",
+    "tool": "number",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "drift",
+    "tool": "seen",
+    "t": "Is flood trash caught in the bushes?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-4"
+ },
+ {
+  "id": "rr-clay-cracks-1",
+  "k": "clay that shrinks and cracks",
+  "kind": "clay-cracks",
+  "n": "Big River Trail clay low",
+  "at": [
+   35.14442,
+   -90.0759
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Sharkey silty clay, frequently flooded (Sk)",
+  "say": "The trail crosses a low clay flat (Sharkey) near the Mississippi. It floods, then dries. This kind of clay shrinks as it dries.",
+  "yes": "Cracks 1 cm wide or more in late summer mean swelling clay, as the map says.",
+  "no": "No cracks after a dry month mean the clay is thin, or silt covers it.",
+  "go": "Big River Trail, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open sunrise to sunset. It closes in floods: check first.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "crack",
+    "t": "Cracks in Sharkey clay in most years",
+    "u": "cm wide",
+    "v": null,
+    "on": "",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SHARKEY.html",
+    "lo": 1,
+    "hi": 3
+   }
+  ],
+  "ask": [
+   {
+    "k": "now",
+    "tool": "pick",
+    "t": "What is the ground like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "cracked",
+     "dry, no cracks",
+     "wet"
+    ]
+   },
+   {
+    "k": "wide_cm",
+    "tool": "number",
+    "t": "Width of the widest crack",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth a tape goes in",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "reg-13"
+ },
+ {
+  "id": "rr-clay-cracks-2",
+  "k": "clay that shrinks and cracks",
+  "kind": "clay-cracks",
+  "n": "T.O. Fuller clay crossing",
+  "at": [
+   35.06707,
+   -90.12138
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Tunica silty clay (Tu)",
+  "say": "The map says Tunica clay where the Discovery Trail crosses the low ground. This kind of clay shrinks as it dries.",
+  "yes": "Cracks 1 cm wide or more in late summer mean swelling clay, as the map says.",
+  "no": "No cracks after a dry month mean the clay is thin, or silt covers it.",
+  "go": "T.O. Fuller State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "crack",
+    "t": "Cracks in Sharkey clay in most years",
+    "u": "cm wide",
+    "v": null,
+    "on": "",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SHARKEY.html",
+    "lo": 1,
+    "hi": 3
+   }
+  ],
+  "ask": [
+   {
+    "k": "now",
+    "tool": "pick",
+    "t": "What is the ground like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "cracked",
+     "dry, no cracks",
+     "wet"
+    ]
+   },
+   {
+    "k": "wide_cm",
+    "tool": "number",
+    "t": "Width of the widest crack",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth a tape goes in",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "reg-10"
+ },
+ {
+  "id": "rr-clay-cracks-3",
+  "k": "clay that shrinks and cracks",
+  "kind": "clay-cracks",
+  "n": "Wapanocca clay road",
+  "at": [
+   35.36835,
+   -90.23858
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Sharkey silty clay, 0 to 1 percent slopes, protected (ShA)",
+  "say": "The refuge road runs beside flat clay (Sharkey). This kind of clay shrinks as it dries.",
+  "yes": "Cracks 1 cm wide or more in late summer mean swelling clay, as the map says.",
+  "no": "No cracks after a dry month mean the clay is thin, or silt covers it.",
+  "go": "Wapanocca Wildlife Refuge, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Do not go from December 1 to February 29: part of the refuge is closed and we do not know if this place lies in it. It also closes on deer hunt days in November and January.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "crack",
+    "t": "Cracks in Sharkey clay in most years",
+    "u": "cm wide",
+    "v": null,
+    "on": "",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SHARKEY.html",
+    "lo": 1,
+    "hi": 3
+   }
+  ],
+  "ask": [
+   {
+    "k": "now",
+    "tool": "pick",
+    "t": "What is the ground like?",
+    "u": "",
+    "how": "",
+    "of": [
+     "cracked",
+     "dry, no cracks",
+     "wet"
+    ]
+   },
+   {
+    "k": "wide_cm",
+    "tool": "number",
+    "t": "Width of the widest crack",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "deep_cm",
+    "tool": "number",
+    "t": "Depth a tape goes in",
+    "u": "cm",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-1"
+ },
+ {
+  "id": "rr-river-sort-1",
+  "k": "what the river dropped here",
+  "kind": "river-sort",
+  "n": "Big River Trail sand bank",
+  "at": [
+   35.15389,
+   -90.07147
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Crevasse fine sand, frequently flooded (Cs)",
+  "say": "The map says loose sand (Crevasse) beside the river. Compare it with the clay low 1 km south. Stay on the trail and off the river bank.",
+  "yes": "Gritty soil on the ridge and sticky soil in the low spots show that fast water dropped sand and slow water dropped clay.",
+  "no": "The same feel in both places means a later flood covered them, or the map line is off.",
+  "go": "Big River Trail, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open sunrise to sunset. It closes in floods: check first.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "feel",
+    "tool": "pick",
+    "t": "Wet a pinch of soil. How does it feel?",
+    "u": "",
+    "how": "",
+    "of": [
+     "gritty",
+     "smooth",
+     "sticky"
+    ]
+   },
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you?",
+    "u": "",
+    "how": "",
+    "of": [
+     "on a ridge",
+     "on a flat",
+     "in a low spot"
+    ]
+   }
+  ],
+  "safe": "reg-13"
+ },
+ {
+  "id": "rr-river-sort-2",
+  "k": "what the river dropped here",
+  "kind": "river-sort",
+  "n": "Wapanocca sand ridge",
+  "at": [
+   35.35364,
+   -90.21519
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Beulah soils (Be)",
+  "say": "Lidar shows long low ridges here. The map says sandy soil (Beulah). Compare it with the clay flat by the refuge road.",
+  "yes": "Gritty soil on the ridge and sticky soil in the low spots show that fast water dropped sand and slow water dropped clay.",
+  "no": "The same feel in both places means a later flood covered them, or the map line is off.",
+  "go": "Wapanocca Wildlife Refuge, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Do not go from December 1 to February 29: part of the refuge is closed and we do not know if this place lies in it. It also closes on deer hunt days in November and January.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "feel",
+    "tool": "pick",
+    "t": "Wet a pinch of soil. How does it feel?",
+    "u": "",
+    "how": "",
+    "of": [
+     "gritty",
+     "smooth",
+     "sticky"
+    ]
+   },
+   {
+    "k": "land",
+    "tool": "pick",
+    "t": "Where are you?",
+    "u": "",
+    "how": "",
+    "of": [
+     "on a ridge",
+     "on a flat",
+     "in a low spot"
+    ]
+   }
+  ],
+  "safe": "ovt-1"
+ },
+ {
+  "id": "rr-slope-sun-1",
+  "k": "north and south slopes",
+  "kind": "slope-sun",
+  "n": "Woodland Trail north slope",
+  "at": [
+   35.34028,
+   -90.05173
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 30 to 65 percent slopes (MeG)",
+  "say": "This slope faces north. Its partner on the same trail faces south. Both have the same soil, steepness and height, so the sun is the main difference. Go in December to February.",
+  "yes": "A colder north slope with thicker leaves shows that the sun changes the soil.",
+  "no": "Equal readings mean the trees and the season hide the effect. Satellites see no difference in summer.",
+  "go": "Meeman-Shelby Forest State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Hunters use it on Monday, Wednesday and Saturday in season: go on another day.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope",
+    "u": "%",
+    "v": 26,
+    "on": "",
+    "by": "Lidar, 5 m cells",
+    "src": "USGS lidar, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "temp_c",
+    "tool": "number",
+    "t": "Soil temperature at 10 cm",
+    "u": "C",
+    "how": ""
+   },
+   {
+    "k": "leaf_cm",
+    "tool": "number",
+    "t": "Thickness of the leaf layer",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "moss",
+    "tool": "seen",
+    "t": "Is there moss on the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-9"
+ },
+ {
+  "id": "rr-slope-sun-2",
+  "k": "north and south slopes",
+  "kind": "slope-sun",
+  "n": "Woodland Trail south slope",
+  "at": [
+   35.34398,
+   -90.04156
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 30 to 65 percent slopes (MeG)",
+  "say": "This slope faces south. Its partner on the same trail faces north. Both have the same soil, steepness and height, so the sun is the main difference. Go in December to February.",
+  "yes": "A colder north slope with thicker leaves shows that the sun changes the soil.",
+  "no": "Equal readings mean the trees and the season hide the effect. Satellites see no difference in summer.",
+  "go": "Meeman-Shelby Forest State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Hunters use it on Monday, Wednesday and Saturday in season: go on another day.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "slope_pct",
+    "t": "Slope",
+    "u": "%",
+    "v": 27,
+    "on": "",
+    "by": "Lidar, 5 m cells",
+    "src": "USGS lidar, https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "temp_c",
+    "tool": "number",
+    "t": "Soil temperature at 10 cm",
+    "u": "C",
+    "how": ""
+   },
+   {
+    "k": "leaf_cm",
+    "tool": "number",
+    "t": "Thickness of the leaf layer",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "slope_deg",
+    "tool": "number",
+    "t": "Slope",
+    "u": "degrees",
+    "how": ""
+   },
+   {
+    "k": "moss",
+    "tool": "seen",
+    "t": "Is there moss on the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-9"
+ },
+ {
+  "id": "rr-hill-material-1",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Pioneer Springs Trail bluff",
+  "at": [
+   35.3332,
+   -90.05532
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 30 to 65 percent slopes (MeG)",
+  "say": "The trail drops down the river bluff through deep loess. Well logs near Memphis show loess up to about 21 m thick on the river bluffs, and as little as 1.2 m about 110 km east.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Meeman-Shelby Forest State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Hunters use it on Monday, Wednesday and Saturday in season: go on another day.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-9"
+ },
+ {
+  "id": "rr-hill-material-2",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "T.O. Fuller bluff ridge",
+  "at": [
+   35.05703,
+   -90.12882
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 30 to 65 percent slopes (MeG)",
+  "say": "The trail follows a narrow ridge between steep gullies. The map says loess more than 1.2 m thick.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "T.O. Fuller State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-10"
+ },
+ {
+  "id": "rr-hill-material-3",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Herb Parsons loess slope",
+  "at": [
+   35.13062,
+   -89.62098
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Loring silt loam, 2 to 5 percent slopes (LoB)",
+  "say": "The loess gets thinner away from the Mississippi. This is the middle of the line from Shelby Forest to Pinson.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Herb Parsons Lake. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-2"
+ },
+ {
+  "id": "rr-hill-material-4",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Wolf River forest sandy slope",
+  "at": [
+   35.14096,
+   -89.28584
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Lexington-Ruston complex, 12 to 30 percent slopes (Lexington-Smithdale) (LeF)",
+  "say": "The map says thin loess over sandy hills. Compare the trail bed here with Shelby Forest.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Wolf River State Forest. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Go on foot from a marked parking area. It is hunted in season: check the dates first.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-3"
+ },
+ {
+  "id": "rr-hill-material-5",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Pleasant Run sandy slope",
+  "at": [
+   35.27806,
+   -89.01637
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Smithdale and Lexington soils, 8 to 12 percent slopes, severely eroded (SeD3)",
+  "say": "The map says sandy hill soil (Smithdale) where the loess has worn off.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Pleasant Run Creek Park, Bolivar. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-4"
+ },
+ {
+  "id": "rr-hill-material-6",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Pinson earthworks trail slope",
+  "at": [
+   35.49421,
+   -88.6737
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Smithdale soils, 20 to 30 percent slopes (SmF)",
+  "say": "The map says sandy hill soil (Smithdale) cut by gullies. Stay on the trail: the mounds are protected.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Pinson Mounds State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open 8 AM to 5 PM in winter, to 7 PM in summer.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-5"
+ },
+ {
+  "id": "rr-hill-material-7",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "Lake Austell Trail gravel",
+  "at": [
+   35.15676,
+   -90.72039
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Gullied land, gravelly (Rb)",
+  "say": "The map says gravelly gullied land on this ridge, west of the Mississippi.",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Village Creek State Park, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Check the opening season first: parts can close for floods or wildlife.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-6"
+ },
+ {
+  "id": "rr-hill-material-8",
+  "k": "what the hill is made of",
+  "kind": "hill-material",
+  "n": "South Ridge Trail loess",
+  "at": [
+   35.16595,
+   -90.70202
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Loring silt loam, 3 to 8 percent slopes, west (LgC)",
+  "say": "The trail follows a sharp ridge. The map says loess with a dense layer (Loring).",
+  "yes": "Smooth silt means loess, the dust that wind laid down. White shells or pale lumps mean the loess still holds lime.",
+  "no": "Sand or rounded gravel means older river or sea deposits show, so the loess is thin or gone.",
+  "go": "Village Creek State Park, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Check the opening season first: parts can close for floods or wildlife.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "loess_m",
+    "t": "Loess in well logs, from about 110 km east of the bluffs to the bluffs",
+    "u": "m",
+    "v": null,
+    "lo": 1.2,
+    "hi": 21,
+    "on": "1993",
+    "by": "Well logs",
+    "src": "Parks 1993, https://scispace.com/papers/use-of-geophysical-sell-logs-to-determine-loess-thicknesses-zyaimdvfc3"
+   }
+  ],
+  "ask": [
+   {
+    "k": "seen",
+    "tool": "pick",
+    "t": "What shows in the trail bed or bare spots?",
+    "u": "",
+    "how": "",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ]
+   },
+   {
+    "k": "shells",
+    "tool": "seen",
+    "t": "Do you see small white snail shells?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "knots",
+    "tool": "seen",
+    "t": "Do you see hard pale lumps in the silt?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-11"
+ },
+ {
+  "id": "rr-old-gully-1",
+  "k": "old gully: still cutting?",
+  "kind": "old-gully",
+  "n": "Herb Parsons lakeside gullies",
+  "at": [
+   35.12944,
+   -89.62344
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Grenada-Gullied land complex, 8 to 12 percent slopes (GgD)",
+  "say": "The map says gullied farmland. Lidar shows a gully beside the trail, under the trees.",
+  "yes": "Leaves and plants on the floor mean the gully has healed.",
+  "no": "Bare walls, fallen soil or running water mean it still loses soil.",
+  "go": "Herb Parsons Lake. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "floor",
+    "tool": "pick",
+    "t": "What covers the gully floor?",
+    "u": "",
+    "how": "",
+    "of": [
+     "leaves and plants",
+     "bare soil",
+     "running water"
+    ]
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Do you see a fresh cut or fallen soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "deep_m",
+    "tool": "number",
+    "t": "Depth of the gully",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "wide_m",
+    "tool": "number",
+    "t": "Width at the top",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-2"
+ },
+ {
+  "id": "rr-old-gully-2",
+  "k": "old gully: still cutting?",
+  "kind": "old-gully",
+  "n": "Herb Parsons woods gully",
+  "at": [
+   35.14141,
+   -89.62098
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Grenada silt loam, 5 to 8 percent slopes, severely eroded (GaC3)",
+  "say": "Lidar shows one clear gully beside the trail, on soil mapped as badly eroded.",
+  "yes": "Leaves and plants on the floor mean the gully has healed.",
+  "no": "Bare walls, fallen soil or running water mean it still loses soil.",
+  "go": "Herb Parsons Lake. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "floor",
+    "tool": "pick",
+    "t": "What covers the gully floor?",
+    "u": "",
+    "how": "",
+    "of": [
+     "leaves and plants",
+     "bare soil",
+     "running water"
+    ]
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Do you see a fresh cut or fallen soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "deep_m",
+    "tool": "number",
+    "t": "Depth of the gully",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "wide_m",
+    "tool": "number",
+    "t": "Width at the top",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-2"
+ },
+ {
+  "id": "rr-old-gully-3",
+  "k": "old gully: still cutting?",
+  "kind": "old-gully",
+  "n": "Wolf River forest gullied hill",
+  "at": [
+   35.14214,
+   -89.27385
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Gullied land, silty (Gs)",
+  "say": "The map says gullied land. Lidar shows a gully beside the track, now under trees.",
+  "yes": "Leaves and plants on the floor mean the gully has healed.",
+  "no": "Bare walls, fallen soil or running water mean it still loses soil.",
+  "go": "Wolf River State Forest. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Go on foot from a marked parking area. It is hunted in season: check the dates first.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "floor",
+    "tool": "pick",
+    "t": "What covers the gully floor?",
+    "u": "",
+    "how": "",
+    "of": [
+     "leaves and plants",
+     "bare soil",
+     "running water"
+    ]
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Do you see a fresh cut or fallen soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "deep_m",
+    "tool": "number",
+    "t": "Depth of the gully",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "wide_m",
+    "tool": "number",
+    "t": "Width at the top",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-3"
+ },
+ {
+  "id": "rr-old-gully-4",
+  "k": "old gully: still cutting?",
+  "kind": "old-gully",
+  "n": "Fort Pillow loess gully",
+  "at": [
+   35.64399,
+   -89.83676
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Memphis silt loam, 20 to 40 percent slopes, northern phase (MeF)",
+  "say": "The trail runs above a sharp gully in thick loess. Look from the trail only.",
+  "yes": "Leaves and plants on the floor mean the gully has healed.",
+  "no": "Bare walls, fallen soil or running water mean it still loses soil.",
+  "go": "Fort Pillow State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Open 8 AM to 5 PM in winter, to 7 PM in summer.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "floor",
+    "tool": "pick",
+    "t": "What covers the gully floor?",
+    "u": "",
+    "how": "",
+    "of": [
+     "leaves and plants",
+     "bare soil",
+     "running water"
+    ]
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Do you see a fresh cut or fallen soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "deep_m",
+    "tool": "number",
+    "t": "Depth of the gully",
+    "u": "m",
+    "how": ""
+   },
+   {
+    "k": "wide_m",
+    "tool": "number",
+    "t": "Width at the top",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "reg-4"
+ },
+ {
+  "id": "rr-water-entry-1",
+  "k": "how fast water soaks in",
+  "kind": "water-entry",
+  "n": "Campus lawn, natural soil",
+  "at": [
+   35.12192,
+   -89.9361
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "The map says natural Memphis soil under this shaded lawn. Push the ring in, but do not dig.",
+  "yes": "Slow water and a wire that stops early mean packed soil. If graded land is slower, building work packed it.",
+  "no": "Equal times mean mowing and foot traffic matter more than the map unit.",
+  "go": "University of Memphis campus. Nobody has walked this place yet. No digging on campus.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "ring",
+    "t": "Water for one 2.5 cm layer in a 15 cm ring",
+    "u": "mL",
+    "v": 444,
+    "on": "",
+    "by": "USDA test kit",
+    "src": "USDA Soil Quality Test Kit Guide, https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2014/capandtradeprf14/5_nrcs142p2_051290.pdf"
+   }
+  ],
+  "ask": [
+   {
+    "k": "min",
+    "tool": "number",
+    "t": "Minutes for 444 mL of water in a 15 cm ring",
+    "u": "minutes",
+    "how": ""
+   },
+   {
+    "k": "rod_cm",
+    "tool": "number",
+    "t": "Depth a wire flag pushes in by hand",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "cover",
+    "tool": "pick",
+    "t": "What covers the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "grass",
+     "leaves",
+     "bare soil"
+    ]
+   }
+  ],
+  "safe": "reg-campus-1"
+ },
+ {
+  "id": "rr-root-flare-1",
+  "k": "soil added around trees",
+  "kind": "root-flare",
+  "n": "Campus trees, natural soil",
+  "at": [
+   35.12192,
+   -89.9361
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2 to 5 percent slopes, northern phase (MeB)",
+  "say": "The map says natural Memphis soil under this shaded lawn. Look at the base of old trees.",
+  "yes": "Trunks that go straight into the ground mean soil was added around the trees.",
+  "no": "Roots that spread at the surface mean the ground level has not risen.",
+  "go": "University of Memphis campus. Nobody has walked this place yet. No digging on campus.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "straight",
+    "tool": "number",
+    "t": "Of 10 old trees, how many go straight into the ground?",
+    "u": "trees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare above the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "reg-campus-1"
+ },
+ {
+  "id": "rr-water-entry-2",
+  "k": "how fast water soaks in",
+  "kind": "water-entry",
+  "n": "Campus lawn, graded soil",
+  "at": [
+   35.11803,
+   -89.93814
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty) (Gr)",
+  "say": "The map says graded land under this lawn. Compare it with the natural soil 450 m north. Push the ring in, but do not dig.",
+  "yes": "Slow water and a wire that stops early mean packed soil. If graded land is slower, building work packed it.",
+  "no": "Equal times mean mowing and foot traffic matter more than the map unit.",
+  "go": "University of Memphis campus. Nobody has walked this place yet. No digging on campus.",
+  "dig": "none",
+  "look_only": false,
+  "m": [
+   {
+    "k": "ring",
+    "t": "Water for one 2.5 cm layer in a 15 cm ring",
+    "u": "mL",
+    "v": 444,
+    "on": "",
+    "by": "USDA test kit",
+    "src": "USDA Soil Quality Test Kit Guide, https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2014/capandtradeprf14/5_nrcs142p2_051290.pdf"
+   }
+  ],
+  "ask": [
+   {
+    "k": "min",
+    "tool": "number",
+    "t": "Minutes for 444 mL of water in a 15 cm ring",
+    "u": "minutes",
+    "how": ""
+   },
+   {
+    "k": "rod_cm",
+    "tool": "number",
+    "t": "Depth a wire flag pushes in by hand",
+    "u": "cm",
+    "how": ""
+   },
+   {
+    "k": "cover",
+    "tool": "pick",
+    "t": "What covers the ground?",
+    "u": "",
+    "how": "",
+    "of": [
+     "grass",
+     "leaves",
+     "bare soil"
+    ]
+   }
+  ],
+  "safe": "ovt-7"
+ },
+ {
+  "id": "rr-root-flare-2",
+  "k": "soil added around trees",
+  "kind": "root-flare",
+  "n": "Campus trees, graded soil",
+  "at": [
+   35.11803,
+   -89.93814
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty) (Gr)",
+  "say": "The map says graded land under this lawn. Compare it with the natural soil 450 m north. Look at the base of old trees.",
+  "yes": "Trunks that go straight into the ground mean soil was added around the trees.",
+  "no": "Roots that spread at the surface mean the ground level has not risen.",
+  "go": "University of Memphis campus. Nobody has walked this place yet. No digging on campus.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "straight",
+    "tool": "number",
+    "t": "Of 10 old trees, how many go straight into the ground?",
+    "u": "trees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare above the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-7"
+ },
+ {
+  "id": "rr-root-flare-3",
+  "k": "soil added around trees",
+  "kind": "root-flare",
+  "n": "Sea Isle Park old trees",
+  "at": [
+   35.09582,
+   -89.88536
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty) (Gr)",
+  "say": "The map says graded or filled land, but lidar shows no height change of more than about 2 m since the 1960s map.",
+  "yes": "Trunks that go straight into the ground mean soil was added around the trees.",
+  "no": "Roots that spread at the surface mean the ground level has not risen since they grew.",
+  "go": "Sea Isle Park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "straight",
+    "tool": "number",
+    "t": "Of 10 old trees, how many go straight into the ground?",
+    "u": "trees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare above the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-217"
+ },
+ {
+  "id": "rr-root-flare-4",
+  "k": "soil added around trees",
+  "kind": "root-flare",
+  "n": "Oakhaven Park old trees",
+  "at": [
+   35.04267,
+   -89.96212
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Filled land, silty (Udorthent, silty) (Fs)",
+  "say": "The map says graded or filled land, but lidar shows no height change of more than about 2 m since the 1960s map.",
+  "yes": "Trunks that go straight into the ground mean soil was added around the trees.",
+  "no": "Roots that spread at the surface mean the ground level has not risen since they grew.",
+  "go": "Oakhaven Park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "straight",
+    "tool": "number",
+    "t": "Of 10 old trees, how many go straight into the ground?",
+    "u": "trees",
+    "how": ""
+   },
+   {
+    "k": "roots",
+    "tool": "seen",
+    "t": "Are roots bare above the ground?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-202"
+ },
+ {
+  "id": "rr-bluff-spring-1",
+  "k": "spring at the foot of the bluff",
+  "kind": "bluff-spring",
+  "n": "Shelby Forest bluff foot spring",
+  "at": [
+   35.33849,
+   -90.05644
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 30 to 65 percent slopes (MeG)",
+  "say": "A trail near here is named Pioneer Springs. Lidar shows a small channel that starts at the foot of the bluff.",
+  "yes": "Water with orange rust means groundwater leaves the hill here, often where silt sits on sand.",
+  "no": "Dry ground means the channel only carries storm water.",
+  "go": "Meeman-Shelby Forest State Park. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Hunters use it on Monday, Wednesday and Saturday in season: go on another day.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "water",
+    "tool": "seen",
+    "t": "Is water coming out of the slope?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "rust",
+    "tool": "seen",
+    "t": "Is there orange rust in the water or on the soil?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "above",
+    "tool": "pick",
+    "t": "What lies just above the water?",
+    "u": "",
+    "how": "",
+    "of": [
+     "silt",
+     "sand or gravel",
+     "cannot see"
+    ]
+   }
+  ],
+  "safe": "reg-9"
+ },
+ {
+  "id": "rr-rain-stand-1",
+  "k": "water held up by a dense layer",
+  "kind": "rain-stand",
+  "n": "Herb Parsons Grenada woods",
+  "at": [
+   35.13487,
+   -89.61657
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes (GaD)",
+  "say": "The map says Grenada soil, with a dense layer at 46 to 91 cm that holds up water in late winter.",
+  "yes": "Water that stands for days in late winter fits a dense layer below.",
+  "no": "Dry ground two days after rain means the layer is deep or missing.",
+  "go": "Herb Parsons Lake. Nobody has walked this place yet. Look and measure only. Do not dig or take soil.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "pan",
+    "t": "Depth of the dense layer in the USDA description",
+    "u": "cm",
+    "v": null,
+    "on": "",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/G/GRENADA.html",
+    "lo": 46,
+    "hi": 91
+   }
+  ],
+  "ask": [
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing two days or more after rain?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "days",
+    "tool": "number",
+    "t": "Days since the last rain",
+    "u": "days",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the surface soil gray or spotted?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-2"
+ },
+ {
+  "id": "rr-rain-stand-2",
+  "k": "water held up by a dense layer",
+  "kind": "rain-stand",
+  "n": "Freeman Park wet flat",
+  "at": [
+   35.19674,
+   -89.87139
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Henry silt loam (He)",
+  "say": "The map says Henry soil, with a dense layer at 51 to 91 cm and poor drainage.",
+  "yes": "Water that stands for days in late winter fits a dense layer below.",
+  "no": "Dry ground two days after rain means the layer is deep or missing.",
+  "go": "W.J. Freeman Park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [
+   {
+    "k": "pan",
+    "t": "Depth of the dense layer in the USDA description",
+    "u": "cm",
+    "v": null,
+    "on": "",
+    "by": "USDA soil description",
+    "src": "https://soilseries.sc.egov.usda.gov/OSD_Docs/H/HENRY.html",
+    "lo": 51,
+    "hi": 91
+   }
+  ],
+  "ask": [
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing two days or more after rain?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "days",
+    "tool": "number",
+    "t": "Days since the last rain",
+    "u": "days",
+    "how": ""
+   },
+   {
+    "k": "grey",
+    "tool": "seen",
+    "t": "Is the surface soil gray or spotted?",
+    "u": "yes/no",
+    "how": ""
+   }
+  ],
+  "safe": "pad-42"
+ },
+ {
+  "id": "rr-dying-trees-1",
+  "k": "dying trees on wet clay",
+  "kind": "dying-trees",
+  "n": "Wapanocca dying forest",
+  "at": [
+   35.36835,
+   -90.23858
+  ],
+  "sd": 10,
+  "sure": "measured",
+  "soil": "Sharkey silty clay, 0 to 1 percent slopes, protected (ShA)",
+  "say": "The August 2025 air photo shows many dead trees on clay about 80 m south of this road. Look from the road. We do not know the cause.",
+  "yes": "Dead trees in standing water with high stains suggest water stays longer than it used to.",
+  "no": "Dry ground with no stains points to insects, disease or storms.",
+  "go": "Wapanocca Wildlife Refuge, Arkansas. Nobody has walked this place yet. Look and measure only. Do not dig or take soil. Do not go from December 1 to February 29: part of the refuge is closed and we do not know if this place lies in it. It also closes on deer hunt days in November and January.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "dead",
+    "tool": "number",
+    "t": "Of 20 big trees, how many are dead?",
+    "u": "trees",
+    "how": ""
+   },
+   {
+    "k": "wet_now",
+    "tool": "seen",
+    "t": "Is water standing under them?",
+    "u": "yes/no",
+    "how": ""
+   },
+   {
+    "k": "mark_m",
+    "tool": "number",
+    "t": "Height of the highest dark stain",
+    "u": "m",
+    "how": ""
+   }
+  ],
+  "safe": "ovt-1"
+ },
+ {
+  "id": "rr-crayfish-1",
+  "k": "crayfish chimneys show the soil below",
+  "kind": "crayfish",
+  "n": "Raines Road wet woods",
+  "at": [
+   35.03328,
+   -89.87043
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 8 to 12 percent slopes, eroded (GaD2)",
+  "say": "The land looks like creek flat, but the map says upland. Crayfish dig down to water and pile up the soil from below, so you can see it without digging.",
+  "yes": "Gray chimney mud means wet soil below.",
+  "no": "Brown mud or no chimneys mean the soil below drains better, or crayfish are absent.",
+  "go": "Raines Road park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Chimneys in a 10 m by 10 m square",
+    "u": "chimneys",
+    "how": ""
+   },
+   {
+    "k": "color",
+    "tool": "pick",
+    "t": "What color is the chimney mud?",
+    "u": "",
+    "how": "",
+    "of": [
+     "brown",
+     "gray",
+     "both"
+    ]
+   }
+  ],
+  "safe": "pad-258"
+ },
+ {
+  "id": "rr-crayfish-2",
+  "k": "crayfish chimneys show the soil below",
+  "kind": "crayfish",
+  "n": "Freeman Park crayfish",
+  "at": [
+   35.19674,
+   -89.87139
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Henry silt loam (He)",
+  "say": "The map says Henry soil, which is gray below about 23 cm. Crayfish dig down to water and pile up the soil from below, so you can see it without digging.",
+  "yes": "Gray chimney mud means wet soil below.",
+  "no": "Brown mud or no chimneys mean the soil below drains better, or crayfish are absent.",
+  "go": "W.J. Freeman Park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Chimneys in a 10 m by 10 m square",
+    "u": "chimneys",
+    "how": ""
+   },
+   {
+    "k": "color",
+    "tool": "pick",
+    "t": "What color is the chimney mud?",
+    "u": "",
+    "how": "",
+    "of": [
+     "brown",
+     "gray",
+     "both"
+    ]
+   }
+  ],
+  "safe": "pad-42"
+ },
+ {
+  "id": "rr-crayfish-3",
+  "k": "crayfish chimneys show the soil below",
+  "kind": "crayfish",
+  "n": "Weaver Park creek flat crayfish",
+  "at": [
+   35.05795,
+   -90.0887
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase (MeD2)",
+  "say": "The land looks like creek flat, but the map says upland. Crayfish dig down to water and pile up the soil from below, so you can see it without digging.",
+  "yes": "Gray chimney mud means wet soil below.",
+  "no": "Brown mud or no chimneys mean the soil below drains better, or crayfish are absent.",
+  "go": "Weaver Park. Nobody has walked this place yet. Look and measure only.",
+  "dig": "none",
+  "look_only": true,
+  "m": [],
+  "ask": [
+   {
+    "k": "count",
+    "tool": "number",
+    "t": "Chimneys in a 10 m by 10 m square",
+    "u": "chimneys",
+    "how": ""
+   },
+   {
+    "k": "color",
+    "tool": "pick",
+    "t": "What color is the chimney mud?",
+    "u": "",
+    "how": "",
+    "of": [
+     "brown",
+     "gray",
+     "both"
+    ]
+   }
+  ],
+  "safe": "pad-232"
+ }
+]

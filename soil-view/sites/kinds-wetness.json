@@ -1,0 +1,55 @@
+[
+ {
+  "id": "wet-lasting",
+  "t": "Slow or fast drying ground",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "wetter",
+    "t": "Which spot is wetter underfoot?",
+    "type": "pick",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ],
+    "need": true
+   },
+   {
+    "k": "here",
+    "t": "What is the ground like here?",
+    "type": "pick",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ],
+    "need": false
+   },
+   {
+    "k": "low",
+    "t": "Is this spot lower than the ground around it?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "cause",
+    "t": "What else could keep it wet?",
+    "type": "pick",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ],
+    "need": true
+   },
+   {
+    "k": "grey",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ }
+]

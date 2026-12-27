@@ -1,0 +1,1341 @@
+{
+ "v": 1,
+ "note": "What a student records and how close two students must be. err and errPct are 95% errors of one measurement. Two students agree when their values differ by no more than both errors combined (the square root of the sum of their squares).",
+ "genus": {
+  "American basswood": "Tilia",
+  "American beech": "Fagus",
+  "American elm": "Ulmus",
+  "American holly": "Ilex",
+  "American sycamore": "Platanus",
+  "Bitternut hickory": "Carya",
+  "Black cherry": "Prunus",
+  "Black locust": "Robinia",
+  "Black oak": "Quercus",
+  "Black walnut": "Juglans",
+  "Blackgum": "Nyssa",
+  "Boxelder": "Acer",
+  "Bur oak": "Quercus",
+  "Callery pear": "Pyrus",
+  "Cherrybark oak": "Quercus",
+  "Eastern cottonwood": "Populus",
+  "Eastern red cedar": "Juniperus",
+  "Eastern redbud": "Cercis",
+  "Flowering dogwood": "Cornus",
+  "Green ash": "Fraxinus",
+  "Honeylocust": "Gleditsia",
+  "Loblolly pine": "Pinus",
+  "Mockernut hickory": "Carya",
+  "Northern catalpa": "Catalpa",
+  "Northern hackberry": "Celtis",
+  "Northern red oak": "Quercus",
+  "Pecan": "Carya",
+  "Pignut hickory": "Carya",
+  "Pin oak": "Quercus",
+  "Red maple": "Acer",
+  "River birch": "Betula",
+  "Sassafras": "Sassafras",
+  "Shagbark hickory": "Carya",
+  "Shortleaf pine": "Pinus",
+  "Shumard oak": "Quercus",
+  "Silver maple": "Acer",
+  "Southern magnolia": "Magnolia",
+  "Southern red oak": "Quercus",
+  "Sugar maple": "Acer",
+  "Sugarberry": "Celtis",
+  "Sweetgum": "Liquidambar",
+  "Tulip tree": "Liriodendron",
+  "Water oak": "Quercus",
+  "White ash": "Fraxinus",
+  "White oak": "Quercus",
+  "Willow oak": "Quercus",
+  "Winged elm": "Ulmus"
+ },
+ "names": {
+  "American basswood": "Tilia americana",
+  "American beech": "Fagus grandifolia",
+  "American elm": "Ulmus americana",
+  "American holly": "Ilex opaca",
+  "American sycamore": "Platanus occidentalis",
+  "Bitternut hickory": "Carya cordiformis",
+  "Black cherry": "Prunus serotina",
+  "Black locust": "Robinia pseudoacacia",
+  "Black oak": "Quercus velutina",
+  "Black walnut": "Juglans nigra",
+  "Blackgum": "Nyssa sylvatica",
+  "Boxelder": "Acer negundo",
+  "Bur oak": "Quercus macrocarpa",
+  "Callery pear": "Pyrus calleryana",
+  "Cherrybark oak": "Quercus pagoda",
+  "Eastern cottonwood": "Populus deltoides",
+  "Eastern red cedar": "Juniperus virginiana",
+  "Eastern redbud": "Cercis canadensis",
+  "Flowering dogwood": "Cornus florida",
+  "Green ash": "Fraxinus pennsylvanica",
+  "Honeylocust": "Gleditsia triacanthos",
+  "Loblolly pine": "Pinus taeda",
+  "Mockernut hickory": "Carya tomentosa",
+  "Northern catalpa": "Catalpa speciosa",
+  "Northern hackberry": "Celtis occidentalis",
+  "Northern red oak": "Quercus rubra",
+  "Pecan": "Carya illinoinensis",
+  "Pignut hickory": "Carya glabra",
+  "Pin oak": "Quercus palustris",
+  "Red maple": "Acer rubrum",
+  "River birch": "Betula nigra",
+  "Sassafras": "Sassafras albidum",
+  "Shagbark hickory": "Carya ovata",
+  "Shortleaf pine": "Pinus echinata",
+  "Shumard oak": "Quercus shumardii",
+  "Silver maple": "Acer saccharinum",
+  "Southern magnolia": "Magnolia grandiflora",
+  "Southern red oak": "Quercus falcata",
+  "Sugar maple": "Acer saccharum",
+  "Sugarberry": "Celtis laevigata",
+  "Sweetgum": "Liquidambar styraciflua",
+  "Tulip tree": "Liriodendron tulipifera",
+  "Water oak": "Quercus nigra",
+  "White ash": "Fraxinus americana",
+  "White oak": "Quercus alba",
+  "Willow oak": "Quercus phellos",
+  "Winged elm": "Ulmus alata"
+ },
+ "kinds": [
+  {
+   "id": "treethrow",
+   "t": "Tree throw",
+   "s": "A tree that tipped over with its roots",
+   "flow": "treethrow",
+   "same_m": 10,
+   "fields": [
+    {
+     "k": "dir",
+     "t": "Direction it fell",
+     "u": "°",
+     "type": "angle",
+     "need": true,
+     "err": 10,
+     "src": "Tavani and others 2022, iPhone against a geologist’s compass, 497 pairs: mean error 3.6 degrees, 96.8% within 10 degrees. https://iris.uniroma1.it/bitstream/11573/1638124/4/Tavani_Smartphone_2022_postprint.pdf"
+    },
+    {
+     "k": "dbh_cm",
+     "t": "Trunk width",
+     "u": "cm",
+     "type": "number",
+     "need": true,
+     "min": 5,
+     "max": 250,
+     "src": "Worked out for each picture from the phone height, the slope, the tilt, the lens and how closely an edge can be marked. Made-up trees with known sizes: typical error 6 to 7%, true width inside the range for 96 to 99%. Not yet checked against a tape."
+    },
+    {
+     "k": "high_m",
+     "t": "Root plate height",
+     "u": "m",
+     "type": "number",
+     "need": true,
+     "min": 0.2,
+     "max": 10,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape."
+    },
+    {
+     "k": "wide_m",
+     "t": "Root plate width",
+     "u": "m",
+     "type": "number",
+     "need": true,
+     "min": 0.2,
+     "max": 12,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape."
+    },
+    {
+     "k": "thick_m",
+     "t": "Root plate thickness",
+     "u": "m",
+     "type": "number",
+     "min": 0.05,
+     "max": 4,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape."
+    },
+    {
+     "k": "pit_m",
+     "t": "Depth of soil removed",
+     "u": "m",
+     "type": "number",
+     "min": 0,
+     "max": 4,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape."
+    },
+    {
+     "k": "species",
+     "t": "Tree",
+     "type": "species",
+     "src": "Roman and others 2017, doi 10.1016/j.ufug.2017.02.001: volunteers agreed with experts on the genus of 90.7% of trees, and on the species of 84.8% of those. So the same genus counts as agreement, and the map then shows only the genus."
+    }
+   ]
+  },
+  {
+   "id": "gully",
+   "t": "Gully",
+   "s": "A channel cut by running water",
+   "flow": "landform",
+   "same_m": 10,
+   "fields": [
+    {
+     "k": "depth_m",
+     "t": "Depth",
+     "u": "m",
+     "type": "number",
+     "need": true,
+     "min": 0.05,
+     "max": 30,
+     "src": "The landform tool’s own range. The true value was inside it for 175 of 175 depths and 174 of 175 widths of made-up gullies (soil-ar/landform/README.md). Not yet checked against a tape."
+    },
+    {
+     "k": "width_m",
+     "t": "Width at the top",
+     "u": "m",
+     "type": "number",
+     "need": true,
+     "min": 0.05,
+     "max": 100,
+     "src": "The landform tool’s own range. The true value was inside it for 175 of 175 depths and 174 of 175 widths of made-up gullies (soil-ar/landform/README.md). Not yet checked against a tape."
+    }
+   ]
+  },
+  {
+   "id": "soil-line",
+   "t": "Soil map line",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "land",
+     "t": "Where are you standing?",
+     "type": "pick",
+     "of": [
+      "flat by a creek",
+      "slope or hilltop",
+      "built or filled ground"
+     ],
+     "need": true
+    },
+    {
+     "k": "layers",
+     "t": "What does the auger bring up?",
+     "type": "pick",
+     "of": [
+      "thin sand and silt layers",
+      "even silt, then more clay",
+      "mixed lumps or rubble"
+     ],
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Where two soils meet"
+  },
+  {
+   "id": "slope-class",
+   "t": "Slope on the soil map",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "fits",
+     "t": "Does the slope fit the soil map?",
+     "type": "pick",
+     "of": [
+      "yes",
+      "flatter",
+      "steeper"
+     ],
+     "need": true
+    },
+    {
+     "k": "cut",
+     "t": "Do you see cut or filled ground?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Does the slope fit the map?"
+  },
+  {
+   "id": "made-ground",
+   "t": "Ground people raised or lowered",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "made",
+     "t": "What does the ground look like?",
+     "type": "pick",
+     "of": [
+      "natural",
+      "filled",
+      "cut away"
+     ],
+     "need": true
+    },
+    {
+     "k": "rubble",
+     "t": "Brick, concrete, asphalt or glass on the ground?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Natural ground or not?"
+  },
+  {
+   "id": "natural-under",
+   "t": "Mapped as graded or filled",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "layers",
+     "t": "What does the auger bring up?",
+     "type": "pick",
+     "of": [
+      "natural layers in order",
+      "mixed lumps or rubble"
+     ],
+     "need": true
+    },
+    {
+     "k": "rubble",
+     "t": "Brick, concrete, asphalt or glass in the soil?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "What lies below?"
+  },
+  {
+   "id": "plow-history",
+   "t": "Old woods or old field",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "sharp",
+     "t": "Does the A horizon end in a sharp, level line?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "ridges",
+     "t": "Do you see plow ridges, terraces or fence wire?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "dark_cm",
+     "t": "Thickness of the A horizon, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    }
+   ],
+   "flow": "ask",
+   "t0": "What was here before?"
+  },
+  {
+   "id": "farm-terrace",
+   "t": "Old farm terrace",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "bank",
+     "t": "Do you see a low bank that follows the slope?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "soil",
+     "t": "Where is the A horizon thicker?",
+     "type": "pick",
+     "of": [
+      "above the bank",
+      "below the bank",
+      "same"
+     ],
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Shape of the slope"
+  },
+  {
+   "id": "gravel-below",
+   "t": "Gravel or sand under the loess",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "seen",
+     "t": "What lies in the creek bed, trail or slope?",
+     "type": "pick",
+     "of": [
+      "only silt",
+      "rounded gravel",
+      "sand"
+     ],
+     "need": true
+    },
+    {
+     "k": "depth_cm",
+     "t": "Depth to gravel or sand, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    }
+   ],
+   "flow": "ask",
+   "t0": "What lies below?"
+  },
+  {
+   "id": "old-pond",
+   "t": "Old pond, now land",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "hollow",
+     "t": "Is the ground lower than around it?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "grey",
+     "t": "Is the soil gray or spotted above the 50 cm mark on the auger?",
+     "type": "yesno",
+     "need": false
+    },
+    {
+     "k": "wet_now",
+     "t": "Is water standing here?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "What was here before?"
+  },
+  {
+   "id": "bank-layers",
+   "t": "Soil layers in a natural bank",
+   "same_m": 10,
+   "fields": [
+    {
+     "k": "face",
+     "t": "What shows in the bank?",
+     "type": "pick",
+     "of": [
+      "bare soil layers",
+      "plants cover it",
+      "rock or concrete"
+     ],
+     "need": true
+    },
+    {
+     "k": "n",
+     "t": "Number of layers you can see",
+     "u": "layers",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 20,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "dark",
+     "t": "Is there a dark band below lighter soil?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Layers in a bank"
+  },
+  {
+   "id": "unmeasured-soil",
+   "t": "Soil nobody has measured here",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "match",
+     "t": "Does the auger soil fit the map name?",
+     "type": "pick",
+     "of": [
+      "yes",
+      "no"
+     ],
+     "need": true
+    },
+    {
+     "k": "ph_top",
+     "t": "pH of the top sample, 0 to 15 cm on the auger",
+     "u": "pH",
+     "type": "number",
+     "need": false,
+     "min": 3,
+     "max": 10,
+     "step": 0.1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "ph_low",
+     "t": "pH of the deeper sample, 40 to 60 cm on the auger",
+     "u": "pH",
+     "type": "number",
+     "need": false,
+     "min": 3,
+     "max": 10,
+     "step": 0.1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "grey_cm",
+     "t": "Depth where gray colors start, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "wet-plant",
+   "t": "Wet-soil plant on soil mapped dry",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "plant",
+     "t": "Is the plant here?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "wet_now",
+     "t": "Is the soil wet or spongy?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "grey",
+     "t": "Is the soil gray or spotted above the 30 cm mark on the auger?",
+     "type": "yesno",
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Is the plant here?"
+  },
+  {
+   "id": "soil-animal",
+   "t": "Animals that move soil",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "what",
+     "t": "What do you see?",
+     "type": "pick",
+     "of": [
+      "mounds or tunnels",
+      "loose grainy casts",
+      "nothing"
+     ],
+     "need": true
+    },
+    {
+     "k": "high_cm",
+     "t": "Height of the tallest mound",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "hump",
+      "out": "high",
+      "t": "Face the tallest mound",
+      "s": "Ring on the ground beside it. Whole mound in view",
+      "aim": "Aim at the foot of the mound",
+      "say": {
+       "l": "Tap the left edge of the mound, on the ground",
+       "r": "Tap the right edge of the mound, on the ground",
+       "o": "Tap the top of the mound"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    }
+   ],
+   "flow": "ask",
+   "t0": "Signs of animals in the soil"
+  },
+  {
+   "id": "trail-wear",
+   "t": "Trail wear on a steep slope",
+   "same_m": 10,
+   "fields": [
+    {
+     "k": "deep_cm",
+     "t": "Depth of the trail below its edges",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "dip",
+      "out": "deep",
+      "t": "Face along the trail where it is deepest",
+      "s": "Ring in the trail. Both edges in view",
+      "aim": "Aim into the trail",
+      "say": {
+       "l": "Tap the left edge of the trail",
+       "r": "Tap the right edge of the trail",
+       "d": "Tap the lowest spot between the edges"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    },
+    {
+     "k": "roots",
+     "t": "Are roots bare on the trail?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Wear on a trail"
+  },
+  {
+   "id": "old-house",
+   "t": "Old house site",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "brick",
+     "t": "Brick, mortar, glass or nails on the ground?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "plants",
+     "t": "Garden plants, such as daffodils or old cedars in a row?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "What was here before?"
+  },
+  {
+   "id": "slope-foot",
+   "t": "Soil collected at the foot of a slope",
+   "same_m": 15,
+   "fields": [
+    {
+     "k": "dark_top_cm",
+     "t": "A horizon up on the slope, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "dark_foot_cm",
+     "t": "A horizon at the foot, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "buried",
+     "t": "Is there a buried A horizon below?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Soil at the foot of a slope"
+  },
+  {
+   "id": "odd-lumps",
+   "t": "Lumpy ground",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "cause",
+     "t": "What are the lumps?",
+     "type": "pick",
+     "of": [
+      "tree throw",
+      "dumped soil"
+     ],
+     "need": true
+    },
+    {
+     "k": "high_cm",
+     "t": "Height of a lump",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "hump",
+      "out": "high",
+      "t": "Face one of the lumps",
+      "s": "Ring on the ground beside it. Whole lump in view",
+      "aim": "Aim at the foot of the lump",
+      "say": {
+       "l": "Tap the left edge of the lump, on the ground",
+       "r": "Tap the right edge of the lump, on the ground",
+       "o": "Tap the top of the lump"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    },
+    {
+     "k": "across_m",
+     "t": "Width of a lump",
+     "u": "m",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "with": "high_cm",
+      "out": "wide"
+     },
+     "tell": true,
+     "min": 0,
+     "max": 20,
+     "step": 0.1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "wet-spot",
+   "t": "Wet spot drawn by the soil surveyors",
+   "same_m": 25,
+   "fields": [
+    {
+     "k": "wet_now",
+     "t": "Is the ground wet two days or more after rain?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "grey",
+     "t": "Is the soil gray or spotted above the 30 cm mark on the auger?",
+     "type": "yesno",
+     "need": false
+    },
+    {
+     "k": "land",
+     "t": "What is the ground now?",
+     "type": "pick",
+     "of": [
+      "low and natural",
+      "drained or filled",
+      "built over"
+     ],
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Does water stay here?"
+  },
+  {
+   "id": "wet-lasting",
+   "t": "Slow or fast drying ground",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "wetter",
+     "t": "Which spot is wetter underfoot?",
+     "type": "pick",
+     "of": [
+      "wetter here",
+      "wetter at the second spot",
+      "same"
+     ],
+     "need": true
+    },
+    {
+     "k": "here",
+     "t": "What is the ground like here?",
+     "type": "pick",
+     "of": [
+      "water stands or fills a footprint",
+      "soft or damp",
+      "firm and dry"
+     ],
+     "need": false
+    },
+    {
+     "k": "low",
+     "t": "Is this spot lower than the ground around it?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "cause",
+     "t": "What else could keep it wet?",
+     "type": "pick",
+     "of": [
+      "pipe, ditch or drain",
+      "sprinkler",
+      "shade",
+      "nothing seen"
+     ],
+     "need": true
+    },
+    {
+     "k": "grey",
+     "t": "Is the soil gray or spotted above the 30 cm mark on the auger?",
+     "type": "yesno",
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Which spot dries faster?"
+  },
+  {
+   "id": "flood-trees",
+   "t": "Mud and flood marks on trees",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "flare",
+     "t": "How does the trunk meet the ground?",
+     "type": "pick",
+     "of": [
+      "roots spread out",
+      "straight, like a post"
+     ],
+     "need": true
+    },
+    {
+     "k": "mark_m",
+     "t": "Height of the highest dark stain or moss line",
+     "u": "m",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "mark",
+      "out": "high",
+      "t": "Face a tree with a dark stain or moss line",
+      "s": "Ring on the ground below it. Highest stain in view",
+      "aim": "Aim at the foot of the tree",
+      "say": {
+       "g": "Tap the ground right below the stain",
+       "o": "Tap the top of the stain"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 20,
+     "step": 0.1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    },
+    {
+     "k": "dbh_cm",
+     "t": "Trunk width",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "bole",
+      "out": "wide",
+      "t": "Now face the trunk of that tree",
+      "s": "Ring on the ground at its foot. Trunk in view",
+      "aim": "Aim at the foot of the tree"
+     },
+     "tell": true,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    },
+    {
+     "k": "drift",
+     "t": "Is flood trash caught in the bushes?",
+     "type": "yesno",
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "How trees meet the ground"
+  },
+  {
+   "id": "clay-cracks",
+   "t": "Clay that shrinks and cracks",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "now",
+     "t": "What is the ground like?",
+     "type": "pick",
+     "of": [
+      "cracked",
+      "dry, no cracks",
+      "wet"
+     ],
+     "need": true
+    },
+    {
+     "k": "deep_cm",
+     "t": "Depth of the widest crack, read from a tape",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    }
+   ],
+   "flow": "ask",
+   "t0": "Is the ground cracked?"
+  },
+  {
+   "id": "river-sort",
+   "t": "What the river dropped here",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "feel",
+     "t": "Wet a pinch of soil. How does it feel?",
+     "type": "pick",
+     "of": [
+      "gritty",
+      "smooth",
+      "sticky"
+     ],
+     "need": true
+    },
+    {
+     "k": "land",
+     "t": "Where are you?",
+     "type": "pick",
+     "of": [
+      "on a ridge",
+      "on a flat",
+      "in a low spot"
+     ],
+     "need": true
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "slope-sun",
+   "t": "North and south slopes",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "temp_c",
+     "t": "Soil temperature, thermometer in to its 10 cm mark",
+     "u": "C",
+     "type": "number",
+     "need": false,
+     "min": -10,
+     "max": 45,
+     "step": 0.5,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "moss",
+     "t": "Is there moss on the ground?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "hill-material",
+   "t": "Parent material of the hill",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "seen",
+     "t": "What shows in the trail bed or bare spots?",
+     "type": "pick",
+     "of": [
+      "smooth silt",
+      "sand",
+      "rounded gravel"
+     ],
+     "need": true
+    },
+    {
+     "k": "shells",
+     "t": "Do you see small white snail shells?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "knots",
+     "t": "Do you see hard pale lumps in the silt?",
+     "type": "yesno",
+     "need": false
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "old-gully",
+   "t": "Old gully: still cutting?",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "floor",
+     "t": "What covers the gully floor?",
+     "type": "pick",
+     "of": [
+      "leaves and plants",
+      "bare soil",
+      "running water"
+     ],
+     "need": true
+    },
+    {
+     "k": "fresh",
+     "t": "Do you see a fresh cut or fallen soil?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "deep_m",
+     "t": "Depth of the gully",
+     "u": "m",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "dip",
+      "out": "deep",
+      "t": "Look along the gully. Stay out of it",
+      "s": "Ring in the gully. Both edges in view",
+      "aim": "Aim into the gully",
+      "say": {
+       "l": "Tap the left edge of the gully",
+       "r": "Tap the right edge of the gully",
+       "d": "Tap the deepest spot between the edges"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 20,
+     "step": 0.1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    },
+    {
+     "k": "wide_m",
+     "t": "Width at the top",
+     "u": "m",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "with": "deep_m",
+      "out": "wide"
+     },
+     "tell": true,
+     "min": 0,
+     "max": 20,
+     "step": 0.1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    }
+   ],
+   "flow": "ask",
+   "t0": "Is the gully still cutting?"
+  },
+  {
+   "id": "water-entry",
+   "t": "How fast water soaks in",
+   "same_m": 10,
+   "fields": [
+    {
+     "k": "min",
+     "t": "Minutes for 444 mL of water in a 15 cm ring",
+     "u": "minutes",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 240,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "rod_cm",
+     "t": "How far a wire flag pushes in, read from a tape",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "cover",
+     "t": "What covers the ground?",
+     "type": "pick",
+     "of": [
+      "grass",
+      "leaves",
+      "bare soil"
+     ],
+     "need": true
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "root-flare",
+   "t": "Soil added around trees",
+   "same_m": 30,
+   "fields": [
+    {
+     "k": "straight",
+     "t": "Of 10 old trees, how many go straight into the ground?",
+     "u": "trees",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "roots",
+     "t": "Are roots bare above the ground?",
+     "type": "yesno",
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "How trees meet the ground"
+  },
+  {
+   "id": "bluff-spring",
+   "t": "Spring at the foot of the bluff",
+   "same_m": 25,
+   "fields": [
+    {
+     "k": "water",
+     "t": "Is water coming out of the slope?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "rust",
+     "t": "Is there orange iron oxide in the water or on the soil?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "above",
+     "t": "What lies just above the water?",
+     "type": "pick",
+     "of": [
+      "silt",
+      "sand or gravel"
+     ],
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Is there a spring here?"
+  },
+  {
+   "id": "rain-stand",
+   "t": "Water held up by a fragipan",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "wet_now",
+     "t": "Is water standing two days or more after rain?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "grey",
+     "t": "Is the surface soil gray or spotted?",
+     "type": "yesno",
+     "need": false
+    }
+   ],
+   "flow": "ask",
+   "t0": "Does water stay here?"
+  },
+  {
+   "id": "dying-trees",
+   "t": "Dying trees on wet clay",
+   "same_m": 40,
+   "fields": [
+    {
+     "k": "dead",
+     "t": "Of 20 big trees, how many are dead?",
+     "u": "trees",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 20,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    },
+    {
+     "k": "wet_now",
+     "t": "Is water standing under them?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "mark_m",
+     "t": "Height of the highest dark stain",
+     "u": "m",
+     "type": "number",
+     "need": false,
+     "cam": {
+      "as": "mark",
+      "out": "high",
+      "t": "Face a tree with a dark stain or moss line",
+      "s": "Ring on the ground below it. Highest stain in view",
+      "aim": "Aim at the foot of the tree",
+      "say": {
+       "g": "Tap the ground right below the stain",
+       "o": "Tap the top of the stain"
+      }
+     },
+     "tell": true,
+     "min": 0,
+     "max": 20,
+     "step": 0.1,
+     "src": "Worked out for each picture from the phone height, the tilt, the lens and how closely an edge can be marked. Not yet checked against a tape. Shown to the instructor only, because two students may pick another tree, mound or spot."
+    }
+   ],
+   "flow": "ask",
+   "t0": "Ground under the trees"
+  },
+  {
+   "id": "crayfish",
+   "t": "Crayfish chimneys show the soil below",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "color",
+     "t": "What color is the chimney mud?",
+     "type": "pick",
+     "of": [
+      "brown",
+      "gray",
+      "both"
+     ],
+     "need": true
+    }
+   ],
+   "flow": "ask",
+   "t0": "Mud chimneys made by crayfish"
+  },
+  {
+   "id": "gray-layer",
+   "t": "Does the soil stay wet?",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "gray",
+     "t": "Is there a mostly gray horizon above the 75 cm mark on the auger?",
+     "type": "yesno",
+     "need": true
+    },
+    {
+     "k": "clay25",
+     "t": "Does the soil turn from floury to sticky above the 25 cm mark on the auger?",
+     "type": "yesno",
+     "need": false
+    },
+    {
+     "k": "stop",
+     "t": "What stopped the auger?",
+     "type": "pick",
+     "of": [
+      "nothing, it reached 75 cm",
+      "a fragipan (hard and brittle)",
+      "roots, gravel or rubble"
+     ],
+     "need": true
+    }
+   ],
+   "flow": "ask"
+  },
+  {
+   "id": "surface-material",
+   "t": "Parent material at the surface",
+   "same_m": 20,
+   "fields": [
+    {
+     "k": "land",
+     "t": "Where are you standing?",
+     "type": "pick",
+     "of": [
+      "flat by a creek",
+      "slope or hilltop",
+      "built or filled ground"
+     ],
+     "need": true
+    },
+    {
+     "k": "material",
+     "t": "What is the material below the A horizon?",
+     "type": "pick",
+     "of": [
+      "thin sand and silt layers",
+      "even silt, then more clay",
+      "red sand or brown gravel",
+      "mixed lumps or rubble"
+     ],
+     "need": true
+    },
+    {
+     "k": "depth_cm",
+     "t": "Depth you reached, from the marks on the auger",
+     "u": "cm",
+     "type": "number",
+     "need": false,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "src": "No measured error yet, so it is shown to the instructor and does not decide if two students agree."
+    }
+   ],
+   "flow": "ask"
+  }
+ ]
+}

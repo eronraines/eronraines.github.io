@@ -1,0 +1,363 @@
+[
+ {
+  "id": "flood-trees",
+  "t": "Mud and flood marks on trees",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "flare",
+    "t": "How does the trunk meet the ground?",
+    "type": "pick",
+    "of": [
+     "roots spread out",
+     "straight, like a post",
+     "cannot tell"
+    ],
+    "need": true
+   },
+   {
+    "k": "mark_m",
+    "t": "Height of the highest dark stain or moss line",
+    "u": "m",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "girth_cm",
+    "t": "Distance around the trunk at chest height",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   },
+   {
+    "k": "drift",
+    "t": "Is flood trash caught in the bushes?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "clay-cracks",
+  "t": "Clay that shrinks and cracks",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "now",
+    "t": "What is the ground like?",
+    "type": "pick",
+    "of": [
+     "cracked",
+     "dry, no cracks",
+     "wet"
+    ],
+    "need": true
+   },
+   {
+    "k": "wide_cm",
+    "t": "Width of the widest crack",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   },
+   {
+    "k": "deep_cm",
+    "t": "Depth a tape goes in",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "river-sort",
+  "t": "What the river dropped here",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "feel",
+    "t": "Wet a pinch of soil. How does it feel?",
+    "type": "pick",
+    "of": [
+     "gritty",
+     "smooth",
+     "sticky"
+    ],
+    "need": true
+   },
+   {
+    "k": "land",
+    "t": "Where are you?",
+    "type": "pick",
+    "of": [
+     "on a ridge",
+     "on a flat",
+     "in a low spot"
+    ],
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "slope-sun",
+  "t": "North and south slopes",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "temp_c",
+    "t": "Soil temperature at 10 cm",
+    "u": "C",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "leaf_cm",
+    "t": "Thickness of the leaf layer",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "slope_deg",
+    "t": "Slope",
+    "u": "degrees",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "moss",
+    "t": "Is there moss on the ground?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "hill-material",
+  "t": "What the hill is made of",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "seen",
+    "t": "What shows in the trail bed or bare spots?",
+    "type": "pick",
+    "of": [
+     "smooth silt",
+     "sand",
+     "rounded gravel"
+    ],
+    "need": true
+   },
+   {
+    "k": "shells",
+    "t": "Do you see small white snail shells?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "knots",
+    "t": "Do you see hard pale lumps in the silt?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "old-gully",
+  "t": "Old gully: still cutting?",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "floor",
+    "t": "What covers the gully floor?",
+    "type": "pick",
+    "of": [
+     "leaves and plants",
+     "bare soil",
+     "running water"
+    ],
+    "need": true
+   },
+   {
+    "k": "fresh",
+    "t": "Do you see a fresh cut or fallen soil?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "deep_m",
+    "t": "Depth of the gully",
+    "u": "m",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "wide_m",
+    "t": "Width at the top",
+    "u": "m",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "water-entry",
+  "t": "How fast water soaks in",
+  "same_m": 10,
+  "fields": [
+   {
+    "k": "min",
+    "t": "Minutes for 444 mL of water in a 15 cm ring",
+    "u": "minutes",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "rod_cm",
+    "t": "Depth a wire flag pushes in by hand",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "cover",
+    "t": "What covers the ground?",
+    "type": "pick",
+    "of": [
+     "grass",
+     "leaves",
+     "bare soil"
+    ],
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "root-flare",
+  "t": "Soil added around trees",
+  "same_m": 30,
+  "fields": [
+   {
+    "k": "straight",
+    "t": "Of 10 old trees, how many go straight into the ground?",
+    "u": "trees",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "roots",
+    "t": "Are roots bare above the ground?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "bluff-spring",
+  "t": "Spring at the foot of the bluff",
+  "same_m": 25,
+  "fields": [
+   {
+    "k": "water",
+    "t": "Is water coming out of the slope?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "rust",
+    "t": "Is there orange rust in the water or on the soil?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "above",
+    "t": "What lies just above the water?",
+    "type": "pick",
+    "of": [
+     "silt",
+     "sand or gravel",
+     "cannot see"
+    ],
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "rain-stand",
+  "t": "Water held up by a dense layer",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "wet_now",
+    "t": "Is water standing two days or more after rain?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "days",
+    "t": "Days since the last rain",
+    "u": "days",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "grey",
+    "t": "Is the surface soil gray or spotted?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "dying-trees",
+  "t": "Dying trees on wet clay",
+  "same_m": 40,
+  "fields": [
+   {
+    "k": "dead",
+    "t": "Of 20 big trees, how many are dead?",
+    "u": "trees",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "wet_now",
+    "t": "Is water standing under them?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "mark_m",
+    "t": "Height of the highest dark stain",
+    "u": "m",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "crayfish",
+  "t": "Crayfish chimneys show the soil below",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "count",
+    "t": "Chimneys in a 10 m by 10 m square",
+    "u": "chimneys",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "color",
+    "t": "What color is the chimney mud?",
+    "type": "pick",
+    "of": [
+     "brown",
+     "gray",
+     "both"
+    ],
+    "need": true
+   }
+  ]
+ }
+]

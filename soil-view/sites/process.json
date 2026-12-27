@@ -40,7 +40,7 @@
     "tool": "number",
     "t": "Trunk width at chest height",
     "u": "cm",
-    "how": "Measure 1.37 m up the trunk from the root end."
+    "how": "Use Tree throw. The app finds chest height and measures the trunk there."
    },
    {
     "k": "plate_h_cm",
@@ -132,7 +132,7 @@
     "tool": "number",
     "t": "Trunk width at chest height",
     "u": "cm",
-    "how": "Measure 1.37 m up the trunk from the root end."
+    "how": "Use Tree throw. The app finds chest height and measures the trunk there."
    },
    {
     "k": "plate_h_cm",
@@ -172,16 +172,16 @@
   ],
   "line": [
    [
-    35.144102,
-    -89.986435
+    35.1441,
+    -89.98644
    ],
    [
     35.14399,
-    -89.986428
+    -89.98643
    ],
    [
-    35.143877,
-    -89.986421
+    35.14388,
+    -89.98642
    ]
   ]
  },
@@ -424,9 +424,9 @@
     "k": "depth_m",
     "t": "Depth",
     "u": "m",
-    "v": 0.7,
-    "lo": 0.3,
-    "hi": 1.1,
+    "v": 0.9,
+    "lo": 0.5,
+    "hi": 1.3,
     "on": "2017-03",
     "by": "Airborne lidar",
     "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
@@ -447,7 +447,7 @@
    {
     "k": "depth_m",
     "tool": "gully",
-    "how": "Stand back from the edge, point at the marked cross-section and tap Measure."
+    "how": "Stand back from the edge, point where the arrow shows and tap Measure."
    },
    {
     "k": "width_m",
@@ -464,138 +464,97 @@
   ],
   "line": [
    [
-    35.148997,
-    -89.984352
+    35.149,
+    -89.98435
    ],
    [
-    35.148953,
-    -89.984341
+    35.14895,
+    -89.98434
    ],
    [
     35.14891,
-    -89.984323
+    -89.98432
    ],
    [
-    35.148867,
-    -89.984309
+    35.14887,
+    -89.98431
    ],
    [
-    35.148823,
-    -89.984296
+    35.14882,
+    -89.9843
    ],
    [
-    35.148788,
-    -89.984262
+    35.14879,
+    -89.98426
    ],
    [
-    35.148769,
-    -89.984212
+    35.14877,
+    -89.98421
    ],
    [
-    35.148752,
-    -89.984162
+    35.14875,
+    -89.98416
    ],
    [
-    35.148726,
-    -89.984118
+    35.14873,
+    -89.98412
    ],
    [
     35.14869,
-    -89.984085
+    -89.98408
    ],
    [
-    35.148652,
-    -89.984056
+    35.14865,
+    -89.98406
    ],
    [
-    35.148613,
-    -89.984028
+    35.14861,
+    -89.98403
    ],
    [
-    35.148576,
-    -89.983997
+    35.14858,
+    -89.984
    ],
    [
-    35.148553,
-    -89.983951
+    35.14855,
+    -89.98395
    ],
    [
-    35.148541,
-    -89.983898
+    35.14854,
+    -89.9839
    ],
    [
-    35.148535,
-    -89.983843
+    35.14853,
+    -89.98384
    ],
    [
-    35.148525,
+    35.14852,
     -89.98379
    ],
    [
-    35.148511,
-    -89.983738
+    35.14851,
+    -89.98374
    ],
    [
-    35.148496,
-    -89.983686
+    35.1485,
+    -89.98369
    ],
    [
-    35.148477,
-    -89.983637
+    35.14848,
+    -89.98364
    ],
    [
-    35.148457,
-    -89.983588
+    35.14846,
+    -89.98359
    ],
    [
-    35.148447,
-    -89.983534
+    35.14845,
+    -89.98353
    ],
    [
-    35.148448,
+    35.14845,
     -89.98348
    ]
-  ]
- },
- {
-  "id": "gl-overton-2",
-  "k": "gully",
-  "n": "Channel by the Old Forest loop",
-  "at": [
-   35.14333,
-   -89.98564
-  ],
-  "sd": 3,
-  "sure": "check",
-  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
-  "say": "A small channel lies a few steps from the paved loop. It may be a natural gully, a road ditch or both. Look for a cut head, bare walls and moved leaves.",
-  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Measure from beside the paved loop. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
-  "m": [
-   {
-    "k": "depth_m",
-    "t": "Depth",
-    "u": "m",
-    "v": 0.5,
-    "lo": 0.1,
-    "hi": 0.9,
-    "on": "2017-03",
-    "by": "Airborne lidar",
-    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
-   }
-  ],
-  "ask": [
-   {
-    "k": "depth_m",
-    "tool": "gully",
-    "how": "Stand back from the edge, point at the marked cross-section and tap Measure."
-   },
-   {
-    "k": "natural",
-    "tool": "seen",
-    "t": "Looks natural, not dug",
-    "u": "yes/no",
-    "how": "A dug ditch is straight and even. A gully winds and has a steep upper end."
-   }
   ]
  },
  {
@@ -609,16 +568,16 @@
   "sd": 3,
   "sure": "check",
   "soil": "Falaya silt loam (Fm)",
-  "say": "A storm channel runs beside the walking trail. Lidar gives its size in 2017. Measure the same place each term to see if it is cutting, filling or steady.",
+  "say": "A storm channel runs beside the walking trail. Raw laser points show no clear change from 2011-12 to 2017. Measure the same place each term to see if it starts cutting or filling.",
   "go": "City of Bartlett park, 3800 Greenleaf Cove, with a 3/4 mile fitness trail. Hours not found, so go in daylight. Measure from the trail side and not after heavy rain.",
   "m": [
    {
     "k": "depth_m",
     "t": "Depth",
     "u": "m",
-    "v": 1.3,
-    "lo": 0.9,
-    "hi": 1.7,
+    "v": 1.2,
+    "lo": 0.8,
+    "hi": 1.6,
     "on": "2017-03",
     "by": "Airborne lidar",
     "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
@@ -628,7 +587,7 @@
    {
     "k": "depth_m",
     "tool": "gully",
-    "how": "Stand on the trail side, point across the channel and tap Measure."
+    "how": "Stand on the trail side, point where the arrow shows and tap Measure."
    },
    {
     "k": "bare",
@@ -636,49 +595,6 @@
     "t": "Bare, fresh banks",
     "u": "yes/no",
     "how": "Are the banks bare, with roots hanging out?"
-   }
-  ]
- },
- {
-  "id": "ss-alcy-1",
-  "k": "storm sediment",
-  "n": "Alcy-Samuels Park channel fill",
-  "at": [
-   35.08001,
-   -89.9938
-  ],
-  "sd": 5,
-  "sure": "check",
-  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
-  "say": "The ground in this channel rose between the 2011-12 and 2017 lidar surveys. Storm sediment could do that. So could fill placed by people. Find out which.",
-  "go": "City of Memphis park with a walking trail about 9 m away. Hours not found, so go in daylight. Stay on the park side and not after heavy rain.",
-  "m": [
-   {
-    "k": "gain_m3",
-    "t": "Material added, 2011-12 to 2017",
-    "u": "m3",
-    "v": 81,
-    "lo": 50,
-    "hi": 112,
-    "on": "2017-03",
-    "by": "Two lidar surveys",
-    "src": "Project calculation from U.S. Geological Survey lidar of 2011-12 and March 2017 (3D Elevation Program, https://www.usgs.gov/3d-elevation-program), sideways shift removed. Method: course-dev/process-sites/README.md"
-   }
-  ],
-  "ask": [
-   {
-    "k": "fill",
-    "tool": "seen",
-    "t": "Loose storm sediment, not dumped fill",
-    "u": "yes/no",
-    "how": "Storm sediment is sorted sand and silt in thin layers. Fill has bricks, concrete or mixed clods."
-   },
-   {
-    "k": "floor_cm",
-    "tool": "number",
-    "t": "Loose sediment on the floor",
-    "u": "cm",
-    "how": "Push a ruler into the channel floor at five spots. Type the middle value."
    }
   ]
  },
@@ -743,7 +659,7 @@
     "tool": "number",
     "t": "Active burrows in a 10 m by 10 m square",
     "u": "burrows",
-    "how": "Go in spring. Pace out a square on open, wet ground. Count mud chimneys and holes with fresh mud. Zero is a result too."
+    "how": "Go in spring, to open, wet ground. The app draws the square on the ground. Count mud chimneys and holes with fresh mud. Zero is a result too."
    },
    {
     "k": "sub",
@@ -808,7 +724,7 @@
     "tool": "number",
     "t": "Bare soil",
     "u": "%",
-    "how": "Look at a 1 m square of ground. How much has no leaves or plants on it?"
+    "how": "Look at the ground in front of your feet. How much of it has no leaves or plants on it?"
    },
    {
     "k": "root_cm",
@@ -831,7 +747,7 @@
   "sure": "likely",
   "soil": "Built fill on Lexington silt loam (LeB)",
   "say": "People built this low bank about 1,500 to 2,000 years ago. It has rounded very little since, so soil creep here has been slow. This is the one creep site with a known age, public trails and no digging needed.",
-  "go": "Pinson Mounds State Archaeological Park, near Jackson, well outside the 30 minute field area. Open 8 AM to 5 PM in winter and 7 PM in summer (state tourism page). Stay on the trail. No digging or walking on the works.",
+  "go": "About 100 minutes from campus. Pinson Mounds State Archaeological Park, near Jackson, well outside the 30 minute field area. Open 8 AM to 5 PM in winter and 7 PM in summer (state tourism page). Stay on the trail. No digging or walking on the works.",
   "m": [
    {
     "k": "creep_m2yr",
@@ -852,6 +768,969 @@
     "u": "yes/no",
     "how": "From the trail, can you see a low, rounded bank?"
    }
+  ]
+ },
+ {
+  "id": "gl-fuller-1",
+  "k": "gully",
+  "n": "T.O. Fuller gully head",
+  "at": [
+   35.0664,
+   -90.12583
+  ],
+  "sd": 6,
+  "sure": "likely",
+  "soil": "Convent silt loam (Cs), at the edge of the bluff",
+  "say": "A gully begins right beside the Discovery Trail at the foot of the bluff and gets deeper downhill. Is its head still cutting toward the trail?",
+  "go": "T.O. Fuller State Park, free, open from 30 minutes before sunrise to 30 minutes after sunset. Stay on the Discovery Trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.2,
+    "lo": 0.6,
+    "hi": 1.8,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Only if the trail reaches the floor. Push a ruler in at five spots. Type the middle value."
+   }
+  ],
+  "refs": [
+   "https://www.americasstateparks.org/state-park/t-o-fuller/"
+  ]
+ },
+ {
+  "id": "gl-fuller-2",
+  "k": "gully",
+  "n": "T.O. Fuller bluff ravine",
+  "at": [
+   35.05962,
+   -90.1131
+  ],
+  "sd": 5,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 30-65% slopes (MeG)",
+  "say": "Steep loess ravines start beside the trail here. The one to the south was about 2 m deep in 2017. Is it bare or covered in leaves?",
+  "go": "T.O. Fuller State Park, free, open from 30 minutes before sunrise to 30 minutes after sunset. Stay on the Discovery Trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.9,
+    "lo": 1.4,
+    "hi": 2.3,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   }
+  ],
+  "refs": [
+   "https://www.americasstateparks.org/state-park/t-o-fuller/"
+  ]
+ },
+ {
+  "id": "gl-meeman-2",
+  "k": "gully",
+  "n": "Woodland Trail lower gully",
+  "at": [
+   35.34387,
+   -90.03987
+  ],
+  "sd": 6,
+  "sure": "likely",
+  "soil": "Adler silt loam (Ad), below Memphis silt loam slopes",
+  "say": "This gully leaves the steep loess and reaches the valley floor. Is it cutting down here, or filling with silt from above?",
+  "go": "About 30 minutes from campus. Meeman-Shelby Forest State Park, open 7 AM to 7 PM. Hunting is allowed on some days in season, so check the state dates first. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.8,
+    "lo": 1.1,
+    "hi": 2.2,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Only if the trail reaches the floor. Push a ruler in at five spots. Type the middle value."
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/content/tn/twra/wildlife-management-areas/west-tennessee-r1/meeman-shelby-forest-wma-state-park.html",
+   "https://www.memphistravel.com/meeman-shelby-forest-state-park"
+  ]
+ },
+ {
+  "id": "ss-meeman-1",
+  "k": "storm sediment",
+  "n": "Bluff foot sediment, Shelby Forest",
+  "at": [
+   35.31234,
+   -90.06496
+  ],
+  "sd": 8,
+  "sure": "check",
+  "soil": "Memphis silt loam, 30-65% slopes (MeG)",
+  "say": "A steep gully comes down the bluff and ends beside the Pioneer Springs Trail. Storms may drop their silt where the slope flattens. Is there a fresh fan?",
+  "go": "About 30 minutes from campus. Meeman-Shelby Forest State Park, open 7 AM to 7 PM. Hunting is allowed on some days in season, so check the state dates first. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.9,
+    "lo": 0.9,
+    "hi": 2.7,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fan",
+    "tool": "seen",
+    "t": "Fresh silt spread at the gully mouth",
+    "u": "yes/no",
+    "how": "Look for thin, sorted layers of silt or sand lying on top of leaves."
+   },
+   {
+    "k": "fan_cm",
+    "tool": "number",
+    "t": "Depth of the fresh silt",
+    "u": "cm",
+    "how": "Push a ruler down to the buried leaves at five spots. Type the middle value, or 0."
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/content/tn/twra/wildlife-management-areas/west-tennessee-r1/meeman-shelby-forest-wma-state-park.html",
+   "https://www.memphistravel.com/meeman-shelby-forest-state-park"
+  ]
+ },
+ {
+  "id": "tt-meeman-6",
+  "k": "tree throw",
+  "n": "Woodland Trail treefall walk",
+  "at": [
+   35.34028,
+   -90.05173
+  ],
+  "sd": 600,
+  "sure": "check",
+  "soil": "Memphis and Adler silt loams",
+  "say": "Lidar showed no clear fallen tree beside this trail. Some may be too small or hidden under other trees. A walk can find them.",
+  "go": "About 40 minutes from campus. Meeman-Shelby Forest State Park, open 7 AM to 7 PM. Hunting is allowed on some days in season, so check the state dates first. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "tree",
+    "tool": "fallen",
+    "t": "Fallen trunk and root plate",
+    "u": "",
+    "how": "At each fallen tree you can reach from the trail, measure the trunk and its root plate."
+   },
+   {
+    "k": "gaps",
+    "tool": "number",
+    "t": "Fallen trees seen",
+    "u": "trees",
+    "how": "Walk the trail once. Type how many fallen trees you see from it."
+   },
+   {
+    "k": "fall_deg",
+    "tool": "number",
+    "t": "Direction the tree fell",
+    "u": "degrees",
+    "how": "Stand at the root end, face the top of the tree and read the compass."
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/content/tn/twra/wildlife-management-areas/west-tennessee-r1/meeman-shelby-forest-wma-state-park.html",
+   "https://www.memphistravel.com/meeman-shelby-forest-state-park"
+  ],
+  "line": [
+   [
+    35.33999,
+    -90.05413
+   ],
+   [
+    35.33994,
+    -90.05323
+   ],
+   [
+    35.34045,
+    -90.05291
+   ],
+   [
+    35.34007,
+    -90.05196
+   ],
+   [
+    35.34071,
+    -90.05088
+   ],
+   [
+    35.34049,
+    -90.05061
+   ]
+  ]
+ },
+ {
+  "id": "tt-shelbyfarms-1",
+  "k": "tree throw",
+  "n": "Shelby Farms treefall walk",
+  "at": [
+   35.13916,
+   -89.86045
+  ],
+  "sd": 1500,
+  "sure": "check",
+  "soil": "Falaya and Waverly silt loams",
+  "say": "Wet silt gives tree roots a weak hold. Record the fallen trees you see from the Wolf River Trail, and compare with the drier Old Forest.",
+  "go": "Shelby Farms Park, free, open sunrise to sunset. Stay on the trail, away from the river bank. Do not go during or just after a flood. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "tree",
+    "tool": "fallen",
+    "t": "Fallen trunk and root plate",
+    "u": "",
+    "how": "At each fallen tree you can reach from the trail, measure the trunk and its root plate."
+   },
+   {
+    "k": "gaps",
+    "tool": "number",
+    "t": "Fallen trees seen",
+    "u": "trees",
+    "how": "Walk the trail once. Type how many fallen trees you see from it."
+   },
+   {
+    "k": "fall_deg",
+    "tool": "number",
+    "t": "Direction the tree fell",
+    "u": "degrees",
+    "how": "Stand at the root end, face the top of the tree and read the compass."
+   }
+  ],
+  "refs": [
+   "https://www.memphistravel.com/shelby-farms-park-conservancy"
+  ],
+  "line": [
+   [
+    35.13548,
+    -89.85428
+   ],
+   [
+    35.13593,
+    -89.85459
+   ],
+   [
+    35.13595,
+    -89.85526
+   ],
+   [
+    35.13618,
+    -89.85567
+   ],
+   [
+    35.13614,
+    -89.85653
+   ],
+   [
+    35.13647,
+    -89.8572
+   ],
+   [
+    35.13683,
+    -89.85719
+   ],
+   [
+    35.13723,
+    -89.85677
+   ],
+   [
+    35.13742,
+    -89.85589
+   ],
+   [
+    35.13764,
+    -89.85577
+   ],
+   [
+    35.13829,
+    -89.85572
+   ],
+   [
+    35.13937,
+    -89.85613
+   ],
+   [
+    35.13939,
+    -89.85886
+   ],
+   [
+    35.13958,
+    -89.85937
+   ],
+   [
+    35.13931,
+    -89.85972
+   ],
+   [
+    35.13915,
+    -89.86048
+   ],
+   [
+    35.13974,
+    -89.86155
+   ],
+   [
+    35.14011,
+    -89.86185
+   ],
+   [
+    35.1402,
+    -89.86243
+   ],
+   [
+    35.14053,
+    -89.86268
+   ],
+   [
+    35.14074,
+    -89.86345
+   ],
+   [
+    35.14115,
+    -89.86395
+   ],
+   [
+    35.14118,
+    -89.86514
+   ],
+   [
+    35.14206,
+    -89.86557
+   ],
+   [
+    35.14264,
+    -89.86512
+   ],
+   [
+    35.14313,
+    -89.86596
+   ],
+   [
+    35.14356,
+    -89.86606
+   ],
+   [
+    35.14452,
+    -89.86546
+   ],
+   [
+    35.14471,
+    -89.86555
+   ],
+   [
+    35.14531,
+    -89.867
+   ],
+   [
+    35.14557,
+    -89.86844
+   ],
+   [
+    35.14532,
+    -89.86903
+   ],
+   [
+    35.14533,
+    -89.86942
+   ]
+  ]
+ },
+ {
+  "id": "ss-shelbyfarms-1",
+  "k": "storm sediment",
+  "n": "Shelby Farms flood channel",
+  "at": [
+   35.12343,
+   -89.82528
+  ],
+  "sd": 8,
+  "sure": "check",
+  "soil": "Falaya silt loam (Fm)",
+  "say": "Floods use this old channel beside the Wolf River Trail. Is it filling with silt, being cut deeper, or neither?",
+  "go": "Shelby Farms Park, free, open sunrise to sunset. Stay on the trail, away from the river bank. Do not go during or just after a flood. The channel is about 20 m from the trail, on nearly level ground. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.3,
+    "lo": 0.9,
+    "hi": 1.7,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "silt_cm",
+    "tool": "number",
+    "t": "Fresh silt on top of the leaves",
+    "u": "cm",
+    "how": "Find new silt lying on old leaves on the channel floor. Measure at five spots. Type the middle value, or 0."
+   },
+   {
+    "k": "cut",
+    "tool": "seen",
+    "t": "Bare, fresh banks",
+    "u": "yes/no",
+    "how": "Are the channel sides bare, with roots hanging out?"
+   }
+  ],
+  "refs": [
+   "https://www.memphistravel.com/shelby-farms-park-conservancy"
+  ]
+ },
+ {
+  "id": "dp-shelbyfarms-1",
+  "k": "deposition",
+  "n": "Shelby Farms flood silt",
+  "at": [
+   35.13916,
+   -89.86045
+  ],
+  "sd": 15,
+  "sure": "check",
+  "soil": "Falaya silt loam (Fm)",
+  "say": "The Wolf River floods this ground. Each flood can leave a thin coat of silt. No measured rate was found for this spot.",
+  "go": "Shelby Farms Park, free, open sunrise to sunset. Stay on the trail, away from the river bank. Do not go during or just after a flood. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "silt_cm",
+    "tool": "number",
+    "t": "Fresh silt on top of the leaves",
+    "u": "cm",
+    "how": "Beside the trail, find new silt lying on old leaves. Measure at five spots. Type the middle value, or 0."
+   },
+   {
+    "k": "line",
+    "tool": "number",
+    "t": "Flood line on the trees",
+    "u": "cm",
+    "how": "Measure from the ground to the top of the mud line on a trunk."
+   }
+  ],
+  "refs": [
+   "https://www.memphistravel.com/shelby-farms-park-conservancy"
+  ]
+ },
+ {
+  "id": "sw-campus-1",
+  "k": "slope wash",
+  "n": "Bare soil under campus trees",
+  "at": [
+   35.1216,
+   -89.9361
+  ],
+  "sd": 15,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "The June 2025 air photo shows bare soil under these trees. Rain hits it directly and can carry silt to the walks. Is it washing?",
+  "go": "University of Memphis main campus. Visitor garages cost $3 an hour. No digging on campus.",
+  "m": [],
+  "ask": [
+   {
+    "k": "bare_pct",
+    "tool": "number",
+    "t": "Bare soil",
+    "u": "%",
+    "how": "Look at the ground in front of your feet. How much of it has no leaves or plants on it?"
+   },
+   {
+    "k": "root_cm",
+    "tool": "number",
+    "t": "Exposed root height",
+    "u": "cm",
+    "how": "Measure from the soil to the top of a root that once lay at the surface. Type 0 if none."
+   },
+   {
+    "k": "silt",
+    "tool": "seen",
+    "t": "Silt washed onto the walk",
+    "u": "yes/no",
+    "how": "After rain, is there a film of silt on the walk below the bare ground?"
+   }
+  ],
+  "refs": [
+   "https://memphis.edu/parking/permit/visitor.php",
+   "https://planetarycomputer.microsoft.com/dataset/naip"
+  ]
+ },
+ {
+  "id": "ec-campus-1",
+  "k": "element cycling",
+  "n": "Do campus leaves stay?",
+  "at": [
+   35.12192,
+   -89.9361
+  ],
+  "sd": 20,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "Leaves return nutrients to the soil only if they stay. Compare this lawn with the Old Forest, on the same soil.",
+  "go": "University of Memphis main campus. Visitor garages cost $3 an hour. No digging on campus.",
+  "m": [],
+  "ask": [
+   {
+    "k": "leaf_cm",
+    "tool": "number",
+    "t": "Leaf layer depth",
+    "u": "cm",
+    "how": "Push a ruler through the leaves to the soil at five spots. Type the middle value. Come back each season."
+   },
+   {
+    "k": "oldleaf",
+    "tool": "seen",
+    "t": "Last year's leaves still there",
+    "u": "yes/no",
+    "how": "Lift the top leaves. Is there a darker, broken layer below?"
+   }
+  ],
+  "refs": [
+   "https://memphis.edu/parking/permit/visitor.php"
+  ]
+ },
+ {
+  "id": "dp-ghost-1",
+  "k": "deposition",
+  "n": "Mineral Slough mud on the boards",
+  "at": [
+   35.02819,
+   -89.27318
+  ],
+  "sd": 25,
+  "sure": "check",
+  "soil": "Rosebloom soils, swamp (Sw), beside Grenada silt loam",
+  "say": "The Wolf River floods this swamp. The boardwalk works as a tray that catches mud. How much did the last flood leave?",
+  "go": "About 60 minutes from campus. Ghost River State Natural Area, La Grange, free, open in daylight. Park on Beasley Road. The state asked for money in 2025 to repair the east end of the boardwalk, so turn back if boards are loose or it is closed. Parts are hunted in season. Stay on the walk. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "silt_mm",
+    "tool": "number",
+    "t": "Fresh mud on the walk",
+    "u": "mm",
+    "how": "Find mud left by a flood on the boards or the trail. Measure its depth at five spots. Type the middle value, or 0."
+   },
+   {
+    "k": "line_cm",
+    "tool": "number",
+    "t": "Flood line on a trunk",
+    "u": "cm",
+    "how": "From the walk, measure from the ground up to the top of the mud line."
+   },
+   {
+    "k": "buried",
+    "tool": "seen",
+    "t": "Tree base looks buried",
+    "u": "yes/no",
+    "how": "Does the trunk go into the ground straight, like a post, with no flare?"
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/environment/natural-areas/what-we-do/sna/cp/ghost-river.html",
+   "https://www.tn.gov/environment/news/2025/3/10/ghost-river-state-natural-area-seeks-public-input-on-grant-proposal.html"
+  ]
+ },
+ {
+  "id": "dp-clark-1",
+  "k": "deposition",
+  "n": "Clark boardwalk mud",
+  "at": [
+   35.05654,
+   -89.53781
+  ],
+  "sd": 25,
+  "sure": "check",
+  "soil": "Rosebloom soils, swamp (Sw)",
+  "say": "This boardwalk crosses the Wolf River swamp near Rossville. The boards catch mud from each flood. Compare it with Mineral Slough, upstream.",
+  "go": "About 30 minutes from campus. William B. Clark State Natural Area, free, no hunting. Park on the east side of Highway 194, just north of the river bridge. Stay on the 1,600-foot boardwalk. Do not go during a flood. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "silt_mm",
+    "tool": "number",
+    "t": "Fresh mud on the walk",
+    "u": "mm",
+    "how": "Find mud left by a flood on the boards or the trail. Measure its depth at five spots. Type the middle value, or 0."
+   },
+   {
+    "k": "line_cm",
+    "tool": "number",
+    "t": "Flood line on a trunk",
+    "u": "cm",
+    "how": "From the walk, measure from the ground up to the top of the mud line."
+   },
+   {
+    "k": "buried",
+    "tool": "seen",
+    "t": "Tree base looks buried",
+    "u": "yes/no",
+    "how": "Does the trunk go into the ground straight, like a post, with no flare?"
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/environment/natural-areas/what-we-do/sna/cp/william-b-clark.html"
+  ]
+ },
+ {
+  "id": "dp-riverwoods-1",
+  "k": "deposition",
+  "n": "Riverwoods flood silt",
+  "at": [
+   35.10931,
+   -89.79239
+  ],
+  "sd": 20,
+  "sure": "check",
+  "soil": "Falaya silt loam (Fm)",
+  "say": "A short trail crosses old Wolf River flood plain. Is flood silt still settling here, or has the lowered river stopped reaching it?",
+  "go": "Riverwoods State Natural Area, Germantown, free. Park on Kimbrough. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [],
+  "ask": [
+   {
+    "k": "buried",
+    "tool": "seen",
+    "t": "Tree base looks buried",
+    "u": "yes/no",
+    "how": "Does the trunk go into the ground straight, like a post, with no flare?"
+   },
+   {
+    "k": "silt_cm",
+    "tool": "number",
+    "t": "Fresh silt on top of the leaves",
+    "u": "cm",
+    "how": "Beside the trail, find new silt lying on old leaves. Measure at five spots. Type the middle value, or 0."
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/environment/natural-areas/what-we-do/sna/cp/riverwoods.html"
+  ]
+ },
+ {
+  "id": "gg-johnson-1",
+  "k": "gully growth",
+  "n": "Johnson Creek gully by the path",
+  "at": [
+   34.91575,
+   -90.13495
+  ],
+  "sd": 10,
+  "sure": "likely",
+  "soil": "Collins silt loam (Cg)",
+  "say": "The paved path crosses a gully here. In 2018 it had a head on the north side of the path, and it went on toward the creek on the south side. How deep and fresh is the north part now?",
+  "go": "About 30 minutes from campus. Johnson Creek Greenway, 3747 Baldwin Road N., Lake Cormorant, Mississippi. Open 30 minutes before sunrise to 30 minutes after sunset. Stay on the path: the land beside it may be private. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.4,
+    "lo": 1.0,
+    "hi": 1.8,
+    "on": "2018",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2018). MS Central Delta 2018 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   },
+   {
+    "k": "head_m",
+    "t": "Gully head to the path",
+    "u": "m",
+    "v": 9,
+    "lo": 6,
+    "hi": 12,
+    "on": "2018",
+    "by": "Airborne lidar and the USGS trail map",
+    "src": "U.S. Geological Survey. (2018). MS Central Delta 2018 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stay on the path. Face the gully, about 9 m north, and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   }
+  ],
+  "refs": [
+   "https://desotocountyms.gov/Facilities/Facility/Details/Johnson-Creek-Greenway-7"
+  ]
+ },
+ {
+  "id": "gl-bighill-1",
+  "k": "gully",
+  "n": "Azalea Spring gully",
+  "at": [
+   35.04186,
+   -88.72892
+  ],
+  "sd": 5,
+  "sure": "measured",
+  "soil": "Smithdale fine sandy loam, 12 to 25 percent slopes (SmE)",
+  "say": "This sandy gully was the same depth in three surveys: 2015, 2019 and 2025. Does it look healed, with leaves and moss on its walls?",
+  "go": "About 110 minutes from campus. Big Hill Pond State Park, near Pocahontas, Tennessee, free, open dawn to dusk. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 2.2,
+    "lo": 1.2,
+    "hi": 2.6,
+    "on": "2025",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2025). TN West3County 2025 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Only if the trail reaches the floor. Push a ruler in at five spots. Type the middle value."
+   }
+  ],
+  "refs": [
+   "https://www.americasstateparks.org/state-park/big-hill-pond/"
+  ]
+ },
+ {
+  "id": "gl-chickasaw-1",
+  "k": "gully",
+  "n": "Fern Creek Trail channel",
+  "at": [
+   35.3923,
+   -88.77673
+  ],
+  "sd": 6,
+  "sure": "likely",
+  "soil": "Smithdale fine sandy loam, 12-25% slopes (SME)",
+  "say": "A creek has cut into sandy soil beside the trail. Its depth here was the same in the 2011-12 and 2019 lidar surveys. Look for layers in the bank.",
+  "go": "About 90 minutes from campus. Chickasaw State Park, near Henderson, Tennessee, free. Hours not found, so go in daylight. Stay on the trail and not after heavy rain. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.0,
+    "lo": 0.6,
+    "hi": 1.4,
+    "on": "2019",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2019). TN West 2019 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   }
+  ],
+  "refs": [
+   "https://tnvacation.com/vendors/chickasaw_state_park"
+  ]
+ },
+ {
+  "id": "gl-craighead-1",
+  "k": "gully",
+  "n": "Craighead Forest gully",
+  "at": [
+   35.76762,
+   -90.70017
+  ],
+  "sd": 5,
+  "sure": "measured",
+  "soil": "Brandon-Saffell association, moderately steep (6)",
+  "say": "This gully cuts gravelly soil on Crowley's Ridge. It was 1.3 m deep in both 2011 and 2023. Has it stopped growing?",
+  "go": "About 80 minutes from campus. Craighead Forest Park, Jonesboro, Arkansas, open 6 AM to 10 PM. Go in daylight. Bikes use the trail, so step aside to measure. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.3,
+    "lo": 0.9,
+    "hi": 1.7,
+    "on": "2023",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2023). AR Eastern 2023 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Only if the trail reaches the floor. Push a ruler in at five spots. Type the middle value."
+   }
+  ],
+  "refs": [
+   "https://www.jonesboroar.gov/Facilities/Facility/Details/Craighead-Forest-Park-19"
+  ]
+ },
+ {
+  "id": "gl-meeman-3",
+  "k": "gully",
+  "n": "Shelby Forest trail stream cut",
+  "at": [
+   35.3515,
+   -90.05351
+  ],
+  "sd": 5,
+  "sure": "likely",
+  "soil": "Adler silt loam, 0 to 2 percent slopes, occasionally flooded (Ad)",
+  "say": "A small stream has cut a channel up to about 2 m deep where the Chickasaw Bluff Trail crosses it. Are the banks bare and falling in, or green and steady?",
+  "go": "About 30 minutes from campus. Meeman-Shelby Forest State Park, open 7 AM to 7 PM. Hunting is allowed on some days in season, so check the state dates first. Stay on the trail. Look and measure only: do not dig or take soil.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.7,
+    "lo": 0.7,
+    "hi": 2.1,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail, well back from the edge. Point where the arrow shows and tap Measure."
+   },
+   {
+    "k": "fresh",
+    "tool": "seen",
+    "t": "Bare, fresh head or walls",
+    "u": "yes/no",
+    "how": "Is bare soil showing, with roots hanging out or new slumps?"
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Only if the trail reaches the floor. Push a ruler in at five spots. Type the middle value."
+   }
+  ],
+  "refs": [
+   "https://www.tn.gov/content/tn/twra/wildlife-management-areas/west-tennessee-r1/meeman-shelby-forest-wma-state-park.html",
+   "https://www.memphistravel.com/meeman-shelby-forest-state-park"
   ]
  }
 ]

@@ -1,0 +1,786 @@
+[
+ {
+  "id": "wet-stays-4",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Shelby Farms, hillside grass",
+  "at": [
+   35.13858,
+   -89.81062
+  ],
+  "at2": [
+   35.13948,
+   -89.81172
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase",
+  "say": "After rain this grass looks wetter than the grass nearby. It still did about a week later. Soil that drains slowly could do that. So could a low spot, a leak or thick grass. The drier spot is 141 m northwest.",
+  "yes": "Wetter here a week after rain, and no pipe, sprinkler or shade: slow drainage is likely.",
+  "no": "Same as the drier spot: the satellite saw the grass or the soil color, not water.",
+  "go": "Shelby Farms, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 13,
+    "lo": 5,
+    "hi": 20,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 9,
+    "lo": 3,
+    "hi": 14,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "wet-stays-5",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "W.C. Johnson Park, south lawn",
+  "at": [
+   35.08278,
+   -89.67706
+  ],
+  "at2": [
+   35.0826,
+   -89.6775
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief",
+  "say": "After rain this grass looks wetter than the grass nearby. It still did about a week later. Soil that drains slowly could do that. So could a low spot, a leak or thick grass. The drier spot is 45 m southwest.",
+  "yes": "Wetter here a week after rain, and no pipe, sprinkler or shade: slow drainage is likely.",
+  "no": "Same as the drier spot: the satellite saw the grass or the soil color, not water.",
+  "go": "W.C. Johnson Park, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 40,
+    "lo": 27,
+    "hi": 55,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 13,
+    "lo": 2,
+    "hi": 21,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-65"
+ },
+ {
+  "id": "wet-weather-1",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Cherokee Park, lower lawn",
+  "at": [
+   35.09214,
+   -89.96331
+  ],
+  "at2": [
+   35.09304,
+   -89.96375
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Graded land, silty materials (Udorthent, silty)",
+  "say": "Just after rain this grass looks wetter than the grass nearby. About a week later we could not measure a lasting difference. The top of the soil may simply dry with the weather. The drier spot is 108 m north.",
+  "yes": "Same as the drier spot a week after rain: the surface dries with the weather.",
+  "no": "Still wetter a week after rain: water drains slowly here and the satellite missed it.",
+  "go": "Cherokee Park, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 31,
+    "lo": 23,
+    "hi": 40,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 8,
+    "lo": 0,
+    "hi": 16,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-130"
+ },
+ {
+  "id": "wet-weather-2",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "W.J. Freeman Park, south lawn",
+  "at": [
+   35.1978,
+   -89.87178
+  ],
+  "at2": [
+   35.19744,
+   -89.87068
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief",
+  "say": "Just after rain this grass looks wetter than the grass nearby. About a week later we could not measure a lasting difference. The top of the soil may simply dry with the weather. The drier spot is 108 m east.",
+  "yes": "Same as the drier spot a week after rain: the surface dries with the weather.",
+  "no": "Still wetter a week after rain: water drains slowly here and the satellite missed it.",
+  "go": "W.J. Freeman Park, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 32,
+    "lo": 25,
+    "hi": 40,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 1,
+    "lo": -4,
+    "hi": 4,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-42"
+ },
+ {
+  "id": "wet-weather-3",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Blue Lagoon, north shore lawn",
+  "at": [
+   35.268,
+   -89.78509
+  ],
+  "at2": [
+   35.2671,
+   -89.78575
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Collins silt loam, 0 to 2 percent slopes, occasionally flooded, brief duration",
+  "say": "Just after rain this grass looks wetter than the grass nearby. About a week later we could not measure a lasting difference. The top of the soil may simply dry with the weather. The drier spot is 117 m southwest.",
+  "yes": "Same as the drier spot a week after rain: the surface dries with the weather.",
+  "no": "Still wetter a week after rain: water drains slowly here and the satellite missed it.",
+  "go": "Blue Lagoon, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 23,
+    "lo": 13,
+    "hi": 37,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 8,
+    "lo": -5,
+    "hi": 22,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-20"
+ },
+ {
+  "id": "wet-weather-4",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Lowrance Road Park, north lawn",
+  "at": [
+   35.03904,
+   -89.80556
+  ],
+  "at2": [
+   35.03886,
+   -89.80468
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Grenada silt loam, 2 to 5 percent slopes",
+  "say": "The satellites cannot settle this one. The answer changes with the grass we compare it to, or the range is too wide. The drier spot is 83 m east.",
+  "yes": "Wetter here a week after rain, and no pipe, sprinkler or shade: slow drainage is likely.",
+  "no": "Same as the drier spot: the surface dries with the weather.",
+  "go": "Lowrance Road Park, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 21,
+    "lo": 14,
+    "hi": 29,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 5,
+    "lo": 0,
+    "hi": 9,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-297"
+ },
+ {
+  "id": "wet-unsure-1",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Shelby Farms, grass east of the pond",
+  "at": [
+   35.13876,
+   -89.80886
+  ],
+  "at2": [
+   35.13984,
+   -89.81172
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Memphis silt loam, 8 to 12 percent slopes, moderately eroded, northern phase",
+  "say": "The satellites cannot settle this one. The answer changes with the grass we compare it to, or the range is too wide. The drier spot is 286 m northwest.",
+  "yes": "Wetter here a week after rain, and no pipe, sprinkler or shade: slow drainage is likely.",
+  "no": "Same as the drier spot: the surface dries with the weather.",
+  "go": "Shelby Farms, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 19,
+    "lo": 13,
+    "hi": 27,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 9,
+    "lo": 3,
+    "hi": 16,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-300"
+ },
+ {
+  "id": "wet-unsure-2",
+  "k": "slow or fast drying ground",
+  "kind": "wet-lasting",
+  "n": "Edmund Orgill Park, below the lake bank",
+  "at": [
+   35.37005,
+   -89.8357
+  ],
+  "at2": [
+   35.36897,
+   -89.839
+  ],
+  "sd": 10,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0 to 2 percent slopes, frequently flooded, very brief",
+  "say": "The satellites cannot settle this one. The answer changes with the grass we compare it to, or the range is too wide. The drier spot is 322 m west.",
+  "yes": "Wetter here a week after rain, and no pipe, sprinkler or shade: slow drainage is likely.",
+  "no": "Same as the drier spot: the surface dries with the weather.",
+  "go": "Edmund Orgill Park, a public park. Both spots are within 30 m of a mapped path. Nobody has walked it yet. Go 4 to 8 days after 15 mm or more of rain, when the last 3 days had almost none. Visit both spots on one trip. Looking needs no permission. Use an auger only when your instructor says so.",
+  "dig": "auger",
+  "look_only": false,
+  "m": [
+   {
+    "k": "gain",
+    "t": "Rise in wetness index over the drier spot, 1 to 3 days after rain",
+    "u": "% (index)",
+    "v": 11,
+    "lo": 4,
+    "hi": 20,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   },
+   {
+    "k": "stay",
+    "t": "Part of that rise left 4 to 8 days after rain",
+    "u": "% (index)",
+    "v": 7,
+    "lo": -1,
+    "hi": 14,
+    "on": "2015-12 to 2026-12",
+    "by": "Sentinel-2",
+    "src": "Sentinel-2 images, December 2015 to December 2026, leaving out July to September. Wet spot compared with the drier spot on the same dates, plant cover allowed for. Range is 95%. course-dev/satellite-wetness/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "wetter",
+    "tool": "pick",
+    "t": "Which spot is wetter underfoot?",
+    "u": "",
+    "how": "Press your shoe down at both spots.",
+    "of": [
+     "wetter here",
+     "wetter at the drier spot",
+     "same"
+    ]
+   },
+   {
+    "k": "here",
+    "tool": "pick",
+    "t": "What is the ground like here?",
+    "u": "",
+    "how": "",
+    "of": [
+     "water stands or fills a footprint",
+     "soft or damp",
+     "firm and dry"
+    ]
+   },
+   {
+    "k": "low",
+    "tool": "pick",
+    "t": "Is this spot lower than the ground around it?",
+    "u": "",
+    "how": "",
+    "of": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "k": "cause",
+    "tool": "pick",
+    "t": "What else could keep it wet?",
+    "u": "",
+    "how": "",
+    "of": [
+     "pipe, ditch or drain",
+     "sprinkler",
+     "shade",
+     "nothing seen"
+    ]
+   }
+  ],
+  "safe": "pad-266"
+ }
+]
