@@ -52,23 +52,10 @@
       {
        "name": "Compare scans",
        "mean": "See what soil was lost or gained",
-       "rows": [
-        {
-         "name": "Compare two scans",
-         "mean": "See what soil was lost or gained",
-         "page": "topo",
-         "path": [
-          "Scans and relief maps",
-          "Compare scans",
-          "Compare two scans"
-         ]
-        },
-        {
-         "name": "Same view again",
-         "mean": "An old picture beside a new one",
-         "page": "sameview",
-         "path": []
-        }
+       "page": "topo",
+       "path": [
+        "Scans and relief maps",
+        "Compare scans"
        ]
       },
       {
@@ -138,23 +125,10 @@
       {
        "name": "Sheet and rill erosion",
        "mean": "Soil lost from a slope, and into a pond",
-       "rows": [
-        {
-         "name": "Soil lost here",
-         "mean": "Soil lost from a slope, and into a pond",
-         "page": "land",
-         "path": [
-          "Erosion",
-          "Sheet and rill erosion",
-          "Soil lost here"
-         ]
-        },
-        {
-         "name": "Missing horizons",
-         "mean": "Soil gone above the Bt",
-         "page": "missing",
-         "path": []
-        }
+       "page": "land",
+       "path": [
+        "Erosion",
+        "Sheet and rill erosion"
        ]
       },
       {
@@ -345,45 +319,19 @@
       {
        "name": "Color and horizons",
        "mean": "From a picture of soil, a core or a bank",
-       "rows": [
-        {
-         "name": "Color of a sample",
-         "mean": "Munsell color and horizons, from a picture",
-         "page": "soil",
-         "path": [
-          "Describe a sample",
-          "Color and horizons",
-          "Color of a sample"
-         ]
-        },
-        {
-         "name": "Gray share",
-         "mean": "Gray and red patches in a soil face",
-         "page": "grayshare",
-         "path": []
-        }
+       "page": "soil",
+       "path": [
+        "Describe a sample",
+        "Color and horizons"
        ]
       },
       {
        "name": "Texture and consistence",
        "mean": "Hand tests, step by step",
-       "rows": [
-        {
-         "name": "Texture by hand",
-         "mean": "Feel tests, step by step",
-         "page": "soil",
-         "path": [
-          "Describe a sample",
-          "Texture and consistence",
-          "Texture by hand"
-         ]
-        },
-        {
-         "name": "Structure",
-         "mean": "Size of the pieces, from a picture",
-         "page": "structure",
-         "path": []
-        }
+       "page": "soil",
+       "path": [
+        "Describe a sample",
+        "Texture and consistence"
        ]
       },
       {
