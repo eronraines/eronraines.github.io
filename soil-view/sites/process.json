@@ -10,31 +10,179 @@
   "sd": 8,
   "sure": "likely",
   "soil": "Memphis silt loam, 2-5% slopes (MeB)",
-  "say": "A tree or trees came down here between August 2014 and June 2016. Lidar cannot show whether the roots lifted a pit and mound, so look.",
-  "go": "Open to the public, day use only (Tennessee natural areas page). Park outside the forest and walk in on the trails. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "say": "A tree or trees came down here between August 2014 and June 2016. Lidar from March 2017 shows the gap but no clear root pit or trunk, so look.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
   "m": [],
   "ask": [
    {
-    "k": "pit",
+    "k": "uproot",
     "tool": "seen",
-    "t": "Pit and mound present",
+    "t": "Uprooted, not snapped",
     "u": "yes/no",
-    "how": "Look for a hole beside a root plate or a low mound. Answer yes, no or not sure."
-   },
-   {
-    "k": "pit_cm",
-    "tool": "number",
-    "t": "Pit depth",
-    "u": "cm",
-    "how": "Measure from the old ground level to the pit floor."
+    "how": "Uprooted means a raised root plate and a hole. Snapped means a broken stump. Answer yes, no or not sure."
    },
    {
     "k": "log",
     "tool": "fallen",
     "t": "Fallen trunk",
     "u": "",
-    "how": "If the trunk is still there, measure it with the fallen tree tool."
+    "how": "Measure the trunk and root plate with the fallen tree tool."
+   },
+   {
+    "k": "fall_deg",
+    "tool": "number",
+    "t": "Direction the tree fell",
+    "u": "degrees",
+    "how": "Stand at the root end, face the top of the tree and read the compass."
+   },
+   {
+    "k": "dbh_cm",
+    "tool": "number",
+    "t": "Trunk width at chest height",
+    "u": "cm",
+    "how": "Measure 1.37 m up the trunk from the root end."
+   },
+   {
+    "k": "plate_h_cm",
+    "tool": "number",
+    "t": "Root wad height",
+    "u": "cm",
+    "how": "Ground to the top of the raised roots."
+   },
+   {
+    "k": "plate_w_cm",
+    "tool": "number",
+    "t": "Root wad width",
+    "u": "cm",
+    "how": "Side to side, across the widest part."
+   },
+   {
+    "k": "plate_t_cm",
+    "tool": "number",
+    "t": "Root wad thickness",
+    "u": "cm",
+    "how": "Front to back, soil and roots together."
+   },
+   {
+    "k": "pit_cm",
+    "tool": "number",
+    "t": "Depth of soil removed",
+    "u": "cm",
+    "how": "Old ground level to the lowest part of the hole. Type 0 if there is no hole."
+   },
+   {
+    "k": "species",
+    "tool": "seen",
+    "t": "Species known",
+    "u": "yes/no",
+    "how": "Name the tree from bark, buds or leaves. Put the name in the note."
    }
+  ]
+ },
+ {
+  "id": "tt-overton-2",
+  "k": "tree throw",
+  "n": "Long fallen trunk, Old Forest",
+  "at": [
+   35.14399,
+   -89.98642
+  ],
+  "sd": 5,
+  "sure": "likely",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "A tall tree stood here in 2011. In March 2017 lidar saw a straight trunk on the ground, running north to south. It saw no root pit, so the tree may have snapped. Find out which.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. The spot is about 90 m from the paved loop. Use the forest paths and look from the nearest one. Check overhead for hanging limbs. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "m": [
+   {
+    "k": "trunk_m",
+    "t": "Trunk seen on the ground",
+    "u": "m",
+    "v": 25,
+    "lo": 22,
+    "hi": 33,
+    "on": "2017-03",
+    "by": "Airborne lidar points",
+    "src": "U.S. Geological Survey. (2011-12, 2017). Shelby County lidar point clouds, 3D Elevation Program (sets TN_Memphis_2011, TN_ShelbyCo_2012 and TN_ShelbyCo_2017). https://registry.opendata.aws/usgs-lidar/"
+   }
+  ],
+  "ask": [
+   {
+    "k": "uproot",
+    "tool": "seen",
+    "t": "Uprooted, not snapped",
+    "u": "yes/no",
+    "how": "Uprooted means a raised root plate and a hole. Snapped means a broken stump. Answer yes, no or not sure."
+   },
+   {
+    "k": "log",
+    "tool": "fallen",
+    "t": "Fallen trunk",
+    "u": "",
+    "how": "Measure the trunk and root plate with the fallen tree tool."
+   },
+   {
+    "k": "fall_deg",
+    "tool": "number",
+    "t": "Direction the tree fell",
+    "u": "degrees",
+    "how": "Stand at the root end, face the top of the tree and read the compass."
+   },
+   {
+    "k": "dbh_cm",
+    "tool": "number",
+    "t": "Trunk width at chest height",
+    "u": "cm",
+    "how": "Measure 1.37 m up the trunk from the root end."
+   },
+   {
+    "k": "plate_h_cm",
+    "tool": "number",
+    "t": "Root wad height",
+    "u": "cm",
+    "how": "Ground to the top of the raised roots."
+   },
+   {
+    "k": "plate_w_cm",
+    "tool": "number",
+    "t": "Root wad width",
+    "u": "cm",
+    "how": "Side to side, across the widest part."
+   },
+   {
+    "k": "plate_t_cm",
+    "tool": "number",
+    "t": "Root wad thickness",
+    "u": "cm",
+    "how": "Front to back, soil and roots together."
+   },
+   {
+    "k": "pit_cm",
+    "tool": "number",
+    "t": "Depth of soil removed",
+    "u": "cm",
+    "how": "Old ground level to the lowest part of the hole. Type 0 if there is no hole."
+   },
+   {
+    "k": "species",
+    "tool": "seen",
+    "t": "Species known",
+    "u": "yes/no",
+    "how": "Name the tree from bark, buds or leaves. Put the name in the note."
+   }
+  ],
+  "line": [
+   [
+    35.144102,
+    -89.986435
+   ],
+   [
+    35.14399,
+    -89.986428
+   ],
+   [
+    35.143877,
+    -89.986421
+   ]
   ]
  },
  {
@@ -49,7 +197,7 @@
   "sure": "measured",
   "soil": "Memphis silt loam, 2-5% slopes (MeB)",
   "say": "Fallen trees are left to lie here. Rhodes College found ten treefall gaps in fall 2015, and trees have fallen since. Map each root mound you find.",
-  "go": "Open to the public, day use only (Tennessee natural areas page). Park outside the forest and walk in on the trails. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
   "m": [
    {
     "k": "gaps",
@@ -270,7 +418,7 @@
   "sure": "measured",
   "soil": "Memphis silt loam, 2-5% slopes (MeB)",
   "say": "A shallow gully carries storm water through old-growth forest on loess. It is small and slow beside the city gullies.",
-  "go": "Open to the public, day use only (Tennessee natural areas page). Park outside the forest and walk in on the trails. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. The gully is about 65 m from the paved loop. Use the forest paths. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
   "m": [
    {
     "k": "depth_m",
@@ -407,6 +555,303 @@
     35.148448,
     -89.98348
    ]
+  ]
+ },
+ {
+  "id": "gl-overton-2",
+  "k": "gully",
+  "n": "Channel by the Old Forest loop",
+  "at": [
+   35.14333,
+   -89.98564
+  ],
+  "sd": 3,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "A small channel lies a few steps from the paved loop. It may be a natural gully, a road ditch or both. Look for a cut head, bare walls and moved leaves.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Measure from beside the paved loop. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 0.5,
+    "lo": 0.1,
+    "hi": 0.9,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand back from the edge, point at the marked cross-section and tap Measure."
+   },
+   {
+    "k": "natural",
+    "tool": "seen",
+    "t": "Looks natural, not dug",
+    "u": "yes/no",
+    "how": "A dug ditch is straight and even. A gully winds and has a steep upper end."
+   }
+  ]
+ },
+ {
+  "id": "gg-ellendale-1",
+  "k": "gully growth",
+  "n": "Ellendale Park storm channel",
+  "at": [
+   35.23031,
+   -89.82328
+  ],
+  "sd": 3,
+  "sure": "check",
+  "soil": "Falaya silt loam (Fm)",
+  "say": "A storm channel runs beside the walking trail. Lidar gives its size in 2017. Measure the same place each term to see if it is cutting, filling or steady.",
+  "go": "City of Bartlett park, 3800 Greenleaf Cove, with a 3/4 mile fitness trail. Hours not found, so go in daylight. Measure from the trail side and not after heavy rain.",
+  "m": [
+   {
+    "k": "depth_m",
+    "t": "Depth",
+    "u": "m",
+    "v": 1.3,
+    "lo": 0.9,
+    "hi": 1.7,
+    "on": "2017-03",
+    "by": "Airborne lidar",
+    "src": "U.S. Geological Survey. (2017). TN ShelbyCo 2017 lidar, 1 m elevation model, 3D Elevation Program. https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "depth_m",
+    "tool": "gully",
+    "how": "Stand on the trail side, point across the channel and tap Measure."
+   },
+   {
+    "k": "bare",
+    "tool": "seen",
+    "t": "Bare, fresh banks",
+    "u": "yes/no",
+    "how": "Are the banks bare, with roots hanging out?"
+   }
+  ]
+ },
+ {
+  "id": "ss-alcy-1",
+  "k": "storm sediment",
+  "n": "Alcy-Samuels Park channel fill",
+  "at": [
+   35.08001,
+   -89.9938
+  ],
+  "sd": 5,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "The ground in this channel rose between the 2011-12 and 2017 lidar surveys. Storm sediment could do that. So could fill placed by people. Find out which.",
+  "go": "City of Memphis park with a walking trail about 9 m away. Hours not found, so go in daylight. Stay on the park side and not after heavy rain.",
+  "m": [
+   {
+    "k": "gain_m3",
+    "t": "Material added, 2011-12 to 2017",
+    "u": "m3",
+    "v": 81,
+    "lo": 50,
+    "hi": 112,
+    "on": "2017-03",
+    "by": "Two lidar surveys",
+    "src": "Project calculation from U.S. Geological Survey lidar of 2011-12 and March 2017 (3D Elevation Program, https://www.usgs.gov/3d-elevation-program), sideways shift removed. Method: course-dev/process-sites/README.md"
+   }
+  ],
+  "ask": [
+   {
+    "k": "fill",
+    "tool": "seen",
+    "t": "Loose storm sediment, not dumped fill",
+    "u": "yes/no",
+    "how": "Storm sediment is sorted sand and silt in thin layers. Fill has bricks, concrete or mixed clods."
+   },
+   {
+    "k": "floor_cm",
+    "tool": "number",
+    "t": "Loose sediment on the floor",
+    "u": "cm",
+    "how": "Push a ruler into the channel floor at five spots. Type the middle value."
+   }
+  ]
+ },
+ {
+  "id": "dp-nashoba-1",
+  "k": "deposition",
+  "n": "Wolf River flood silt by the trail",
+  "at": [
+   35.11569,
+   -89.79835
+  ],
+  "sd": 15,
+  "sure": "likely",
+  "soil": "Waverly silt loam (Wv)",
+  "say": "The Wolf River floods this flat ground. About 300 m west, buried trees showed fast silt build-up in the late 1980s. Is silt still arriving here?",
+  "go": "Nashoba Park, City of Germantown, open dawn to dusk. Stay on the trail, away from the river bank. Do not go during or just after a flood.",
+  "m": [
+   {
+    "k": "silt_cmyr",
+    "t": "Silt added to the river bank, about 300 m away",
+    "u": "cm/yr",
+    "v": 10.0,
+    "on": "late 1980s",
+    "by": "Burial depth divided by tree age",
+    "src": "Simon, A., & Hupp, C. R. (1992). Geomorphic and vegetative recovery processes along modified stream channels of West Tennessee (Open-File Report 91-502, p. 96, Table 22). U.S. Geological Survey. https://pubs.usgs.gov/of/1991/ofr_91-502/pdf/ofr_91-502.pdf"
+   }
+  ],
+  "ask": [
+   {
+    "k": "silt_cm",
+    "tool": "number",
+    "t": "Fresh silt on top of the leaves",
+    "u": "cm",
+    "how": "Beside the trail, find new silt lying on old leaves. Measure its depth at five spots. Type the middle value, or 0."
+   },
+   {
+    "k": "line",
+    "tool": "number",
+    "t": "Flood line on the trees",
+    "u": "cm",
+    "how": "Measure from the ground to the top of the mud line on a trunk."
+   }
+  ]
+ },
+ {
+  "id": "mx-nashoba-1",
+  "k": "mixing",
+  "n": "Crayfish mounds on wet silt",
+  "at": [
+   35.11357,
+   -89.79715
+  ],
+  "sd": 20,
+  "sure": "check",
+  "soil": "Waverly silt loam (Wv)",
+  "say": "Burrowing crayfish carry wet subsoil up and leave it in mud chimneys. On similar open silt loam in southeast Missouri, a survey found 110 active burrows in 330 m2. Nobody has counted them here.",
+  "go": "Nashoba Park, City of Germantown, open dawn to dusk. Stay beside the trail. Do not go during or just after a flood.",
+  "m": [],
+  "ask": [
+   {
+    "k": "mounds",
+    "tool": "number",
+    "t": "Active burrows in a 10 m by 10 m square",
+    "u": "burrows",
+    "how": "Go in spring. Pace out a square on open, wet ground. Count mud chimneys and holes with fresh mud. Zero is a result too."
+   },
+   {
+    "k": "sub",
+    "tool": "seen",
+    "t": "Gray mud on top",
+    "u": "yes/no",
+    "how": "Is the chimney grayer than the soil around it?"
+   }
+  ],
+  "refs": [
+   "Bloomer, C. C., Taylor, C. A., & DiStefano, R. J. (2022). Integrating burrowing crayfish and waterfowl conservation management on moist-soil wetlands. Environmental Conservation, 49(2), 130-135. https://doi.org/10.1017/s0376892922000078"
+  ]
+ },
+ {
+  "id": "ec-overton-1",
+  "k": "element cycling",
+  "n": "Old Forest leaf layer",
+  "at": [
+   35.14787,
+   -89.98582
+  ],
+  "sd": 15,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "Fallen leaves return nutrients to the soil. How long they lie here is one sign of how fast that happens. No measurement from this forest was found.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Measure within a step of the paved loop. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "m": [],
+  "ask": [
+   {
+    "k": "leaf_cm",
+    "tool": "number",
+    "t": "Leaf layer depth",
+    "u": "cm",
+    "how": "Push a ruler through the leaves to the soil at five spots. Type the middle value. Come back each season."
+   },
+   {
+    "k": "oldleaf",
+    "tool": "seen",
+    "t": "Last year's leaves still there",
+    "u": "yes/no",
+    "how": "Lift the top leaves. Is there a darker, broken layer below?"
+   }
+  ]
+ },
+ {
+  "id": "sw-overton-1",
+  "k": "slope wash",
+  "n": "Old Forest slope beside the loop",
+  "at": [
+   35.15037,
+   -89.98473
+  ],
+  "sd": 15,
+  "sure": "check",
+  "soil": "Memphis silt loam, 2-5% slopes (MeB)",
+  "say": "This is one of the steeper spots beside the loop, about 11%. Rain can carry loose silt downhill where leaves are thin. Exposed roots show how much soil has gone.",
+  "go": "Open to the public, dawn to dusk (Overton Park and Tennessee natural areas pages). Park outside the forest and walk in. Measure within a step of the paved loop. Looking and measuring by phone only: collecting soil or installing gear needs a state permit, asked for 30 days ahead.",
+  "m": [],
+  "ask": [
+   {
+    "k": "bare_pct",
+    "tool": "number",
+    "t": "Bare soil",
+    "u": "%",
+    "how": "Look at a 1 m square of ground. How much has no leaves or plants on it?"
+   },
+   {
+    "k": "root_cm",
+    "tool": "number",
+    "t": "Exposed root height",
+    "u": "cm",
+    "how": "Measure from the soil to the top of a root that once lay at the surface. Type 0 if none."
+   }
+  ]
+ },
+ {
+  "id": "cr-pinson-1",
+  "k": "creep",
+  "n": "Pinson Mounds embankment",
+  "at": [
+   35.4969,
+   -88.6717
+  ],
+  "sd": 30,
+  "sure": "likely",
+  "soil": "Built fill on Lexington silt loam (LeB)",
+  "say": "People built this low bank about 1,500 to 2,000 years ago. It has rounded very little since, so soil creep here has been slow. This is the one creep site with a known age, public trails and no digging needed.",
+  "go": "Pinson Mounds State Archaeological Park, near Jackson, well outside the 30 minute field area. Open 8 AM to 5 PM in winter and 7 PM in summer (state tourism page). Stay on the trail. No digging or walking on the works.",
+  "m": [
+   {
+    "k": "creep_m2yr",
+    "t": "Creep rate, upper limit",
+    "u": "m2/yr",
+    "lo": 0,
+    "hi": 0.002,
+    "on": "about 1,770 years",
+    "by": "Lidar shape and known age",
+    "src": "Project calculation, course-dev/creep-rate/creep-rate-sites.xlsx. Age: https://www.tn.gov/content/dam/tn/environment/archaeology/documents/research-series/arch_rs07_pinson-redacted.pdf"
+   }
+  ],
+  "ask": [
+   {
+    "k": "round",
+    "tool": "seen",
+    "t": "Bank still visible",
+    "u": "yes/no",
+    "how": "From the trail, can you see a low, rounded bank?"
+   }
   ]
  }
 ]
