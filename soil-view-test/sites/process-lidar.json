@@ -1,0 +1,122 @@
+[
+ {
+  "id": "lc-steeple-1",
+  "k": "bank erosion",
+  "n": "Steeplechase Park creek bank",
+  "at": [
+   35.04577,
+   -89.64748
+  ],
+  "sd": 5,
+  "sure": "likely",
+  "soil": "Collins silt loam, 0-2% slopes",
+  "say": "The creek bank about 14 m east of here lost soil between March 2017 and spring 2025. The deepest drop is about 3.3 m.",
+  "go": "Mapped as open park land beside a path. Nobody has walked it for this project. Stay on the path, away from the bank edge, and do not go after heavy rain.",
+  "m": [
+   {
+    "k": "drop_m",
+    "t": "Deepest drop, 2017 to 2025",
+    "u": "m",
+    "v": 3.3,
+    "lo": 3.0,
+    "hi": 3.6,
+    "on": "2025-03",
+    "by": "Two airborne lidar surveys",
+    "src": "U.S. Geological Survey, 3D Elevation Program lidar, TN ShelbyCo 2017 and TN West3County B25 (2025). https://www.usgs.gov/3d-elevation-program"
+   }
+  ],
+  "ask": [
+   {
+    "k": "bare",
+    "tool": "seen",
+    "t": "Bare, fresh banks",
+    "u": "yes/no",
+    "how": "From the path: are the banks bare, with roots hanging out?"
+   },
+   {
+    "k": "leaning",
+    "tool": "seen",
+    "t": "Trees leaning over the channel",
+    "u": "yes/no",
+    "how": "From the path: do trees on the bank lean toward the water?"
+   },
+   {
+    "k": "scan",
+    "tool": "scan",
+    "how": "From the path, scan the near bank. Scan again next term from the same spot."
+   }
+  ]
+ },
+ {
+  "id": "lc-greenbelt-1",
+  "k": "bank erosion",
+  "n": "Collierville Greenbelt channel",
+  "at": [
+   35.07981,
+   -89.68021
+  ],
+  "sd": 5,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0-2% slopes",
+  "say": "Lidar hints that the channel about 11 m west got deeper between 2012 and 2017. The drop is near the smallest we can detect, so look for fresh banks.",
+  "go": "Mapped as open park land beside a path. Nobody has walked it for this project. Stay on the path, away from the bank edge, and do not go after heavy rain.",
+  "m": [],
+  "ask": [
+   {
+    "k": "bare",
+    "tool": "seen",
+    "t": "Bare, fresh banks",
+    "u": "yes/no",
+    "how": "From the path: are the banks bare, with roots hanging out?"
+   },
+   {
+    "k": "leaning",
+    "tool": "seen",
+    "t": "Trees leaning over the channel",
+    "u": "yes/no",
+    "how": "From the path: do trees on the bank lean toward the water?"
+   },
+   {
+    "k": "scan",
+    "tool": "scan",
+    "how": "From the path, scan the near bank. Scan again next term from the same spot."
+   }
+  ]
+ },
+ {
+  "id": "lc-nesbit-1",
+  "k": "bank erosion",
+  "n": "Nesbit Park creek",
+  "at": [
+   35.22254,
+   -89.87148
+  ],
+  "sd": 5,
+  "sure": "check",
+  "soil": "Falaya silt loam, 0-2% slopes",
+  "say": "Lidar hints that this creek got deeper between 2011 and 2017. The drop is near the smallest we can detect, so look for fresh banks.",
+  "go": "Mapped as open park land beside a path. Nobody has walked it for this project. Stay on the path, away from the bank edge, and do not go after heavy rain.",
+  "m": [],
+  "ask": [
+   {
+    "k": "bare",
+    "tool": "seen",
+    "t": "Bare, fresh banks",
+    "u": "yes/no",
+    "how": "From the path: are the banks bare, with roots hanging out?"
+   },
+   {
+    "k": "leaning",
+    "tool": "seen",
+    "t": "Trees leaning over the channel",
+    "u": "yes/no",
+    "how": "From the path: do trees on the bank lean toward the water?"
+   },
+   {
+    "k": "scan",
+    "tool": "scan",
+    "how": "From the path, scan the near bank. Scan again next term from the same spot."
+   }
+  ]
+ }
+]

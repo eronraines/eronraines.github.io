@@ -1,0 +1,507 @@
+[
+ {
+  "id": "soil-line",
+  "t": "Soil map line",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "land",
+    "t": "Where are you standing?",
+    "type": "pick",
+    "of": [
+     "flat by a creek",
+     "slope or hilltop",
+     "built or filled ground"
+    ],
+    "need": true
+   },
+   {
+    "k": "layers",
+    "t": "What does the auger bring up?",
+    "type": "pick",
+    "of": [
+     "thin sand and silt layers",
+     "even silt, then more clay",
+     "mixed lumps or rubble"
+    ],
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "slope-class",
+  "t": "Slope on the soil map",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "fits",
+    "t": "Does the slope fit the soil map?",
+    "type": "pick",
+    "of": [
+     "yes",
+     "flatter",
+     "steeper"
+    ],
+    "need": true
+   },
+   {
+    "k": "slope_deg",
+    "t": "Slope",
+    "u": "degrees",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "cut",
+    "t": "Do you see cut or filled ground?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "made-ground",
+  "t": "Ground people raised or lowered",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "made",
+    "t": "What does the ground look like?",
+    "type": "pick",
+    "of": [
+     "natural",
+     "filled",
+     "cut away"
+    ],
+    "need": true
+   },
+   {
+    "k": "rubble",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "mix_cm",
+    "t": "Depth of mixed soil",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "natural-under",
+  "t": "Mapped as graded or filled",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "layers",
+    "t": "What does the auger bring up?",
+    "type": "pick",
+    "of": [
+     "natural layers in order",
+     "mixed lumps or rubble",
+     "not augered"
+    ],
+    "need": true
+   },
+   {
+    "k": "rubble",
+    "t": "Brick, concrete, asphalt or glass in the soil?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "plow-history",
+  "t": "Old woods or old field",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "sharp",
+    "t": "Does the dark top layer end in a sharp, level line?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "ridges",
+    "t": "Do you see plow ridges, terraces or fence wire?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "dark_cm",
+    "t": "Thickness of the dark top layer",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "farm-terrace",
+  "t": "Old farm terrace",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "bank",
+    "t": "Do you see a low bank that follows the slope?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "high_cm",
+    "t": "Height of the bank",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "soil",
+    "t": "Where is the dark top layer thicker?",
+    "type": "pick",
+    "of": [
+     "above the bank",
+     "below the bank",
+     "same"
+    ],
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "gravel-below",
+  "t": "Gravel or sand under the loess",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "seen",
+    "t": "What lies in the creek bed, trail or slope?",
+    "type": "pick",
+    "of": [
+     "only silt",
+     "rounded gravel",
+     "sand"
+    ],
+    "need": true
+   },
+   {
+    "k": "depth_cm",
+    "t": "Depth to gravel or sand",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "old-pond",
+  "t": "Old pond, now land",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "hollow",
+    "t": "Is the ground lower than around it?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "grey",
+    "t": "Is the soil gray or spotted in the top 50 cm?",
+    "type": "yesno",
+    "need": false
+   },
+   {
+    "k": "wet_now",
+    "t": "Is water standing here?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "bank-layers",
+  "t": "Soil layers in a natural bank",
+  "same_m": 10,
+  "fields": [
+   {
+    "k": "face",
+    "t": "What shows in the bank?",
+    "type": "pick",
+    "of": [
+     "bare soil layers",
+     "plants cover it",
+     "rock or concrete"
+    ],
+    "need": true
+   },
+   {
+    "k": "n",
+    "t": "Number of layers you can see",
+    "u": "layers",
+    "type": "number",
+    "need": false
+   },
+   {
+    "k": "dark",
+    "t": "Is there a dark band below lighter soil?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "unmeasured-soil",
+  "t": "Soil nobody has measured here",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "match",
+    "t": "Does the auger soil fit the map name?",
+    "type": "pick",
+    "of": [
+     "yes",
+     "no",
+     "cannot tell"
+    ],
+    "need": true
+   },
+   {
+    "k": "ph_top",
+    "t": "pH of the top 15 cm",
+    "u": "pH",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "ph_low",
+    "t": "pH at 40 to 60 cm",
+    "u": "pH",
+    "type": "number",
+    "need": false
+   },
+   {
+    "k": "grey_cm",
+    "t": "Depth where gray colors start",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "wet-plant",
+  "t": "Wet-soil plant on soil mapped dry",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "plant",
+    "t": "Is the plant here?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "wet_now",
+    "t": "Is the soil wet or spongy?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "grey",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "soil-animal",
+  "t": "Animals that move soil",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "what",
+    "t": "What do you see?",
+    "type": "pick",
+    "of": [
+     "mounds or tunnels",
+     "loose grainy casts",
+     "nothing"
+    ],
+    "need": true
+   },
+   {
+    "k": "count",
+    "t": "Mounds in a 10 m by 10 m square",
+    "u": "mounds",
+    "type": "number",
+    "need": false
+   },
+   {
+    "k": "high_cm",
+    "t": "Height of the tallest mound",
+    "u": "cm",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "trail-wear",
+  "t": "Trail wear on a steep slope",
+  "same_m": 10,
+  "fields": [
+   {
+    "k": "deep_cm",
+    "t": "Depth of the trail below its edges",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "slope_deg",
+    "t": "Slope along the trail",
+    "u": "degrees",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "roots",
+    "t": "Are roots bare on the trail?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "old-house",
+  "t": "Old house site",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "brick",
+    "t": "Brick, mortar, glass or nails on the ground?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "plants",
+    "t": "Garden plants, such as daffodils or old cedars in a row?",
+    "type": "yesno",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "slope-foot",
+  "t": "Soil collected at the foot of a slope",
+  "same_m": 15,
+  "fields": [
+   {
+    "k": "dark_top_cm",
+    "t": "Dark top layer, up on the slope",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "dark_foot_cm",
+    "t": "Dark top layer, at the foot",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "buried",
+    "t": "Is there a second dark layer below?",
+    "type": "yesno",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "odd-lumps",
+  "t": "Lumpy ground",
+  "same_m": 20,
+  "fields": [
+   {
+    "k": "cause",
+    "t": "What are the lumps?",
+    "type": "pick",
+    "of": [
+     "fallen tree roots",
+     "dumped soil",
+     "cannot tell"
+    ],
+    "need": true
+   },
+   {
+    "k": "high_cm",
+    "t": "Height of a middle-sized lump",
+    "u": "cm",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "across_m",
+    "t": "Width of a middle-sized lump",
+    "u": "m",
+    "type": "number",
+    "need": false
+   }
+  ]
+ },
+ {
+  "id": "concrete-ph",
+  "t": "pH beside concrete",
+  "same_m": 10,
+  "fields": [
+   {
+    "k": "ph_near",
+    "t": "pH, 20 cm from the concrete",
+    "u": "pH",
+    "type": "number",
+    "need": true
+   },
+   {
+    "k": "ph_far",
+    "t": "pH, 10 m away on the same slope",
+    "u": "pH",
+    "type": "number",
+    "need": true
+   }
+  ]
+ },
+ {
+  "id": "wet-spot",
+  "t": "Wet spot drawn by the soil surveyors",
+  "same_m": 25,
+  "fields": [
+   {
+    "k": "wet_now",
+    "t": "Is the ground wet two days or more after rain?",
+    "type": "yesno",
+    "need": true
+   },
+   {
+    "k": "grey",
+    "t": "Is the soil gray or spotted in the top 30 cm?",
+    "type": "yesno",
+    "need": false
+   },
+   {
+    "k": "land",
+    "t": "What is the ground now?",
+    "type": "pick",
+    "of": [
+     "low and natural",
+     "drained or filled",
+     "built over"
+    ],
+    "need": true
+   }
+  ]
+ }
+]
