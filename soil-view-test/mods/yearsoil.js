@@ -38,7 +38,7 @@
       if (l.p == null) { s += g(X, W * (1 - l.w / 100), C.mix) + g(X + W * (1 - l.w / 100), W * l.w / 100, C.water); return; }
       const sol = W * (1 - l.p / 100), wat = W * Math.min(l.w, l.p) / 100; s += g(X, sol, C.solid) + g(X + sol, wat, C.water) + g(X + sol + wat, W - sol - wat, C.air);
     });
-    for (const d of [0, 20, 50, 100]) s += `<text x="${X - 5}" y="${y(d) + 4}" text-anchor="end" fill="#a3a3a3" font-size="11">${d}</text>`;
+    for (const d of [0, 20, 50, 100]) s += `<text x="${X - 5}" y="${y(d) + 4}" text-anchor="end" fill="#b9bdc3" font-size="11">${d}</text>`;
     [[0, 3.75], [2, 25], [3, 55], [4, 90]].forEach(([k, d]) => { const t = L[k].t; if (t != null) s += `<text x="${X + W + 12}" y="${y(d) + 5}" fill="${t < D.zero ? '#8fc3e8' : '#f5f5f5'}" font-size="14" font-weight="600">${t < D.zero && t >= 4.5 ? Math.min(4.9, t).toFixed(1) : Math.round(t)} °C</text>`; });
     const w = h.wet && h.wet[Math.round(m) % 12]; if (w != null && w <= 100) s += `<path d="M${X} ${y(w)}H${X + W}" stroke="#111" stroke-width="4"/><path d="M${X} ${y(w)}H${X + W}" stroke="#ffd84d" stroke-width="2" stroke-dasharray="6 4"/>`;
     return `<svg viewBox="0 0 300 186" role="img" aria-label="${esc(MON[Math.round(m) % 12] + '. ' + words(h, Math.round(m) % 12)[0])}" style="display:block;width:100%;max-height:230px">${s}</svg>`;

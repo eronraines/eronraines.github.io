@@ -185,7 +185,7 @@ async function show() {
 }
 
 // ---------- pages ----------
-const SEL = 'font:600 15px inherit;color:#f5f5f5;background:#2a2a2a;border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-height:44px;width:100%;min-width:0;text-overflow:ellipsis', opt = (v, t, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(t)}</option>`, home = () => (app.home.maps || app.home.soil)();
+const SEL = 'font:600 15px inherit;color:#f5f5f5;background:#25282d;border:1px solid var(--line);border-radius:12px;padding:8px 6px;min-height:44px;width:100%;min-width:0;text-overflow:ellipsis', opt = (v, t, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(t)}</option>`, home = () => (app.home.maps || app.home.soil)();
 function under() { if (busy || !made) return esc(busy || 'Working out the plants…'); const p = spot(), i = cellAt(p.x, p.y), k = i < 0 ? 0 : made.R.kind[i]; return `${app.aimed ? 'Under the circle' : 'Where you stand'}: <b>${esc(said(i))}.</b>${k && what !== 'cover' && k !== BUILT ? ` ${esc(D.C[k].n)}.` : ''}`; }
 function keyRow() {
   if (busy || !made) return ''; const e = app.eye, on = new Map(); for (let y = -400; y <= 400; y += 10) for (let x = -400; x <= 400; x += 10) { const i = cellAt(e.x + x, e.y + y); if (i >= 0) on.set(made.cells[i], (on.get(made.cells[i]) || 0) + 1); }
