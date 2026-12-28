@@ -91,13 +91,13 @@ const thumb = (x, y, r, w = 62) => `<g transform="translate(${x} ${y}) rotate(${
 const palm = `<path d="M40 66c10 22 110 22 122 0l20 -6c8 -2 6 -12 -4 -11l-22 3c-30 12 -76 12 -104 0c-14 -6 -20 6 -12 14z" fill="${SKIN}"/>`;
 const PIC = {
   ball: palm + `<circle cx="104" cy="40" r="21" fill="${SOIL}"/><path class="fta" d="M150 8q-7 10 0 13q7 -3 0 -13z" fill="#7db8e8"/>`,
-  strip: `<g class="ftg"><path d="M96 36h20v46q-10 5 -20 0z" fill="${SOIL}"/></g><circle cx="112" cy="32" r="14" fill="${SOIL}"/>${thumb(118, 42, 8, 82)}${thumb(98, 21, -24, 78)}`,
-  rub: palm + `<ellipse cx="104" cy="60" rx="34" ry="7" fill="${SOIL}"/><g class="fts">${thumb(100, 52, -50, 66)}</g>`,
+  strip: `<path d="M96 36h20v46q-10 5 -20 0z" fill="${SOIL}"/><path d="M136 44v34M129 70l7 8l7 -8" fill="none" ${LN}/><circle cx="112" cy="32" r="14" fill="${SOIL}"/>${thumb(118, 42, 8, 82)}${thumb(98, 21, -24, 78)}`,
+  rub: palm + `<ellipse cx="104" cy="60" rx="34" ry="7" fill="${SOIL}"/><g>${thumb(100, 52, -50, 66)}</g><path d="M62 78h76M70 71l-8 7l8 7M130 71l8 7l-8 7" fill="none" ${LN}/>`,
   card: `<rect x="46" y="24" width="112" height="62" rx="2" fill="#f7f7f2"/><path d="M66 58q34 -14 66 -4l-1 11q-32 -9 -62 4z" fill="${SOIL}"/><path d="M46 14v-6h14M158 14v-6h-14" fill="none" ${LN}/>`,
   cube: `<rect x="46" y="24" width="112" height="62" rx="2" fill="#f7f7f2"/><path d="M88 46l8 -7h24l-8 7zM112 46l8 -7v23l-8 8z" fill="#c2976b"/><rect x="88" y="46" width="24" height="24" fill="${SOIL}"/><path d="M46 14v-6h14M158 14v-6h-14" fill="none" ${LN}/>`,
-  press: `<rect x="86" y="32" width="28" height="28" rx="2" fill="${SOIL}"/><g class="ftl"><g transform="translate(84 46) rotate(180)">${thumb(0, 0, 0)}</g></g><g class="ftr">${thumb(116, 46, 0)}</g>`,
+  press: `<rect x="86" y="32" width="28" height="28" rx="2" fill="${SOIL}"/><g class="ftl"><g transform="translate(84 46) rotate(180)">${thumb(0, 0, 0)}</g></g><g>${thumb(116, 46, 0)}</g><path d="M30 82h34M56 75l8 7l-8 7M170 82h-34M144 75l-8 7l8 7" fill="none" ${LN}/>`,
   cup: `<path d="M68 14l6 68h56l6 -68" fill="none" ${LN}/><path d="M71 30h62l-5 50h-52z" fill="#7db8e8" opacity=".35"/><path d="M84 79q6 -18 18 -17q14 0 20 17z" fill="${SOIL}"/><g fill="${SOIL}" class="fta"><circle cx="82" cy="72" r="2.5"/><circle cx="122" cy="68" r="2"/><circle cx="116" cy="58" r="2"/></g>`,
-  roll: palm + `<rect x="66" y="46" width="76" height="9" rx="4.5" fill="${SOIL}"/><g class="fts">${thumb(104, 40, -14, 76)}</g>`,
+  roll: palm + `<rect x="66" y="46" width="76" height="9" rx="4.5" fill="${SOIL}"/><g>${thumb(104, 40, -14, 76)}</g><path d="M66 72h76M74 65l-8 7l8 7M134 65l8 7l-8 7" fill="none" ${LN}/>`,
   stand: `${thumb(100, 82, 0, 84)}<rect x="107" y="12" width="7" height="60" rx="3" fill="${SOIL}"/><path class="fta" d="M126 14q16 22 14 44" fill="none" stroke-dasharray="4 5" ${LN}/>`,
   stick: `<path d="M94 34q6 12 0 24h14q-6 -12 0 -24z" fill="${SOIL}"/>${thumb(92, 24, -6, 84)}${thumb(92, 68, 6, 84)}<path class="fta" d="M78 38v-22M72 22l6 -7l6 7M78 56v22M72 70l6 7l6 -7" fill="none" ${LN}/>`,
   drop: `<path d="M56 84q8 -34 46 -34q40 0 48 34z" fill="${SOIL}"/><path class="fta" d="M102 14q-10 15 0 20q10 -5 0 -20z" fill="#7db8e8"/><ellipse cx="102" cy="55" rx="16" ry="4" fill="#5b3d22"/>`,

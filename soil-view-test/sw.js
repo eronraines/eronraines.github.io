@@ -1,7 +1,7 @@
 // Terrafirmalog without signal. Everything the page opened, and the tools themselves, stay on the phone and answer when the network does not.
 // The network always comes first, so nobody works with an old version while there is signal. The log, the shared map and the soil service are never stored here.
 const NAME = 'terrafirmalog-1', LANDS = ['elevation.nationalmap.gov', 'basemap.nationalmap.gov', 'imagery.nationalmap.gov'], MOST = 700, WAIT = 6000;
-const SHARE = ["mods/layers/", "mods/ground2/", "land/change/", "land/more/", "lidar/", "soils/"], BASE = new URL('../soil-view/', self.registration.scope).href, shared = h => SHARE.some(d => h.startsWith(BASE + d)), move = h => { const q = h.slice(self.registration.scope.length); return h.startsWith(self.registration.scope) && SHARE.some(d => q.startsWith(d)) ? BASE + q : h; };
+const SHARE = ["mods/layers/", "mods/sunlight/", "mods/ground2/", "mods/plants/", "mods/streets/", "land/change/", "land/more/", "land/z12/", "land/old/", "lidar/", "soils/"], BASE = new URL('../soil-view/', self.registration.scope).href, shared = h => SHARE.some(d => h.startsWith(BASE + d)), move = h => { const q = h.slice(self.registration.scope.length); return h.startsWith(self.registration.scope) && SHARE.some(d => q.startsWith(d)) ? BASE + q : h; };
 let weak = 0;      // after one slow answer the kept copies are used first for half a minute
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
