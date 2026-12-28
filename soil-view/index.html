@@ -182,7 +182,7 @@ textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line
 // The app log. It records taps, errors and loading steps, and sends them to the instructor's own server, never to anyone else.
 // Who is logged: a person with an invite who accepted the terms (name and place too), a phone that opened the ?test address, or everyone if the server says "all".
 // Texts for the server hold button ids only: no typed words, no place names, no coordinates. Only 'place' holds a position, and only for an accepted invite.
-self.soilVer = 'Dec 27, 10:25 PM'; self.soilShare = "https://skylog-admin.tail399189.ts.net:10000".replace(/^SHARE.*/, '');
+self.soilVer = 'Dec 28, 12:30 AM'; self.soilShare = "https://skylog-admin.tail399189.ts.net:10000".replace(/^SHARE.*/, '');
 // The server's address stands in mods/app.json and is read at each start, so the server can move. Only another machine of the same private network is accepted.
 self.soilMoved = (u, was) => { try { const a = new URL(u), b = new URL(was); return a.protocol === 'https:' && a.hostname.split('.').slice(1).join() === b.hostname.split('.').slice(1).join() && a.origin !== b.origin ? a.origin : ''; } catch (e) { return ''; } };
 try { const u = self.soilMoved(localStorage.soilsrv, self.soilShare); if (u) self.soilShare = u; } catch (e) {}
