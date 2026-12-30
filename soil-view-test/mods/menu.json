@@ -435,6 +435,16 @@
        "find": "height trunk crown"
       },
       {
+       "name": "Trunk lean",
+       "mean": "Phone on the trunk, two sides",
+       "sym": "measure-tree",
+       "page": "eco",
+       "path": [
+        "Tree",
+        "Trunk lean"
+       ]
+      },
+      {
        "name": "Pit and mound",
        "mean": "Depth, height, and wear",
        "sym": "pit-mound",
