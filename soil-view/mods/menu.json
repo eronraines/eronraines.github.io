@@ -189,6 +189,15 @@
         "Land change|Change over time",
         "Change maps|Erosion and land use maps"
        ]
+      },
+      {
+       "name": "Creek change",
+       "mean": "Measured from two lidar flights",
+       "page": "land",
+       "path": [
+        "Erosion",
+        "Creek change"
+       ]
       }
      ]
     },
@@ -349,6 +358,15 @@
        "path": [
         "Plants",
         "Vegetation maps"
+       ]
+      },
+      {
+       "name": "Wood and understory",
+       "mean": "Dead wood and plants along a line",
+       "page": "eco",
+       "path": [
+        "Plants",
+        "Wood and understory"
        ]
       }
      ]

@@ -262,6 +262,16 @@
         "Years ahead"
        ],
        "find": "future projected creep mass balance"
+      },
+      {
+       "name": "Creek change",
+       "mean": "Measured from two lidar flights",
+       "sym": "since-survey",
+       "page": "land",
+       "path": [
+        "Erosion",
+        "Creek change"
+       ]
       }
      ]
     }
@@ -494,6 +504,16 @@
         "Vegetation maps"
        ],
        "find": "vegetation canopy forest"
+      },
+      {
+       "name": "Wood and understory",
+       "mean": "Dead wood and plants along a line",
+       "sym": "name-plant",
+       "page": "eco",
+       "path": [
+        "Plants",
+        "Wood and understory"
+       ]
       }
      ]
     },
