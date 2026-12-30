@@ -34,8 +34,8 @@
        "mean": "Set your spot on a map or a leaves-off photo",
        "page": "topo",
        "path": [
-        "Fit to the ground",
-        "Place me"
+        "Place the map|Fit to the ground",
+        "My spot|Place me"
        ]
       }
      ]
@@ -54,8 +54,8 @@
        "mean": "See what soil was lost or gained",
        "page": "topo",
        "path": [
-        "Scans and relief maps",
-        "Compare scans"
+        "Survey|Scans and relief maps",
+        "Compare|Compare scans"
        ]
       },
       {
@@ -68,7 +68,6 @@
        "mean": "Height, slope, aspect and curvature",
        "page": "topo",
        "path": [
-        "Scans and relief maps",
         "Relief maps"
        ]
       }
@@ -90,7 +89,7 @@
        "page": "land",
        "path": [
         "Landforms",
-        "Landform here"
+        "Landform|Landform here"
        ]
       },
       {
@@ -113,7 +112,7 @@
        "page": "land",
        "path": [
         "Landforms",
-        "Name a feature"
+        "Record a feature|Name a feature"
        ]
       }
      ]
@@ -128,7 +127,7 @@
        "page": "land",
        "path": [
         "Erosion",
-        "Sheet and rill erosion"
+        "Sheet and rill|Sheet and rill erosion"
        ]
       },
       {
@@ -169,7 +168,7 @@
        "mean": "Now, against the older maps",
        "page": "land",
        "path": [
-        "Change over time",
+        "Land change|Change over time",
         "Since the soil survey"
        ]
       },
@@ -178,7 +177,7 @@
        "mean": "How the land and the soil may change",
        "page": "land",
        "path": [
-        "Change over time",
+        "Land change|Change over time",
         "Years ahead"
        ]
       },
@@ -187,8 +186,8 @@
        "mean": "Erosion, creep, land cover and crops",
        "page": "land",
        "path": [
-        "Change over time",
-        "Erosion and land use maps"
+        "Land change|Change over time",
+        "Change maps|Erosion and land use maps"
        ]
       }
      ]
@@ -217,7 +216,7 @@
        "page": "land",
        "path": [
         "Tree throw",
-        "Pit and mound"
+        "Pit and mound|A tree that fell"
        ]
       }
      ]

@@ -29,8 +29,8 @@
        "own": "line",
        "page": "topo",
        "path": [
-        "Fit to the ground",
-        "Walk to line up"
+        "Place the map|Fit to the ground",
+        "Walk to fit|Walk to line up"
        ],
        "find": "align line up fit"
       },
@@ -41,8 +41,8 @@
        "own": "hand",
        "page": "topo",
        "path": [
-        "Fit to the ground",
-        "Set by hand"
+        "Place the map|Fit to the ground",
+        "Tap to fit|Set by hand"
        ],
        "find": "align move turn"
       },
@@ -52,8 +52,8 @@
        "sym": "place-me",
        "page": "topo",
        "path": [
-        "Fit to the ground",
-        "Place me"
+        "Place the map|Fit to the ground",
+        "My spot|Place me"
        ],
        "find": "location gps position map"
       }
@@ -71,7 +71,8 @@
        "own": "survey",
        "page": "topo",
        "path": [
-        "Survey an area"
+        "Survey",
+        "Area"
        ],
        "find": "tiles walk ground topo map measure",
        "also": [
@@ -99,8 +100,8 @@
        "own": "scan",
        "page": "topo",
        "path": [
-        "Scans and relief maps",
-        "Scan one feature"
+        "Survey|Scans and relief maps",
+        "One feature|Scan one feature"
        ],
        "find": "pit ditch mound"
       },
@@ -111,7 +112,7 @@
        "own": "span",
        "page": "topo",
        "path": [
-        "Scans and relief maps",
+        "Survey|Scans and relief maps",
         "Distance"
        ],
        "find": "length ruler tape"
@@ -122,8 +123,8 @@
        "sym": "compare-scans",
        "page": "topo",
        "path": [
-        "Scans and relief maps",
-        "Compare scans"
+        "Survey|Scans and relief maps",
+        "Compare|Compare scans"
        ],
        "find": "change before after same view"
       }
@@ -161,7 +162,6 @@
      "sym": "relief",
      "page": "topo",
      "path": [
-      "Scans and relief maps",
       "Relief maps"
      ],
      "find": "slope aspect curvature elevation hillshade"
@@ -196,7 +196,7 @@
        "page": "land",
        "path": [
         "Landforms",
-        "Landform here"
+        "Landform|Landform here"
        ],
        "find": "hillslope backslope summit"
       },
@@ -219,7 +219,7 @@
        "page": "land",
        "path": [
         "Landforms",
-        "Name a feature"
+        "Record a feature|Name a feature"
        ],
        "find": "what is this"
       },
@@ -248,7 +248,7 @@
        "page": "land",
        "path": [
         "Erosion",
-        "Sheet and rill erosion"
+        "Sheet and rill|Sheet and rill erosion"
        ],
        "find": "rusle rill soil loss pond missing horizons"
       },
@@ -280,8 +280,8 @@
        "sym": "erosion-maps",
        "page": "land",
        "path": [
-        "Change over time",
-        "Erosion and land use maps"
+        "Land change|Change over time",
+        "Change maps|Erosion and land use maps"
        ],
        "find": "creep land use"
       }
@@ -298,7 +298,7 @@
        "sym": "since-survey",
        "page": "land",
        "path": [
-        "Change over time",
+        "Land change|Change over time",
         "Since the soil survey"
        ],
        "find": "old map 1963"
@@ -309,7 +309,7 @@
        "sym": "years-ahead",
        "page": "land",
        "path": [
-        "Change over time",
+        "Land change|Change over time",
         "Years ahead"
        ],
        "find": "future projected creep mass balance"
@@ -434,7 +434,7 @@
     },
     {
      "name": "Water and time",
-     "mean": "How wet, and how it formed",
+     "mean": "How wet, through the year",
      "sym": "water-time",
      "rows": [
       {
@@ -463,14 +463,6 @@
        "page": "yearsoil",
        "path": [],
        "find": "month season temperature air"
-      },
-      {
-       "name": "How it formed",
-       "mean": "Change one factor",
-       "sym": "how-formed",
-       "page": "formed",
-       "path": [],
-       "find": "factor formation"
       }
      ]
     }
