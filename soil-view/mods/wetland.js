@@ -133,8 +133,8 @@ function open() {
   const ready = self.landformCore ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'mods/landform.js'; e.onload = ok; e.onerror = () => { e.remove(); no(); }; document.head.append(e); });
   const work = () => setTimeout(() => { if (U !== u) return; const t = Date.now(); u.R = design(); u.ms = Date.now() - t; app.note(`wetland ${u.R.no ? 'none: ' + u.R.no : 'found'}, ${(u.ms / 1000).toFixed(1)} s`); sync(); }, 60); ready.then(work, () => { if (U === u) { page.close(); app.say('It did not load. Check your signal and try again.', 5000); } });
 }
-const far = () => { const e = app.eye, b = U.R, x = (b.no ? b.T.x : b.P.x) - e.x, y = (b.no ? b.T.y : b.P.y) - e.y, d = Math.hypot(x, y); return d < 8 ? 'where you stand' : `${Math.round(d)} m ${way(x, y)} of you`; };
-const spot = (x, y) => { const e = app.eye, d = Math.hypot(x - e.x, y - e.y); return d < 8 ? 'where you stand' : `${Math.round(d)} m ${way(x - e.x, y - e.y)} of you`; }, gullyName = b => b.yours ? 'the gully you measured' : `the gully ${spot(b.T.x, b.T.y)}`;
+const far = () => { const e = app.eye, b = U.R, x = (b.no ? b.T.x : b.P.x) - e.x, y = (b.no ? b.T.y : b.P.y) - e.y, d = Math.hypot(x, y); return d < 8 ? 'where you stand' : `${Math.round(d)} m ${way(x, y)} of the spot`; };
+const spot = (x, y) => { const e = app.eye, d = Math.hypot(x - e.x, y - e.y); return d < 8 ? 'where you stand' : `${Math.round(d)} m ${way(x - e.x, y - e.y)} of the spot`; }, gullyName = b => b.yours ? 'the gully you measured' : `the gully ${spot(b.T.x, b.T.y)}`;
 const lifeText = l => l[0] >= 100 ? 'over 100 years' : l[1] >= 100 ? `${f2(l[0])} to over 100 years` : `${span(l[0], l[1])} years`, pc = v => Math.round(v * 100), pcs = c => { const a = pc(Math.min(...c)), b = pc(Math.max(...c)); return b - a < 3 ? `about ${b}%` : `${a} to ${b}%`; };
 function words() {
   const u = U, b = u.R, m = app.muAt(app.eye.x, app.eye.y); if (!b) return ['Finding the best place', 'Following the water downhill around you']; if (!b.T) return [b.no === 'gully' ? 'No gully here needs slowing' : 'No wetland here', WHY[b.no]];

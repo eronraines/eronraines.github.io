@@ -138,7 +138,7 @@ function grid(ctx) {                            // 20 m cells from the app's 5 m
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let s = 0, m = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const X = i * 4 + a, Y = j * 4 + b; if (X >= 0 && Y >= 0 && X < ctx.N && Y < ctx.N) { s += ctx.z[Y * ctx.N + X]; m++; } } const k = j * n + i, q = ctx.ground(-ctx.half + i * d, -ctx.half + j * d) || {}; g.z[k] = s / m; g.K[k] = ctx.R != null && q.kw ? q.kw : 0; g.rho[k] = q.db || 1.4; g.flood[k] = q.flood ? 1 : 0; g.water[k] = q.water ? 1 : 0; }
   return g;
 }
-const BL = 160;                                 // half width of the block, m
+let BL = 160;                                 // half width of the block, m
 // The slow and the fast case, start to end. Runs in a worker, so the screen never waits for it
 function sim({ g, R, cover, cs, i0, j0, w, you }, tell) {
   if (g.fw && you != null) g.fw.use = pickDraw(g, R || 0, cover, cs, k => k === you);
@@ -157,25 +157,26 @@ function far(file, name, args, tell) {
   if (!W) return here2(name, args, tell); return new Promise((ok, no) => { const id = ++jobN, at = Array.from(document.scripts).find(q => q.src.split('?')[0].endsWith('/mods/' + file)); jobs.set(id, { ok, no, tell, name, args }); W.postMessage({ id, file: at ? at.src : new URL('mods/' + file, document.baseURI).href, name, args }); });
 }
 function need(cover) {                          // run the slow and the fast case for one cover, a little at a time
-  const u = U, cs = IFS[cover][u.cs], key = cover + 10 * u.cs; if (u.sim[key]) return u.sim[key]; const g = u.g, n = g.n, ci = clamp(Math.round((u.ctx.eye.x + u.ctx.half) / g.d), 10, n - 11), cj = clamp(Math.round((u.ctx.eye.y + u.ctx.half) / g.d), 10, n - 11), w = 19, sim = u.sim[key] = { done: 0, dz: [[], []], i0: ci - 9, j0: cj - 9, w, run: [] };
+  const u = U, cs = IFS[cover][u.cs], key = cover + 10 * u.cs; if (u.sim[key]) return u.sim[key]; const g = u.g, n = g.n, hw = Math.ceil(BL / g.d) + 1, ci = clamp(Math.round((u.ctx.eye.x + u.ctx.half) / g.d), hw + 1, n - hw - 2), cj = clamp(Math.round((u.ctx.eye.y + u.ctx.half) / g.d), hw + 1, n - hw - 2), w = 2 * hw + 1, sim = u.sim[key] = { done: 0, dz: [[], []], i0: ci - hw, j0: cj - hw, w, run: [] };
   u.walk.then(() => far('time.js', 'SoilTime.sim', [{ g: u.g, you: u.you, R: u.ctx.R, cover, cs: { c: cs.c, x: cs.x, kt: cs.kt, k: cs.k, only: cs.only }, i0: sim.i0, j0: sim.j0, w }], v => { sim.done = v; if (U === u) text(); })).then(o => { sim.dz = o.dz; sim.run = o.run; sim.flat = o.flat; sim.done = 1; sim.ready = true; if (U !== u) return; sub(); u.scale = null; u.moved = true; text(); }, e => { if (U === u) u.note('changes over time fault: ' + String(e && e.message || e).slice(0, 80)); }); return sim;
 }
 function dzAt(sim, hi, x, y, t) {               // meters, smooth in space and time
   const F = sim.dz[hi], u = U; let f = 0; while (f < FRAMES.length - 2 && FRAMES[f + 1] <= t) f++; const a = F[f], b = F[f + 1], q = clamp((t - FRAMES[f]) / (FRAMES[f + 1] - FRAMES[f]), 0, 1), w = sim.w, X = clamp((x + u.ctx.half) / u.g.d - sim.i0, 0, w - 1.001), Y = clamp((y + u.ctx.half) / u.g.d - sim.j0, 0, w - 1.001), i = Math.floor(X), j = Math.floor(Y), fx = X - i, fy = Y - j, v = s => (s[j * w + i] * (1 - fx) + s[j * w + i + 1] * fx) * (1 - fy) + (s[(j + 1) * w + i] * (1 - fx) + s[(j + 1) * w + i + 1] * fx) * fy;
   return v(a) * (1 - q) + v(b) * q;
 }
-const midAt = (sim, x, y, t) => (dzAt(sim, 0, x, y, t) + dzAt(sim, 1, x, y, t)) / 2;
-const here = (sim, t) => { const e = U.ctx.eye, a = dzAt(sim, 0, e.x, e.y, t), b = dzAt(sim, 1, e.x, e.y, t); return [Math.min(a, b), Math.max(a, b)]; };
+const inA = (x, y) => !U.ctx.inA || U.ctx.inA(x, y);
+const midAt = (sim, x, y, t) => !inA(x, y) ? 0 : (dzAt(sim, 0, x, y, t) + dzAt(sim, 1, x, y, t)) / 2;
+const here = (sim, t) => { if (U.ctx.inA && U.tab === 'land') { let a = 0, b = 0, n = 0; const e = U.ctx.eye; for (let j = -BL; j <= BL; j += BL / 16) for (let i = -BL; i <= BL; i += BL / 16) if (inA(e.x + i, e.y + j)) { a += dzAt(sim, 0, e.x + i, e.y + j, t); b += dzAt(sim, 1, e.x + i, e.y + j, t); n++; } if (n) return [Math.min(a, b) / n, Math.max(a, b) / n]; } const e = U.ctx.eye, a = dzAt(sim, 0, e.x, e.y, t), b = dzAt(sim, 1, e.x, e.y, t); return [Math.min(a, b), Math.max(a, b)]; };
 const cm = v => { const a = Math.abs(v) * 100; return a >= 100 ? `${f2(a / 100)} m` : a < 1 ? `${f2(Math.max(a, .1))} cm` : `${f2(a)} cm`; };
 function change([a, b]) { if (Math.max(Math.abs(a), Math.abs(b)) < .001) return 'no change you could see'; const two = (p, q) => { const m = Math.max(Math.abs(p), Math.abs(q)) >= 1, k = m ? 1 : 100, s = [Math.abs(p) * k, Math.abs(q) * k].sort((x, y) => x - y).map(v => f2(v < .1 ? 0 : v)); return `${s[0] === s[1] ? s[0] : s.join(' to ')} ${m ? 'm' : 'cm'}`; }; return b <= 0 ? `loses ${two(a, b)}` : a >= 0 ? `gains ${two(a, b)}` : `about no change, within ${cm(Math.max(-a, b))}`; }
 
-const YEARS = [['land', 'Land'], ['gully', 'Gully'], ['life', 'Bioturbation'], ['pond', 'Pond floor'], ['hills', 'Hills, measured'], ['section', 'Cross section']];      // gully, life and pond are in grow.js, hills in hills.js
+const YEARS = [['land', 'Land'], ['section', 'Cross section']];      // gully, life and pond are in grow.js, hills in hills.js
 function open(ctx) {
   close(true); if (!document.getElementById('soiltime-css')) { const s = document.createElement('style'); s.id = 'soiltime-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'soiltime'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Projected soil change');
   el.innerHTML = `<div class="h"><div class="yt" role="button" tabindex="0" aria-label="Choose what to watch"><b></b><small></small></div><button class="i" aria-label="About and sources">i</button><button class="q" aria-label="Close">&times;</button></div><div class="c"><canvas></canvas><div class="a" hidden></div><div class="m" hidden></div></div><div class="p" hidden><button aria-label="Page before">&lsaquo;</button><span></span><button aria-label="Next page">&rsaquo;</button></div><div class="s" aria-live="off"><b></b><span></span></div><div class="t"><button aria-label="Play">${STOP}</button><div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Time"><span></span></div></div><div class="g e" hidden></div><div class="g v"></div><div class="g e w"></div><div class="n"></div>`;
   (ctx.host || document.body).appendChild(el); const q = s => el.querySelector(s);
-  U = { ctx, el, q, tab: ctx.tab || 'land', cs: 0, cover: clamp(ctx.cover || 1, 1, 3), el1: 'Soil', p: 0, play: false, fresh: true, hold: 0, az: .65, tilt: .52, sim: {}, g: grid(ctx), dots: [], last: 0, note: ctx.note || (() => {}), layers: [] };
+  BL = ctx.inA ? clamp(Math.ceil((ctx.aHalf + 15) / 20) * 20, 60, 400) : 160; U = { ctx, el, q, tab: ctx.tab || 'land', cs: 0, cover: clamp(ctx.cover || 1, 1, 3), el1: 'Soil', p: 0, play: false, fresh: true, hold: 0, az: .65, tilt: .52, sim: {}, g: grid(ctx), dots: [], last: 0, note: ctx.note || (() => {}), layers: [] };
   { const g = U.g, u = U; U.you = clamp(Math.round((ctx.eye.y + ctx.half) / g.d), 1, g.n - 2) * g.n + clamp(Math.round((ctx.eye.x + ctx.half) / g.d), 1, g.n - 2); U.walk = ctx.walked ? ctx.walked(g).then(q => { u.g = q; }) : Promise.resolve(); }
   U.flood = !!(ctx.ground(ctx.eye.x, ctx.eye.y) || {}).flood; U.water = !!(ctx.ground(ctx.eye.x, ctx.eye.y) || {}).water; U.gully = /^Gullied/.test(ctx.pmc || ''); U.mud = !U.flood && !!(ctx.ground(ctx.eye.x, ctx.eye.y) || {}).wet; relayer();
   const row = (sel, items, on, act) => { const b = q(sel); b.innerHTML = items.map(k => `<button data-k="${k[0]}">${k[1]}</button>`).join(''); Array.from(b.children).forEach(x => { x.onclick = () => act(x.dataset.k); }); };
@@ -220,6 +221,7 @@ const DUST0 = 30000, DUST1 = 12000;
 function when() { const p = U.p, s = U.tab === 'soil' ? startNow() : 0; if (p < s) { const a = p / s; return a < .5 ? -(DUST0 + (DUST1 - DUST0) * a * 2) : -DUST1 * (1 - (a - .5) * 2); } return (p - s) / (1 - s) * SPAN(); }
 
 // ---------- words under the picture ----------
+const T0 = t => t >= 1;
 function text() {
   const u = U; if (!u || u.about) return; const q = u.q, t = when(), sim = need(u.cover); let a = '', b = ''; q('input').value = Math.round(u.p * 1000);
   if (u.tab === 'sum') { const m = budget(u.el1); [a, b] = netWords(m); if (u.el1 === 'Soil' && sim.ready && !u.water && !dry() && capped()) { const n = m.net; if (n && n[1] < 0) a = `Loses over ${Math.floor(-n[1] / 5) * 5} t a year, at the cap`; if (IFS[u.cover][u.cs].s !== 'dogs') b = CAPT; else b = IFS[u.cover][u.cs].w(); } }
@@ -232,7 +234,7 @@ function text() {
     if (u.tab === 'land') { const s = u.scale || {}, cs = IFS[u.cover][u.cs]; b = !u.gully && !at0(u.g.K) ? 'The survey gives no soil factor here, so sheet and rill erosion is left out.' : u.ctx.R == null ? 'No rain factor for this place, so sheet and rill erosion is left out.' : cs.w ? cs.w(at0(u.g.K)) : u.gully ? 'Sheet and rill erosion only. The gully itself can remove far more.' : u.mud ? 'Floods add alluvium here too, but nobody has measured how much.' : `A model estimate. Hills are drawn ${f2(s.h || 1)}× taller, change ${f2(s.c || 1)}×.`; }
     else b = u.ctx.borrow ? `No horizons are mapped here. These are from ${u.ctx.borrow}.` : (T || !u.loess ? '' : 'It began to form 9,000 to 16,000 years ago. ') + reach(sim); }
   if (sim.ready && t > 0 && !u.water && !dry() && u.tab !== 'soil' && IFS[u.cover][u.cs].s !== 'dogs' && capped()) b = CAPT;
-  if (u.tab === 'land' && sim.ready && !dry() && !u.water) { if (u.picks && u.picks.length) [a, b] = picked(sim, Math.max(t, 1)); else if (t < 1) b = 'Tap where you think soil leaves. Then tap where it gathers.'; }
+  if (u.tab === 'land' && sim.ready && !dry() && !u.water) { if (u.picks && u.picks.length) [a, b] = picked(sim, Math.max(t, 1)); else if (t < 1) b = 'Tap a source, then a sink.'; if (u.ctx.inA && T0(t) && !(u.picks && u.picks.length) && /^In /.test(a)) a = a.replace(': loses', ': my area loses').replace(': gains', ': my area gains'); }
   if (u.wa !== a) { u.wa = a; q('.s b').textContent = a; } if (u.wb !== b) { u.wb = b; q('.s span').textContent = b; }
 }
 // Would the soil still fit its family? Clay in the layer that names it, after the fast loss of L cm.
@@ -265,7 +267,7 @@ function paint(dt) {
 const say = (g, s, x, y, o) => { o = o || {}; g.font = `${o.b ? 600 : 400} ${o.s || 13}px -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif`; g.textAlign = o.a || 'left'; if (o.m) { const q = g.measureText(s).width; if (q > o.m) g.font = g.font.replace(/[\d.]+px/, `${Math.max(11, (o.s || 13) * o.m / q)}px`); } if (o.halo) { g.lineWidth = 3.5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(18,18,18,.9)'; g.strokeText(s, x, y); } g.fillStyle = o.c || INK; g.fillText(s, x, y); };
 // The student picks a source and a sink: two taps on the land. The model then says what each one loses or gains, and whether the pick is right
 function pick(x, y) {
-  const u = U, p = u.px, n = NB + 1; if (!p || !u.base) return; let k = -1, m = 26; for (let i = 0; i < n * n; i++) { const d = Math.hypot(p[2 * i] - x, p[2 * i + 1] - y); if (d < m) { m = d; k = i; } } if (k < 0) return; if (!u.picks || u.picks.length > 1) u.picks = []; const at = i => -BL + i / NB * 2 * BL;
+  const u = U, p = u.px, n = NB + 1; if (!p || !u.base) return; let k = -1, m = 26; for (let i = 0; i < n * n; i++) { const d = Math.hypot(p[2 * i] - x, p[2 * i + 1] - y); if (d < m) { m = d; k = i; } } if (k < 0) return; if (!inA(u.base.cx - BL + (k % n) / NB * 2 * BL, u.base.cy - BL + Math.floor(k / n) / NB * 2 * BL)) return; if (!u.picks || u.picks.length > 1) u.picks = []; const at = i => -BL + i / NB * 2 * BL;
   u.picks.push({ k, x: clamp(u.base.cx + at(k % n), -u.base.lim, u.base.lim), y: clamp(u.base.cy + at(Math.floor(k / n)), -u.base.lim, u.base.lim) }); u.note('changes over time: picked ' + 'source,sink'.split(',')[u.picks.length - 1]); u.moved = true; text();
 }
 function picked(sim, t) {      // words for the picks
@@ -288,7 +290,7 @@ function tri(ink, W, H, R, P, a, b, c, col) {
 function land(g, w, h, dt) {
   const u = U, b = u.base || base(), n = NB + 1, sim = need(u.cover), t = when(), go = sim.ready;
   // The middle of the slow and the fast case is drawn, so every choice can be compared. Its height is stretched until it can be seen, but never past a quarter of the drawn hills.
-  if (!u.scale && go) { const a = []; for (let j = 0; j < n; j += 2) for (let i = 0; i < n; i += 2) a.push(Math.abs(midAt(sim, b.cx - BL + i / NB * 2 * BL, b.cy - BL + j / NB * 2 * BL, SPAN()))); a.sort((p, q) => p - q); const top = Math.max(.002, a[Math.floor(a.length * .95)]), hx = clamp(56 / Math.max(1, b.hi - b.lo), 1, 8), most = clamp((b.hi - b.lo) * hx / 4, 5, 14); u.scale = { h: +f2(hx), c: Math.max(hx, +(most / top).toPrecision(2)), top }; text(); }
+  if (!u.scale && go) { const a = []; for (let j = 0; j < n; j += 2) for (let i = 0; i < n; i += 2) { const X = b.cx - BL + i / NB * 2 * BL, Y = b.cy - BL + j / NB * 2 * BL; if (inA(X, Y)) a.push(Math.abs(midAt(sim, X, Y, SPAN()))); } if (!a.length) a.push(0); a.sort((p, q) => p - q); const top = Math.max(.002, a[Math.floor(a.length * .95)]), hx = clamp(56 / Math.max(1, b.hi - b.lo), 1, 8), most = clamp((b.hi - b.lo) * hx / 4, 5, 14); u.scale = { h: +f2(hx), c: Math.max(hx, +(most / top).toPrecision(2)), top }; text(); }
   const hx = u.scale ? u.scale.h : clamp(56 / Math.max(1, b.hi - b.lo), 1, 8), cx = u.scale ? u.scale.c : 0, ca = Math.cos(u.az), sa = Math.sin(u.az), si = Math.sin(u.tilt), co = Math.cos(u.tilt), S = Math.min(w / (2 * BL * 1.46), (h - 70) / (2 * BL * 1.42 * si + 130 * co)), ox = w / 2, oy = h / 2 + 24, mid = (b.lo + b.hi) / 2, P = (X, Y, z) => { const a = X * ca - Y * sa, d = X * sa + Y * ca; return [ox + a * S, oy - d * S * si - z * S * co]; };
   const D = u.D || (u.D = new Float32Array(n * n)), Zs = u.Z || (u.Z = new Float32Array(n * n)), px = u.px || (u.px = new Float32Array(n * n * 2)), at = i => -BL + i / NB * 2 * BL, lim = u.scale ? u.scale.top * 1.5 : 1;
 const floor = (b.lo - mid) * hx - 48, depth = (i, j) => at(i) * sa + at(j) * ca;
@@ -300,7 +302,7 @@ const floor = (b.lo - mid) * hx - 48, depth = (i, j) => at(i) * sa + at(j) * ca;
     u.look = look; u.lookT = t; u.lookAt = now; const ink = new Uint32Array(u.skin.data.buffer), R = u.box.k; ink.fill(0);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, v = go ? midAt(sim, b.cx + at(i), b.cy + at(j), t) : 0; D[k] = v; Zs[k] = (b.z[k] - mid) * hx + clamp(v, -lim, lim) * cx; const q = P(at(i), at(j), Zs[k]); px[2 * k] = q[0]; px[2 * k + 1] = q[1]; }
   const i0 = sa > 0 ? NB - 1 : 0, di = sa > 0 ? -1 : 1, j0 = ca > 0 ? NB - 1 : 0, dj = ca > 0 ? -1 : 1, row = (j, i) => {
-    const k = j * n + i, a = 2 * k, c = 2 * (k + 1), d = 2 * (k + n + 1), e = 2 * (k + n), v = (D[k] + D[k + 1] + D[k + n] + D[k + n + 1]) / 4, m = Math.abs(v) < .0005 ? 0 : clamp(Math.pow(Math.abs(v), .3), 0, 1), T = v < 0 ? LOSS : GAIN, sh = clamp(1 + (Zs[k + 1] - Zs[k] - (Zs[k + n] - Zs[k])) * .045, .55, 1.35);
+    const k = j * n + i, a = 2 * k, c = 2 * (k + 1), d = 2 * (k + n + 1), e = 2 * (k + n), v = (D[k] + D[k + 1] + D[k + n] + D[k + n + 1]) / 4, m = Math.abs(v) < .0005 ? 0 : clamp(Math.pow(Math.abs(v), .3), 0, 1), T = v < 0 ? LOSS : GAIN, sh = clamp(1 + (Zs[k + 1] - Zs[k] - (Zs[k + n] - Zs[k])) * .045, .55, 1.35) * (inA(b.cx + at(i + .5), b.cy + at(j + .5)) ? 1 : .42);
     const c3 = [126, 128, 112].map((q, z) => Math.round(clamp((q + (T[z] - q) * m) * sh, 0, 255))), paint = (255 << 24 | c3[2] << 16 | c3[1] << 8 | c3[0]) >>> 0; tri(ink, W, H, R, px, a, c, d, paint); tri(ink, W, H, R, px, a, d, e, paint); };
   if (Math.abs(ca) > Math.abs(sa)) for (let j = j0; j >= 0 && j < NB; j += dj) for (let i = i0; i >= 0 && i < NB; i += di) row(j, i); else for (let i = i0; i >= 0 && i < NB; i += di) for (let j = j0; j >= 0 && j < NB; j += dj) row(j, i);
   }
@@ -311,10 +313,10 @@ const floor = (b.lo - mid) * hx - 48, depth = (i, j) => at(i) * sa + at(j) * ca;
   if (t > 0) near.forEach(s => { g.beginPath(); g.setLineDash([4, 4]); g.strokeStyle = '#fff'; g.lineWidth = 1.4; for (let i = 0; i <= NB; i++) { const k = s[2](i), q = P(at(k % n), at((k - k % n) / n), (b.z[k] - mid) * hx); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]); });
   const zat = (X, Y) => { const i = clamp(Math.round((X + BL) / 2 / BL * NB), 0, NB), j = clamp(Math.round((Y + BL) / 2 / BL * NB), 0, NB); return Zs[j * n + i]; };
   const ex = u.ctx.eye.x - b.cx, ey = u.ctx.eye.y - b.cy, m = P(ex, ey, zat(ex, ey)); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(m[0], m[1] - 34); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(m[0], m[1], 4, 0, 7); g.fill(); (u.picks || []).forEach((q, i) => { const X = px[2 * q.k], Y = px[2 * q.k + 1]; g.fillStyle = i ? '#50a5eb' : '#f0963c'; g.strokeStyle = '#111'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.fill(); g.stroke(); say(g, i ? 'Sink' : 'Source', clamp(X, 30, w - 30), Y + 24, { a: 'center', b: 1, halo: 1 }); });
-  say(g, go && t > 0 ? dry() ? 'You: not known' : `You: ${change(here(sim, t))}` : 'You', clamp(m[0], 104, w - 104), m[1] - 40, { a: 'center', b: 1, halo: 1 });
+  say(g, go && t > 0 ? dry() ? 'You: not known' : `${U.ctx.inA ? 'My area' : 'You'}: ${change(here(sim, t))}` : U.ctx.inA ? 'My area' : 'You', clamp(m[0], 104, w - 104), m[1] - 40, { a: 'center', b: 1, halo: 1 });
   // key
   const key = [['#f0963c', 'Losses'], ['#50a5eb', 'Additions']], KW = (g.font = '400 12px -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif', key.map(q => g.measureText(q[1]).width + 14)), gap = Math.min(22, (w - 12 - KW.reduce((a, b) => a + b, 0))); let kx = (w - KW.reduce((a, b) => a + b, 0) - gap) / 2; key.forEach((q, i) => { const x = kx; kx += KW[i] + gap; g.fillStyle = q[0]; g.beginPath(); g.rect(x, 9, 10, 10); g.fill(); say(g, q[1], x + 14, 18, { s: 12, c: '#d6d6d6' }); });
-  if (t > 0) say(g, 'Dashed line: today’s surface. Block 320 m wide.', w / 2, 36, { s: 12, c: MUT, a: 'center' });
+  if (t > 0) say(g, 'Dashed line: today’s surface. ' + 2 * BL + ' m wide.', w / 2, 36, { s: 12, c: MUT, a: 'center' });
 }
 function soil(g, w, h, dt) {
   const u = U, t = when(), L = u.layers, sim = need(u.cover), x = 54, cw = Math.min(130, w * .32), top = 34, H = h - top - 30;
@@ -393,17 +395,18 @@ function about(at) {
 }
 // ---------- plug-in for Terrafirmalog (MODULES.md) ----------
 function context(app) {                         // what the pages need to know about this place
-  const S = app.S, eye = app.eye, m = app.muAt(eye.x, eye.y), own = (m && m.comps[0]) || {}, water = m && m.pmc === 'Water', has = c => (c.hz || []).some(h => h[1] != null);
+  const S = app.S, AR = app.area ? app.area() : null, eye = AR ? { x: AR.x, y: AR.y } : app.eye, m = app.muAt(eye.x, eye.y), own = (m && m.comps[0]) || {}, water = m && m.pmc === 'Water', has = c => (c.hz || []).some(h => h[1] != null);
   const near = ok => { for (let d = 10; d <= 500; d += 10) for (let a = 0; a < 360; a += 30) { const q = app.muAt(eye.x + d * Math.sin(a * Math.PI / 180), eye.y + d * Math.cos(a * Math.PI / 180)), k = q && q.comps[0]; if (k && ok(k, q)) return { c: k, m: q, d }; } return null; };
   const alt = has(own) || water ? null : near(has), c = alt ? alt.c : own, pmc = alt ? alt.m.pmc : m && m.pmc, first = k => (k.n || '').trim().split(/[ ,(]/)[0], ru = app.rusle(eye.x, eye.y, .43, 5), cov = app.coverAt(eye.x, eye.y), of = new Map(); let nk;
   const km = S.lat == null ? 0 : Math.hypot((S.lat - 35.12) * 111, (S.lon + 89.97) * 91), nearK = () => nk != null ? nk : nk = (near((k, q) => k.kw && /^Loess/.test(q.pmc || '')) || { c: {} }).c.kw || 0;
-  return { m, c, pmcOf: pmc, hasLayers: has(c), z: S.z, N: app.N, step: app.STEP, half: app.HALF, eye: { x: eye.x, y: eye.y }, R: ru ? ru.R : null, cover: cov >= 1 && cov <= 3 ? cov : 1, soil: m && (m.short || m.name), series: first(c), shared: null, pmc: m && m.pmc, loess: app.loessAt(eye.x, eye.y),
+  return { m, c, pmcOf: pmc, hasLayers: has(c), z: S.z, N: app.N, step: app.STEP, inA: AR ? AR.inside : null, aHalf: AR ? AR.half : 0, m2: AR ? AR.m2 : 0, half: app.HALF, eye: { x: eye.x, y: eye.y }, R: ru ? ru.R : null, cover: cov >= 1 && cov <= 3 ? cov : 1, soil: m && (m.short || m.name), series: first(c), shared: null, pmc: m && m.pmc, loess: app.loessAt(eye.x, eye.y),
     cf: app.cf ? app.cf() : null, east: !!(app.inEast && app.inEast()), far: km > 160,                              // 160 km: the farthest study used here is at Lexington, Tennessee
     shelby: /^TN157/.test((m && m.area) || ''), borrow: alt ? `${first(c)} soil, ${alt.d} m away` : '',
     layers: (c.hz || []).map(h => ({ name: h[0], top: h[1], bottom: h[2] == null ? 200 : h[2], clay: h[4] })), el: ((app.EX && app.EX.el) || {})[first(own)], note: t => app.note(t), covers: !!(app.has && app.has('covers')), go: (k, o) => k === 'covers' ? app.tool(k, o) : k === 'hills' || k === 'section' ? app.tool(k) : app.tool('grow', k),
     ground: (x, y) => { const u = app.muAt(x, y); if (!u) return null; let v = of.get(u); if (!v) { const k = u.comps[0] || {}; of.set(u, v = { kw: k.kw || (/^Gullied/.test(u.pmc || '') ? nearK() : 0), db: k.db, wet: /(frequently|occasionally) flooded/i.test(u.name), water: u.pmc === 'Water', flood: km <= 160 && u.pmc === 'Stream alluvium' && /(frequently|occasionally) flooded/i.test(u.name) }); } return v; } };
 }
 (root.soilMods = root.soilMods || {}).time = app => ({ open() {
+  if (app.areaPage && !app.area()) return app.areaPage(() => app.area() && app.tool('time'));
   const ctx = context(app); ctx.walked = g => walked(app, g, ctx.half, ctx.eye.x, ctx.eye.y); const { m, c, pmcOf: pmc } = ctx, page = app.full('changes over time', () => close(true)); ctx.host = page.el; ctx.onclose = () => page.close();
   // the slice tool's layer names, colors and column. The page opens at once with its own and takes these when they arrive.
   const share = () => { if (root.GroundCut && m && ctx.hasLayers) ctx.shared = root.GroundCut.profile(c, pmc); }; share(); open(ctx);

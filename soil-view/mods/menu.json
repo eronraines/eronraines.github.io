@@ -174,15 +174,6 @@
        ]
       },
       {
-       "name": "Hills, measured",
-       "mean": "Three real hills, from the air, years apart",
-       "page": "land",
-       "path": [
-        "Change over time",
-        "Hills, measured"
-       ]
-      },
-      {
        "name": "Years ahead",
        "mean": "How the land and the soil may change",
        "page": "land",
@@ -425,15 +416,6 @@
        "path": [
         "Bioturbation",
         "Soil they move"
-       ]
-      },
-      {
-       "name": "Bioturbation over time",
-       "mean": "A moving picture of the years ahead",
-       "page": "eco",
-       "path": [
-        "Bioturbation",
-        "Bioturbation over time"
        ]
       }
      ]
